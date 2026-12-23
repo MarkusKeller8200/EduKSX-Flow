@@ -1,0 +1,97 @@
+{
+ "substitutions": [
+  {
+   "function_code": "RV",
+   "substitute_code": "SPr",
+   "from_days": -2,
+   "until_days": 5,
+   "reason": "Ferien (erfunden)"
+  }
+ ],
+ "runs": [
+  {
+   "template": "onboarding",
+   "days_to_reference": 25,
+   "context": {
+    "person": "Lea Muster",
+    "funktion": "Klassenlehrperson",
+    "pensum": 80
+   },
+   "done": [
+    "o1",
+    "o2",
+    "o3",
+    "o4",
+    "o12",
+    "o14"
+   ]
+  },
+  {
+   "template": "offboarding",
+   "days_to_reference": 6,
+   "context": {
+    "person": "Jonas Beispiel",
+    "funktion": "Lehrperson"
+   },
+   "done": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+   ]
+  },
+  {
+   "template": "onboarding",
+   "days_to_reference": 70,
+   "context": {
+    "person": "Noah Probst",
+    "funktion": "Klassenassistenz",
+    "pensum": 40
+   },
+   "done": []
+  },
+  {
+   "template": "ictsw",
+   "days_to_reference": 45,
+   "context": {
+    "person": "Lernplattform Mathematik",
+    "daten": "ja"
+   },
+   "done": [
+    "ictsw1",
+    "ictsw2",
+    "ictsw3",
+    "ictsw4"
+   ]
+  },
+  {
+   "template": "pekm",
+   "days_to_reference": 50,
+   "context": {
+    "person": "Mara Probe",
+    "funktion": "Hausdienst",
+    "pensum": 60
+   },
+   "done": [
+    "pekm1",
+    "pekm2",
+    "pekm3",
+    "pekm4",
+    "pekm5",
+    "pekm6"
+   ]
+  },
+  {
+   "template": "krank",
+   "days_to_reference": -10,
+   "context": {
+    "person": "Timo Fiktiv",
+    "anstellung": "kommunal"
+   },
+   "done": [
+    "krank1",
+    "krank2"
+   ]
+  }
+ ]
+}

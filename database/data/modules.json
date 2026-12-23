@@ -1,0 +1,741 @@
+[
+ {
+  "key": "core",
+  "name": "Core",
+  "purpose": "Personen, Lernende, Dossiers, Dokumente, Geschäfte, Mitteilungen",
+  "operations": [
+   {
+    "key": "core.file.open",
+    "title": "Personaldossier eröffnen",
+    "parameters": [
+     "person",
+     "function",
+     "from"
+    ],
+    "results": [
+     "file_number"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.file.close",
+    "title": "Personaldossier abschliessen",
+    "parameters": [
+     "person",
+     "until"
+    ],
+    "results": [
+     "archive_number"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.document.sign",
+    "title": "Dokument zur Unterschrift senden",
+    "parameters": [
+     "person",
+     "document"
+    ],
+    "results": [
+     "signed"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "core.document.request",
+    "title": "Dokument einfordern",
+    "parameters": [
+     "person",
+     "document"
+    ],
+    "results": [
+     "received"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "core.message.send",
+    "title": "Mitteilung senden",
+    "parameters": [
+     "to",
+     "template"
+    ],
+    "results": [
+     "sent"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.motion.submit",
+    "title": "Antrag zum Entscheid vorlegen",
+    "parameters": [
+     "to",
+     "subject"
+    ],
+    "results": [
+     "decision"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "core.matter.record",
+    "title": "Geschäft / Antrag erfassen",
+    "parameters": [
+     "title",
+     "to"
+    ],
+    "results": [
+     "matter_number"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.agenda.send",
+    "title": "Einladung und Traktandenliste versenden",
+    "parameters": [
+     "meeting",
+     "to"
+    ],
+    "results": [
+     "dispatched"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.records.display",
+    "title": "Akten auflegen / elektronisch veröffentlichen",
+    "parameters": [
+     "matter",
+     "location"
+    ],
+    "results": [
+     "display"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.publication.publish",
+    "title": "Im amtlichen Publikationsorgan veröffentlichen",
+    "parameters": [
+     "text"
+    ],
+    "results": [
+     "publication"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.resolution.record",
+    "title": "Beschluss / Protokoll erfassen",
+    "parameters": [
+     "matter",
+     "body"
+    ],
+    "results": [
+     "resolution_number"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.circular.send",
+    "title": "Zirkulationsbeschluss einholen",
+    "parameters": [
+     "matter",
+     "to"
+    ],
+    "results": [
+     "votes"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "core.document.create",
+    "title": "Dokument aus Vorlage erstellen",
+    "parameters": [
+     "template",
+     "for"
+    ],
+    "results": [
+     "document_number"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.learner.record",
+    "title": "Lernende erfassen (Eintritt)",
+    "parameters": [
+     "person",
+     "class",
+     "from"
+    ],
+    "results": [
+     "learner_number"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.learner.update",
+    "title": "Lernende mutieren",
+    "parameters": [
+     "person",
+     "change",
+     "from"
+    ],
+    "results": [
+     "learner_number"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "core.learner.leave",
+    "title": "Lernende austreten lassen",
+    "parameters": [
+     "person",
+     "until"
+    ],
+    "results": [
+     "exit"
+    ],
+    "response_type": "immediate"
+   }
+  ],
+  "events": [
+   {
+    "key": "core.learner.recorded",
+    "title": "Lernende angemeldet",
+    "event_type": "record_created",
+    "fields": [
+     {
+      "key": "person",
+      "label": "Name Lernende/r",
+      "type": "text",
+      "options": [],
+      "required": true
+     },
+     {
+      "key": "stufe",
+      "label": "Stufe",
+      "type": "choice",
+      "options": [
+       "Kindergarten",
+       "Primarstufe",
+       "Sekundarstufe"
+      ],
+      "required": true
+     },
+     {
+      "key": "klasse",
+      "label": "Klasse (falls bekannt)",
+      "type": "text",
+      "options": [],
+      "required": true
+     },
+     {
+      "key": "stichtag",
+      "label": "Eintrittsdatum",
+      "type": "date",
+      "options": [],
+      "required": true
+     }
+    ],
+    "fixed": {}
+   }
+  ]
+ },
+ {
+  "key": "ident",
+  "name": "Ident",
+  "purpose": "Konten, Funktionsgruppen, Berechtigungen",
+  "operations": [
+   {
+    "key": "ident.account.create",
+    "title": "Konto anlegen",
+    "parameters": [
+     "person",
+     "valid_from"
+    ],
+    "results": [
+     "username"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "ident.group.assign",
+    "title": "Funktionsgruppe zuweisen",
+    "parameters": [
+     "account",
+     "group"
+    ],
+    "results": [
+     "permissions"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "ident.account.update",
+    "title": "Konto ändern (Name, Funktion)",
+    "parameters": [
+     "account",
+     "change"
+    ],
+    "results": [
+     "account"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "ident.account.lock",
+    "title": "Konto sperren",
+    "parameters": [
+     "account",
+     "from",
+     "out_of_office"
+    ],
+    "results": [
+     "locked"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "ident.permissions.check",
+    "title": "Zugriffsberechtigungen überprüfen",
+    "parameters": [
+     "account"
+    ],
+    "results": [
+     "findings"
+    ],
+    "response_type": "callback"
+   }
+  ],
+  "events": []
+ },
+ {
+  "key": "connect",
+  "name": "Connect",
+  "purpose": "Basisdaten in Zielsysteme verteilen",
+  "operations": [
+   {
+    "key": "connect.access.provision",
+    "title": "Zugang in Zielsystem anlegen",
+    "parameters": [
+     "account",
+     "target"
+    ],
+    "results": [
+     "access"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "connect.access.remove",
+    "title": "Zugang in Zielsystem entfernen",
+    "parameters": [
+     "account",
+     "target"
+    ],
+    "results": [
+     "removed"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "connect.data.sync",
+    "title": "Änderung an Zielsysteme verteilen",
+    "parameters": [
+     "account"
+    ],
+    "results": [
+     "synced"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "connect.report.transmit",
+    "title": "Meldung an externe Stelle übermitteln",
+    "parameters": [
+     "to",
+     "form"
+    ],
+    "results": [
+     "received"
+    ],
+    "response_type": "callback"
+   }
+  ],
+  "events": []
+ },
+ {
+  "key": "staffing",
+  "name": "Staffing",
+  "purpose": "Anstellung, Pensum, Berufsauftrag",
+  "operations": [
+   {
+    "key": "staffing.decree.create",
+    "title": "Anstellungsverfügung ausstellen",
+    "parameters": [
+     "person",
+     "workload",
+     "from"
+    ],
+    "results": [
+     "decree_number"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "staffing.decree.end",
+    "title": "Anstellung beenden / nicht verlängern",
+    "parameters": [
+     "person",
+     "until"
+    ],
+    "results": [
+     "ended"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "staffing.workload.update",
+    "title": "Pensum ändern",
+    "parameters": [
+     "person",
+     "workload",
+     "from"
+    ],
+    "results": [
+     "decree_number"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "staffing.job_assignment.define",
+    "title": "Berufsauftrag festlegen",
+    "parameters": [
+     "person",
+     "workload"
+    ],
+    "results": [
+     "assignment_number"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "staffing.appraisal.record",
+    "title": "Mitarbeiterbeurteilung erfassen",
+    "parameters": [
+     "person",
+     "school_year"
+    ],
+    "results": [
+     "appraisal"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "staffing.absence.record",
+    "title": "Absenz erfassen",
+    "parameters": [
+     "person",
+     "reason",
+     "from"
+    ],
+    "results": [
+     "absence"
+    ],
+    "response_type": "immediate"
+   }
+  ],
+  "events": [
+   {
+    "key": "staffing.employment.approved",
+    "title": "Anstellung genehmigt",
+    "event_type": "status_changed",
+    "fields": [
+     {
+      "key": "person",
+      "label": "Name",
+      "type": "text",
+      "options": [],
+      "required": true
+     },
+     {
+      "key": "funktion",
+      "label": "Funktion",
+      "type": "choice",
+      "options": [
+       "Lehrperson",
+       "Klassenlehrperson",
+       "Schulische Heilpädagogin/-pädagoge",
+       "Klassenassistenz",
+       "Vikarin/Vikar",
+       "Hausdienst",
+       "Schulverwaltung"
+      ],
+      "required": true
+     },
+     {
+      "key": "pensum",
+      "label": "Pensum in %",
+      "type": "number",
+      "options": [],
+      "required": true
+     },
+     {
+      "key": "stichtag",
+      "label": "Eintritt",
+      "type": "date",
+      "options": [],
+      "required": true
+     }
+    ],
+    "fixed": {}
+   },
+   {
+    "key": "staffing.exit.recorded",
+    "title": "Austritt erfasst",
+    "event_type": "record_created",
+    "fields": [
+     {
+      "key": "person",
+      "label": "Name",
+      "type": "text",
+      "options": [],
+      "required": true
+     },
+     {
+      "key": "funktion",
+      "label": "Funktion",
+      "type": "choice",
+      "options": [
+       "Lehrperson",
+       "Klassenlehrperson",
+       "Schulische Heilpädagogin/-pädagoge",
+       "Klassenassistenz",
+       "Vikarin/Vikar",
+       "Hausdienst",
+       "Schulverwaltung"
+      ],
+      "required": true
+     },
+     {
+      "key": "stichtag",
+      "label": "Letzter Arbeitstag",
+      "type": "date",
+      "options": [],
+      "required": true
+     }
+    ],
+    "fixed": {}
+   },
+   {
+    "key": "staffing.workload.changed",
+    "title": "Pensum geändert",
+    "event_type": "record_changed",
+    "fields": [
+     {
+      "key": "person",
+      "label": "Name",
+      "type": "text",
+      "options": [],
+      "required": true
+     },
+     {
+      "key": "funktion",
+      "label": "Funktion",
+      "type": "choice",
+      "options": [
+       "Lehrperson",
+       "Klassenlehrperson",
+       "Schulische Heilpädagogin/-pädagoge",
+       "Klassenassistenz",
+       "Vikarin/Vikar",
+       "Hausdienst",
+       "Schulverwaltung"
+      ],
+      "required": true
+     },
+     {
+      "key": "pensumAlt",
+      "label": "Pensum bisher in %",
+      "type": "number",
+      "options": [],
+      "required": true
+     },
+     {
+      "key": "pensum",
+      "label": "Pensum neu in %",
+      "type": "number",
+      "options": [],
+      "required": true
+     },
+     {
+      "key": "stichtag",
+      "label": "Gültig ab",
+      "type": "date",
+      "options": [],
+      "required": true
+     }
+    ],
+    "fixed": {
+     "art": "Pensum"
+    }
+   }
+  ]
+ },
+ {
+  "key": "time",
+  "name": "Time",
+  "purpose": "Termine und Stundenpläne",
+  "operations": [
+   {
+    "key": "time.appointment.plan",
+    "title": "Termin planen",
+    "parameters": [
+     "title",
+     "date",
+     "with"
+    ],
+    "results": [
+     "date"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "time.timetable.deliver",
+    "title": "Stundenplan zustellen",
+    "parameters": [
+     "person",
+     "from"
+    ],
+    "results": [
+     "timetable"
+    ],
+    "response_type": "immediate"
+   }
+  ],
+  "events": []
+ },
+ {
+  "key": "shop",
+  "name": "Shop",
+  "purpose": "Material, Geräte, Schlüssel",
+  "operations": [
+   {
+    "key": "shop.material.order",
+    "title": "Material und Lehrmittel bestellen",
+    "parameters": [
+     "person",
+     "package"
+    ],
+    "results": [
+     "order_number"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "shop.handover.record",
+    "title": "Ausgabe erfassen (Gerät, Schlüssel)",
+    "parameters": [
+     "person",
+     "item"
+    ],
+    "results": [
+     "handover_number"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "shop.return.record",
+    "title": "Rückgabe erfassen",
+    "parameters": [
+     "person",
+     "item"
+    ],
+    "results": [
+     "handover_number"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "shop.devices.order",
+    "title": "Geräte bestellen",
+    "parameters": [
+     "article",
+     "quantity"
+    ],
+    "results": [
+     "order_number"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "shop.inventory.record",
+    "title": "Inventar erfassen und zuweisen",
+    "parameters": [
+     "order",
+     "quantity"
+    ],
+    "results": [
+     "inventory_number"
+    ],
+    "response_type": "immediate"
+   }
+  ],
+  "events": []
+ },
+ {
+  "key": "finance",
+  "name": "Finance",
+  "purpose": "Budget, Jahresrechnung, Kredite, Investitionen (Modul geplant)",
+  "operations": [
+   {
+    "key": "finance.budget.record",
+    "title": "Budget erfassen / übernehmen",
+    "parameters": [
+     "year"
+    ],
+    "results": [
+     "budget"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "finance.credit.check",
+    "title": "Kredit prüfen (Budget-, Verpflichtungskredit)",
+    "parameters": [
+     "project",
+     "amount"
+    ],
+    "results": [
+     "credit"
+    ],
+    "response_type": "immediate"
+   },
+   {
+    "key": "finance.accounts.close",
+    "title": "Jahresrechnung abschliessen",
+    "parameters": [
+     "year"
+    ],
+    "results": [
+     "closing"
+    ],
+    "response_type": "callback"
+   },
+   {
+    "key": "finance.investment.post",
+    "title": "Investition buchen / aktivieren",
+    "parameters": [
+     "project",
+     "amount"
+    ],
+    "results": [
+     "asset"
+    ],
+    "response_type": "immediate"
+   }
+  ],
+  "events": []
+ }
+]

@@ -1,0 +1,532 @@
+[
+ {
+  "number": "1.1.5",
+  "title": "Prozessbeschriebe",
+  "task_area": "1",
+  "assignments": {
+   "SPF": {
+    "competence": "C"
+   },
+   "RV": {
+    "competence": "E"
+   },
+   "SV": {
+    "competence": "V/I"
+   }
+  }
+ },
+ {
+  "number": "3.7",
+  "title": "Beschaffung und Erneuerung Hardware",
+  "task_area": "9",
+  "assignments": {
+   "RV": {
+    "competence": "E1",
+    "amount_limit": 20000,
+    "four_eyes": true
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "SV": {
+    "competence": "M"
+   },
+   "ICT": {
+    "competence": "V"
+   },
+   "SPF": {
+    "competence": "E2",
+    "condition": "über der Finanzkompetenz des Ressorts"
+   }
+  }
+ },
+ {
+  "number": "3.8",
+  "title": "Beschaffung und Erneuerung Software / Kontoverantwortung",
+  "task_area": "9",
+  "assignments": {
+   "RV": {
+    "competence": "E"
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "HD": {
+    "competence": "M"
+   },
+   "SV": {
+    "competence": "M"
+   },
+   "ICT": {
+    "competence": "V"
+   }
+  }
+ },
+ {
+  "number": "3.10",
+  "title": "Benutzerverwaltung",
+  "task_area": "9",
+  "assignments": {
+   "SV": {
+    "competence": "V"
+   },
+   "ICT": {
+    "competence": "C"
+   }
+  }
+ },
+ {
+  "number": "5.1.5",
+  "title": "Berufsauftrag für Lehrpersonen",
+  "task_area": "2",
+  "assignments": {
+   "SL": {
+    "competence": "E/V"
+   },
+   "LP": {
+    "competence": "M"
+   }
+  }
+ },
+ {
+  "number": "5.2.2",
+  "title": "Anstellung Lehrpersonen",
+  "task_area": "2",
+  "assignments": {
+   "SPF": {
+    "competence": "I"
+   },
+   "RV": {
+    "competence": "C"
+   },
+   "SL": {
+    "competence": "E/V"
+   },
+   "SV": {
+    "competence": "I"
+   }
+  }
+ },
+ {
+  "number": "5.2.3",
+  "title": "Entlassung Lehrpersonen",
+  "task_area": "2",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "SL": {
+    "competence": "V"
+   },
+   "SV": {
+    "competence": "I"
+   }
+  }
+ },
+ {
+  "number": "5.2.6",
+  "title": "Anstellung/Entlassung Schulassistenzen",
+  "task_area": "2",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "SPr": {
+    "competence": "V"
+   },
+   "SL": {
+    "competence": "V"
+   },
+   "SV": {
+    "competence": "I"
+   }
+  }
+ },
+ {
+  "number": "5.2.8",
+  "title": "Anstellung/Entlassung Vikarinnen und Vikare",
+  "task_area": "2",
+  "assignments": {
+   "RV": {
+    "competence": "C"
+   },
+   "SL": {
+    "competence": "E/V"
+   },
+   "SV": {
+    "competence": "I"
+   }
+  }
+ },
+ {
+  "number": "5.4.8",
+  "title": "Arbeitszeugnisse",
+  "task_area": "2",
+  "assignments": {
+   "SL": {
+    "competence": "V"
+   },
+   "SV": {
+    "competence": "V"
+   }
+  }
+ },
+ {
+  "number": "1.1.2",
+  "title": "Organisationsstatut (Organigramm, Geschäftsordnung, Funktionendiagramm)",
+  "task_area": "1",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "SPr": {
+    "competence": "V"
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "SV": {
+    "competence": "M"
+   }
+  }
+ },
+ {
+  "number": "1.1.10",
+  "title": "Öffentlichkeitsarbeit",
+  "task_area": "14",
+  "assignments": {
+   "SPF": {
+    "competence": "M"
+   },
+   "SPr": {
+    "competence": "(E/V)"
+   },
+   "SL": {
+    "competence": "(E/V)"
+   },
+   "SV": {
+    "competence": "M/I"
+   }
+  }
+ },
+ {
+  "number": "1.2.6",
+  "title": "Stellen- und Einreihungsplan kommunale Stellen",
+  "task_area": "2",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "SL": {
+    "competence": "(V)"
+   },
+   "HD": {
+    "competence": "(V)"
+   },
+   "SV": {
+    "competence": "(V)/I"
+   }
+  }
+ },
+ {
+  "number": "1.2.7",
+  "title": "Immobilienstrategie",
+  "task_area": "12",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "RV": {
+    "competence": "V"
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "HD": {
+    "competence": "M"
+   }
+  }
+ },
+ {
+  "number": "1.2.8",
+  "title": "Schulraumplanung",
+  "task_area": "12",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "RV": {
+    "competence": "V"
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "HD": {
+    "competence": "M"
+   }
+  }
+ },
+ {
+  "number": "1.2.11",
+  "title": "Schulraumbelegung ausserhalb Unterrichtszeit (V: Drittnutzer)",
+  "task_area": "12",
+  "assignments": {
+   "SPF": {
+    "competence": "I"
+   },
+   "HD": {
+    "competence": "E"
+   }
+  }
+ },
+ {
+  "number": "2.1",
+  "title": "Finanz- und Investitionsplanung",
+  "task_area": "3",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "RV": {
+    "competence": "V"
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "SV": {
+    "competence": "M"
+   }
+  }
+ },
+ {
+  "number": "2.2",
+  "title": "Budget und Mittelzuteilung, Jahresrechnung (E2: Gemeindeversammlung)",
+  "task_area": "3",
+  "assignments": {
+   "SPF": {
+    "competence": "E1"
+   },
+   "RV": {
+    "competence": "V"
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "HD": {
+    "competence": "M"
+   },
+   "SV": {
+    "competence": "M/I"
+   }
+  }
+ },
+ {
+  "number": "2.3",
+  "title": "Budgetkontrolle, Submissionen",
+  "task_area": "3",
+  "assignments": {
+   "SPF": {
+    "competence": "C"
+   },
+   "RV": {
+    "competence": "E"
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "HD": {
+    "competence": "M"
+   },
+   "SV": {
+    "competence": "V"
+   }
+  }
+ },
+ {
+  "number": "2.6",
+  "title": "Tarife Gebühren",
+  "task_area": "3",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "SL": {
+    "competence": "(M)"
+   },
+   "HD": {
+    "competence": "(M)"
+   },
+   "SV": {
+    "competence": "V"
+   }
+  }
+ },
+ {
+  "number": "3.1",
+  "title": "ICT-Grundlagen, Konzept",
+  "task_area": "9",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "RV": {
+    "competence": "V"
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "SV": {
+    "competence": "M"
+   }
+  }
+ },
+ {
+  "number": "4.4.1",
+  "title": "Zuteilung Schülerinnen und Schüler in die Klassen",
+  "task_area": "4",
+  "assignments": {
+   "SPF": {
+    "competence": "I"
+   },
+   "SL": {
+    "competence": "E"
+   },
+   "SV": {
+    "competence": "V"
+   }
+  }
+ },
+ {
+  "number": "5.1.2",
+  "title": "Personalanlässe (gesamte Schule)",
+  "task_area": "2",
+  "assignments": {
+   "SPF": {
+    "competence": "I"
+   },
+   "SL": {
+    "competence": "E/V"
+   },
+   "HD": {
+    "competence": "M"
+   },
+   "SV": {
+    "competence": "M/I"
+   },
+   "LP": {
+    "competence": "I"
+   }
+  }
+ },
+ {
+  "number": "5.2.4",
+  "title": "Anstellung/Entlassung Schulverwaltung und Hausdienst",
+  "task_area": "2",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "SPr": {
+    "competence": "V"
+   },
+   "SV": {
+    "competence": "I"
+   }
+  }
+ },
+ {
+  "number": "5.2.5",
+  "title": "Anstellung/Entlassung weitere Mitarbeitende Schulbetrieb",
+  "task_area": "2",
+  "assignments": {
+   "SPF": {
+    "competence": "E"
+   },
+   "SPr": {
+    "competence": "V"
+   },
+   "SL": {
+    "competence": "V"
+   },
+   "HD": {
+    "competence": "I"
+   },
+   "SV": {
+    "competence": "I"
+   },
+   "LP": {
+    "competence": "I"
+   }
+  }
+ },
+ {
+  "number": "5.4.2",
+  "title": "Beurteilung und Aufsicht Lehrpersonen",
+  "task_area": "2",
+  "assignments": {
+   "SPF": {
+    "competence": "C"
+   },
+   "SL": {
+    "competence": "E/V"
+   },
+   "SV": {
+    "competence": "I"
+   }
+  }
+ },
+ {
+  "number": "5.4.7",
+  "title": "Schulbesuche",
+  "task_area": "16",
+  "assignments": {
+   "SPF": {
+    "competence": "E/V"
+   },
+   "SL": {
+    "competence": "M"
+   },
+   "HD": {
+    "competence": "M"
+   },
+   "SV": {
+    "competence": "M"
+   }
+  }
+ },
+ {
+  "number": "6.1.2",
+  "title": "Schullaufbahnentscheide ohne Wechsel Schule",
+  "task_area": "6",
+  "assignments": {
+   "SPF": {
+    "competence": "C"
+   },
+   "SL": {
+    "competence": "E"
+   },
+   "SV": {
+    "competence": "I"
+   },
+   "LP": {
+    "competence": "V"
+   }
+  }
+ },
+ {
+  "number": "6.1.4",
+  "title": "Zeugnisse",
+  "task_area": "5",
+  "assignments": {
+   "SL": {
+    "competence": "E2"
+   },
+   "SV": {
+    "competence": "I"
+   },
+   "LP": {
+    "competence": "E1/V"
+   }
+  }
+ }
+]
