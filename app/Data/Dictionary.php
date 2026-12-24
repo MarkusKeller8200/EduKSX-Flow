@@ -48,6 +48,8 @@ final class Dictionary
                 'function_group' => ['Gruppe', DataClass::Internal],
                 'superior_code' => ['Vorgesetzte Funktion (Kürzel)', DataClass::Internal, 'Ziel der Eskalation'],
                 'is_external' => ['Extern', DataClass::Internal, 'Ohne Konto in Flow; andere erfassen für sie'],
+                'mailbox' => ['Funktionspostfach', DataClass::Internal, 'Keine persönliche Adresse; erhält Hinweise ohne Namen'],
+                'mailed_notice_id' => ['Letzte Mitteilung mit Hinweis per E-Mail', DataClass::Internal],
                 'is_active' => ['Aktiv', DataClass::Internal],
                 'position' => ['Reihenfolge', DataClass::Internal],
             ],

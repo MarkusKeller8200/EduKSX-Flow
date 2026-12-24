@@ -104,7 +104,7 @@ return [
     ],
 
     /*
-    | Prüfungen der Seite «System». Ohne «mail»: Flow versendet keine E-Mails (KONZEPT-FLOW, E13).
+    | Prüfungen der Seite «System». Ohne «mail»: Hinweise an Funktionspostfächer sind freiwillig (KONZEPT-FLOW 3.3).
     */
     'system' => [
         'checks' => ['app_key', 'debug', 'url', 'secure_cookies', 'database', 'storage', 'queue', 'health', 'backup', 'erasure', 'ident_reconciliation', 'platform_audit'],

@@ -91,6 +91,11 @@ Bezeichnung, gleicher Stichtag) werden nicht gestartet, sondern im Auslöseproto
 
 Die Stufen sind unter «Einstellungen» pflegbar, die vorgesetzte Rolle je Funktion (E6).
 
+**Hinweis per E-Mail:** Eine Funktion kann ein Funktionspostfach haben, nie eine persönliche Adresse. Ist der Versand
+eingeschaltet, sendet Flow werktags um 07:00 höchstens eine E-Mail je Funktion. Sie nennt nur die Anzahl neuer Mitteilungen und
+den Link zu «Meine Aufgaben», keine Namen und keinen Inhalt. Das Postfach gilt für die Funktion in allen Schulhäusern. Die
+Vorgabe ist ausgeschaltet; einschalten geht erst, wenn der Betrieb einen Mailserver eingetragen hat.
+
 ### 3.4 Eingriffe in laufende Abläufe
 
 Prozessverantwortliche (je Vorlage festgelegt, E5; Vorgabe Schulverwaltung, Schulleitung, Schulpräsidium) können eingreifen; jeder Eingriff
@@ -170,7 +175,7 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | E10 | Laufende Abläufe auf neue Version umstellen | nein, sie laufen nach ihrer Fassung fertig | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | E11 | Sammelstart für mehrere Personen | später | EMPFOHLEN | Offen |
 | E12 | Einstufung gesetzlicher Fristen | in der Vorlage, fachlich zu prüfen | ZU PRÜFEN | Offen |
-| E13 | Benachrichtigungen (E-Mail, Teams) | EduKSX-weiter Dienst, nicht in Flow | EMPFOHLEN | Offen |
+| E13 | Benachrichtigungen (E-Mail, Teams) | Hinweise ohne Namen an Funktionspostfächer in Flow (3.3), ausgeschaltet als Vorgabe; alles Weitere, auch Teams, als EduKSX-weiter Dienst | BESCHLOSSEN 24.12.2026 | Im Test |
 | E14 | Kompetenzmerkmale | Eigenschaft der Zuweisung im Funktionendiagramm | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E15 | Ort des Funktionendiagramms | eigenes Modul EduKSX-Organization (Funktionendiagramm, Organigramm, Stellenbeschreibungen); bis dahin in Flow. Name und Eintrag im Modulregister ZU PRÜFEN | BESCHLOSSEN 24.11.2026 | Offen |
 | E16 | Aufgabenbereiche | Aufgaben behalten ihre Nummer, gruppiert nach 23 Hauptbereichen; Zuordnung ZU PRÜFEN | BESCHLOSSEN 24.11.2026 | Offen |
@@ -236,6 +241,7 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | FLW-F-40 | Abgleich mit EduKSX-Codex: neue Fassung eines verwendeten Erlasses macht den Review der betroffenen Vorlagen fällig (nicht doppelt); Prüfauftrag an die Prozessverantwortlichen. | SOLL | Abgleich mit EduKSX-Codex | Im Test |
 | FLW-F-31 | Einstellungen: Kataloge Kompetenzen, Funktionen (gruppiert), Aufgabenbereiche und Eskalation mit Kürzel, Bezeichnung, Beschreibung, Tooltip, Farbe, Aktiv; verwendete Einträge nur deaktivieren. Funktionendiagramm später in EduKSX-Organization (E15). | SOLL | Einstellungen | Im Test |
 | FLW-F-30 | Auslöseprotokoll mit Quelle, Vorlage, Ergebnis (gestartet, doppelt, ohne Ablauf). | SOLL | Auslöser | Im Test |
+| FLW-F-43 | Hinweise an Funktionspostfächer: höchstens eine E-Mail je Werktag und Funktion, nur Anzahl und Link; Vorgabe ausgeschaltet. | SOLL | Funktionen, Einstellungen | Im Test |
 | FLW-F-42 | Schulhäuser: Katalog, Zuteilung der Konten, Schulhaus je Ablauf; zugeteilte Konten sehen und bearbeiten nur Abläufe ihrer Schulhäuser und der ganzen Schule. | SOLL | Schulhäuser | Im Test |
 | FLW-F-41 | Fristen offener Schritte an `planner` liefern, damit sie im Kalender erscheinen (nur für berechtigte Rollen). | SOLL | Kalender (E25) | Im Test |
 
@@ -387,7 +393,7 @@ Gemeinsame Prüfpunkte aller Module:
 | Teilaufgaben eines Termins als eigene Ablaufschritte führen? Nein, sie bleiben in EduKSX-Planner; braucht es Zuständigkeit und Fristen, startet der Termin eine Vorlage | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | Gehört das Aufrufprotokoll zum Personaldossier (digitale Aktenführung ab 2029)? | ZU PRÜFEN | Offen |
 | Braucht Flow Organisationseinheiten? Ja, Schulhäuser (3.7, E26) | BESCHLOSSEN 24.12.2026 | Im Test |
-| Funktionspostfächer für Mitteilungen per E-Mail | OFFEN | Offen |
+| Funktionspostfächer für Mitteilungen per E-Mail? Ja, ausgeschaltet vorbereiten (3.3, E13) | BESCHLOSSEN 24.12.2026 | Im Test |
 | Kennzahlen (Stufe 4) erst mit Personalvertretung und Datenschutz | OFFEN | Offen |
 
 ## 10. Quellen
@@ -410,6 +416,7 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 ## 11. Verlauf
 
 - 2026-12-24: Fünf Fragen aus Abschnitt 9 per Kachel entschieden; «Schulsozialarbeit» als Funktion umgesetzt (Im Test).
+- 2026-12-24: Hinweise an Funktionspostfächer per Kachel beschlossen und umgesetzt (3.3, E13, Im Test).
 - 2026-12-24: Schulhäuser per Kachel beschlossen und umgesetzt (3.7, E26, Im Test).
 - 2026-12-24: E4, E9 und E10 per Kachel entschieden; Schrittart «Formular» und «Angaben berichtigen» umgesetzt (Im Test).
 - 2026-12-24: Anmeldung mit Passkey umgesetzt (AN13, noch ohne Pflicht), Nachweise zu den Prüfpunkten in Abschnitt 8. Dabei

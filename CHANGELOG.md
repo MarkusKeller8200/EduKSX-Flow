@@ -27,6 +27,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Angaben in einem laufenden Ablauf mit Begründung berichtigen (#32)
 - Schrittart «Formular» mit eigenen Feldern (#33)
 - Schulhäuser: Abläufe und Konten zuordnen; zugeteilte Konten sehen nur Abläufe ihrer Schulhäuser und der ganzen Schule (#37)
+- Hinweise an Funktionspostfächer: höchstens eine E-Mail je Werktag ohne Namen, als Vorgabe ausgeschaltet (#39)
 
 ### Geändert
 

@@ -32,7 +32,8 @@ Rechtsgrundlage je Ablauf: Sie steht als Quelle bei jedem Schritt der Vorlage. D
 
 ## 3. Bekanntgaben und Unterauftragnehmer
 
-Keine externen Dienste, keine KI-Dienste, keine Schriften oder Scripts von fremden Servern. Die Seite «Spenden» und andere
+Keine externen Dienste, keine KI-Dienste, keine Schriften oder Scripts von fremden Servern. Ist der Hinweis per E-Mail
+eingeschaltet, sendet Flow über den Mailserver der Schule Anzahl und Link an Funktionspostfächer, nie Namen oder Inhalte. Die Seite «Spenden» und andere
 Verweise öffnen fremde Seiten erst auf Klick.
 
 ## 4. Technische und organisatorische Massnahmen

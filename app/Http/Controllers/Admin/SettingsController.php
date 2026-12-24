@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Support\FlowSettings;
 use App\Support\Organization;
 use EduKSX\Core\Data\Actor;
+use EduKSX\Core\Mail\MailConnections;
 use EduKSX\Core\Security\SecurityLog;
 use EduKSX\Core\Settings\Settings;
 use Illuminate\Http\RedirectResponse;
@@ -44,6 +45,9 @@ class SettingsController extends Controller
                 $errors[$key] = $e->getMessage();
             }
         }
+        if (($values[FlowSettings::NOTICE_MAIL] ?? false) === true && ! $settings->bool(FlowSettings::NOTICE_MAIL) && ! MailConnections::configured()) {
+            $errors[FlowSettings::NOTICE_MAIL] = 'Es ist noch kein Mailserver eingetragen. Das macht der Betrieb (docs/BETRIEB.md).';
+        }
         if ($errors !== []) {
             throw ValidationException::withMessages($errors);
         }
@@ -63,6 +67,6 @@ class SettingsController extends Controller
      */
     private function keys(Settings $settings): array
     {
-        return array_values(array_intersect([...FlowSettings::OPERATOR, FlowSettings::RETENTION, FlowSettings::LOG_RETENTION, FlowSettings::PLANNER_AUTOSTART, FlowSettings::SEARCH_INDEX, ...FlowSettings::LINKS], array_keys($settings->definitions())));
+        return array_values(array_intersect([...FlowSettings::OPERATOR, FlowSettings::RETENTION, FlowSettings::LOG_RETENTION, FlowSettings::PLANNER_AUTOSTART, FlowSettings::NOTICE_MAIL, FlowSettings::SEARCH_INDEX, ...FlowSettings::LINKS], array_keys($settings->definitions())));
     }
 }

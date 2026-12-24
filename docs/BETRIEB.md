@@ -41,7 +41,17 @@ Die Datei entsteht beim ersten Start und kommt nie ins Repository. `NAME_FILE=/p
 | `EDUKSX_ERASURE_KEY` | leer | Schlüssel des Löschregisters, Pflicht im Echtbetrieb |
 | `FLOW_GATEWAY` | simulated, in Produktion manual | Aufrufe an andere Module |
 | `EDUKSX_MODULES` | leer | Module im Modulwechsel der Kopfzeile, JSON-Liste mit `module`, `name`, `url` |
+| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_SCHEME` | log | Mailserver für Hinweise an Funktionspostfächer: `smtp`, Server, z. B. 587, `smtps` nur für Port 465 |
+| `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | leer | Anmeldung am Mailserver und Absender; Passwort besser mit `MAIL_PASSWORD_FILE` |
 | `FLOW_EVENT_TARGETS`, `FLOW_EVENT_KEY` | leer | Empfänger der Ereignisse und Schlüssel zum Signieren |
+
+## Hinweise per E-Mail
+
+1. Mailserver mit den Werten `MAIL_*` eintragen und die Container neu starten.
+2. Unter «Funktionen» je Funktion ein Funktionspostfach erfassen, keine persönliche Adresse.
+3. Unter «Einstellungen › Automatik» einschalten. Ohne Mailserver lehnt Flow das ab.
+
+Der Versand läuft werktags um 07:00. Von Hand: `docker exec -u www-data eduksx-flow php artisan flow:hinweise-senden`.
 
 ## Echtbetrieb
 

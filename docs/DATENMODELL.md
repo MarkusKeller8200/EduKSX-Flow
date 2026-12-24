@@ -15,7 +15,7 @@ und wo das Modell bewusst von der Skizze in [KONZEPT-FLOW](KONZEPT-FLOW.md) Absc
 
 | Tabelle | Zweck | Datenklasse | Löschfrist |
 | --- | --- | --- | --- |
-| `functions` | Funktionen der Schule mit Gruppe und vorgesetzter Funktion | intern | bleibt, abschaltbar |
+| `functions` | Funktionen der Schule mit Gruppe, vorgesetzter Funktion und Funktionspostfach | intern | bleibt, abschaltbar |
 | `catalog_entries` | Kompetenzen, Aufgabenbereiche und Schulhäuser | intern | bleibt, abschaltbar |
 | `escalation_rules` | Stufen der Eskalation je Fristart | intern | bleibt, abschaltbar |
 | `responsibility_tasks` | Funktionendiagramm: Aufgabe, Kompetenz je Funktion mit Merkmalen | intern | bleibt |
