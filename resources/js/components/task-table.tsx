@@ -24,20 +24,37 @@ export default function TaskTable({
     label: string;
     actions?: boolean;
 }) {
+    const state = (task: Task) => (
+        <span className="flex flex-wrap gap-1">
+            <StepBadge status={task.status} />
+            <DeadlineBadge deadline={task.deadline} />
+        </span>
+    );
+    const buttons = (task: Task) =>
+        actions ? (
+            <StepActions
+                runId={task.run.id}
+                step={task}
+                functions={functions}
+            />
+        ) : null;
+
     return (
         <Table scrollLabel={label}>
             <TableHeader>
                 <TableRow>
                     <TableHead>Schritt</TableHead>
                     <TableHead>Frist</TableHead>
-                    <TableHead>Stand</TableHead>
-                    {actions ? <TableHead>Aktion</TableHead> : null}
+                    <TableHead className="max-md:hidden">Stand</TableHead>
+                    {actions ? (
+                        <TableHead className="max-md:hidden">Aktion</TableHead>
+                    ) : null}
                 </TableRow>
             </TableHeader>
             <TableBody>
                 {tasks.map((task) => (
                     <TableRow key={task.id}>
-                        <TableCell className="min-w-56">
+                        <TableCell className="md:min-w-56">
                             <span className="font-medium">{task.title}</span>
                             <span className="block text-sm">
                                 <TextLink href={`/ablaeufe/${task.run.id}`}>
@@ -61,23 +78,21 @@ export default function TaskTable({
                                     {task.error}
                                 </span>
                             ) : null}
+                            {/* Auf dem Telefon ohne seitliches Schieben bedienbar */}
+                            <span className="mt-2 grid gap-2 md:hidden">
+                                {state(task)}
+                                {buttons(task)}
+                            </span>
                         </TableCell>
                         <TableCell>
                             <DueOn {...task} />
                         </TableCell>
-                        <TableCell>
-                            <span className="flex flex-wrap gap-1">
-                                <StepBadge status={task.status} />
-                                <DeadlineBadge deadline={task.deadline} />
-                            </span>
+                        <TableCell className="max-md:hidden">
+                            {state(task)}
                         </TableCell>
                         {actions ? (
-                            <TableCell>
-                                <StepActions
-                                    runId={task.run.id}
-                                    step={task}
-                                    functions={functions}
-                                />
+                            <TableCell className="max-md:hidden">
+                                {buttons(task)}
                             </TableCell>
                         ) : null}
                     </TableRow>

@@ -186,50 +186,50 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 
 | ID | Anforderung | Priorität | Herkunft im Prototyp | Status |
 | --- | --- | --- | --- | --- |
-| FLW-F-01 | Ablaufvorlagen mit Code, Titel, Gruppe, Stichtagname, Beschreibung und Startfeldern (Text, Zahl, Datum, Auswahl, Person). | MUSS | Ablaufvorlagen | Offen |
-| FLW-F-02 | Schritte mit Titel, verantwortlicher Rolle, Frist relativ zum Stichtag (`T−21`), Vorgängern, Bedingung, zu informierenden Rollen, Nummer im Funktionendiagramm. | MUSS | Vorlage › Schritte | Offen |
-| FLW-F-03 | **Quellenangabe bei jedem Schritt** (Gesetz/Paragraf, Merkblatt, interne Grundlage) mit Quellenverzeichnis je Vorlage. | MUSS (BESCHLOSSEN) | Quellen | Offen |
-| FLW-F-04 | Ein Schritt ruft höchstens einen Vorgang aus dem Vorgangsregister auf; Parameter mit Platzhaltern aus Startfeldern, Datumsrechnung (`{stichtag-14}`) und Ergebnissen früherer Schritte (`{o5.benutzername}`). | MUSS | Vorgänge, Platzhalter | Offen |
-| FLW-F-05 | Vorgangsregister: jedes Modul meldet Vorgänge mit Parametern, Ergebnis und Antwortart (sofort / mit Rückmeldung). | MUSS | Vorgänge der Module | Offen |
-| FLW-F-06 | Prüfung vor Freigabe: Kreise, fehlende Parameter, unbekannte Platzhalter, Ergebnisse noch nicht vorhanden, Frist vor Vorgänger, Rolle gegen Funktionendiagramm (V/I). | MUSS | Vorlage › Prüfung | Offen |
-| FLW-F-07 | Versionierung: Änderungen an freigegebener Vorlage ergeben einen Entwurf mit neuer Version; freigeben durch berechtigte Rolle (SV bereitet vor, RV gibt frei). | MUSS | Versionierung | Offen |
-| FLW-F-08 | Ablaufbild (Bahnen je Rolle, Reihenfolge) zu jeder Vorlage. | SOLL | Ablaufbild | Offen |
-| FLW-F-09 | Ablauf starten mit Kontext und Stichtag; Vorschau mit Fristen und entfallenden Schritten; Ablauf arbeitet mit Kopie der Vorlage. | MUSS | Ablauf starten | Offen |
-| FLW-F-10 | Motor: Schritt wird «bereit», wenn Vorgänger erledigt sind; automatische Schritte laufen bei erreichter Frist; Rückmeldungen schliessen Schritte ab; Fehler mit «Erneut versuchen». | MUSS | Laufende Abläufe | Offen |
-| FLW-F-11 | Meine Aufgaben je Rolle/Person mit Frist und Überfälligkeit; Schritte erledigen, überspringen (mit Begründung), Frist/Zuständigkeit ändern. | MUSS | Meine Aufgaben | Offen |
-| FLW-F-12 | Hinweise an informierte Rollen (Start, Abschluss, Fehler). | SOLL | Hinweise | Offen |
-| FLW-F-13 | Aufrufprotokoll mit aufgelösten Parametern, Antwort, Status, Auslöser – nachvollziehbar und unveränderbar. | MUSS | Aufrufprotokoll | Offen |
-| FLW-F-14 | Funktionendiagramm pflegen (Nummer, Aufgabe, Kompetenz je Rolle); Vorschläge und Warnungen in der Vorlage. | SOLL | Funktionendiagramm | Offen |
-| FLW-F-20 | Termin aus `planner` mit einer Ablaufvorlage verknüpfen; «Ablauf starten» übernimmt das Datum des Termins als Stichtag. | MUSS | Verknüpfung | Offen |
-| FLW-F-21 | Abläufe automatisch starten durch Ereignisse anderer Module (Datensatz erstellt/geändert, Status geändert, z. B. «Anstellung genehmigt» → Onboarding), durch Termine aus `planner` (Start, sobald der erste Schritt fällig wird) und durch den Abschluss eines anderen Ablaufs; doppelte Starts werden protokolliert statt ausgeführt. | MUSS | Auslöser | Offen |
-| FLW-F-23 | 45 Ablaufvorlagen des Prototyps als Startpaket (nach Prüfung der Quellen «ZU PRÜFEN»). | SOLL | Vorlagen | Offen |
-| FLW-F-24 | Arten von Schritten: Aufgabe, Aufruf an Modul, Genehmigung (Ablehnung mit Begründung), Entscheidung (Möglichkeiten), Nachweis, Termin, Warten bis Frist, Benachrichtigung, Unterprozess. | MUSS | Vorlage › Schritt (Art) | Offen |
-| FLW-F-25 | Verzweigung: Bedingung auf das Ergebnis eines früheren Schritts; entfällt ein Zweig, entfallen die Schritte, die nur auf ihn warten. Prüfung: der entscheidende Schritt muss Vorgänger sein. | MUSS | Zweige | Offen |
-| FLW-F-26 | Unterprozess startet eine freigegebene Vorlage mit übernommenen Startwerten und schliesst den Schritt bei deren Abschluss ab; Kreise werden bei der Prüfung erkannt. | MUSS | Unterprozess | Offen |
-| FLW-F-27 | Fristarten gesetzlich (Quelle mit Paragraf Pflicht), intern, Empfehlung; Eskalationsstufen je Fristart (Erinnerung, überfällig, vorgesetzte Stelle, Leitung); blockierte Schritte mit abgelaufener Frist als «Frist gefährdet». | MUSS | Fristen, Eskalation | Offen |
-| FLW-F-28 | Eingriffe durch Prozessverantwortliche mit Begründung: pausieren/fortsetzen, abbrechen (Unterprozesse mit, Kompensationshinweis für ausgeführte Aufrufe), Stichtag verschieben, Schritt überspringen, wieder öffnen (ohne automatische Wiederholung), Zuständigkeit ändern, Schritt einfügen. | MUSS | Eingriffe | Offen |
-| FLW-F-29 | Journal je Ablauf (Start, Entscheide, Unterprozesse, Eskalationen ab Stufe 3, Eingriffe) getrennt vom Aufrufprotokoll. | MUSS | Journal | Offen |
-| FLW-F-32 | Stellvertretung während Abwesenheiten (Aufgaben, Hinweise, Eskalationen an die Vertretung) und Delegation einzelner Schritte (Verantwortung bleibt; Merkmal «nicht delegierbar» beachtet). | MUSS | Stellvertretungen, Delegieren | Offen |
-| FLW-F-33 | Vier-Augen-Prinzip: nach einer Genehmigung zweite Prüfung durch eine andere Funktion; Mehrfachgenehmigung mit Quorum (alle, Mehrheit, mindestens n). | MUSS | Genehmigung | Offen |
-| FLW-F-34 | Rollenbasierte Übersicht (Entscheide, Eskalationen, gesetzliche Fristen, Fehler, Belastung je Funktion). | SOLL | Übersicht | Offen |
-| FLW-F-36 | Prozesslenkung: Prozessblatt (Nummer, Kategorie, Schutzbedarf, Reviewintervall, Gültigkeit, Dokumente), Freigabe mit Änderungsbegründung, Versionsverlauf, Prozessreviews, Prozesslandkarte. | SOLL | Stufe 3 | Offen |
-| FLW-F-37 | Rechtsgrundlagen: Rückwärtssuche, Schritte ohne geprüfte Grundlage, Änderung einer Rechtsgrundlage (im Betrieb aus EduKSX-Codex) löst Reviews aus. | SOLL | Rechtsgrundlagen | Offen |
-| FLW-F-38 | Vorlagenbibliothek mit Versionsvergleich und Drei-Wege-Abgleich; lokale Anpassungen werden nie überschrieben, laufende Abläufe nie verändert. | SOLL | Bibliothek | Offen |
-| FLW-F-39 | Quellenverweis je Schritt strukturiert: Erlass bzw. Merkblatt aus EduKSX-Codex, Stelle (§), geprüfte Fassung; Freitext nur für schuleigene Unterlagen (E23, E24). | SOLL | Rechtsgrundlagen › EduKSX-Codex | Offen |
-| FLW-F-40 | Abgleich mit EduKSX-Codex: neue Fassung eines verwendeten Erlasses macht den Review der betroffenen Vorlagen fällig (nicht doppelt); Prüfauftrag an die Prozessverantwortlichen. | SOLL | Abgleich mit EduKSX-Codex | Offen |
-| FLW-F-31 | Einstellungen: Kataloge Kompetenzen, Funktionen (gruppiert), Aufgabenbereiche und Eskalation mit Kürzel, Bezeichnung, Beschreibung, Tooltip, Farbe, Aktiv; verwendete Einträge nur deaktivieren. Funktionendiagramm später in EduKSX-Organization (E15). | SOLL | Einstellungen | Offen |
-| FLW-F-30 | Auslöseprotokoll mit Quelle, Vorlage, Ergebnis (gestartet, doppelt, ohne Ablauf). | SOLL | Auslöser | Offen |
-| FLW-F-41 | Fristen offener Schritte an `planner` liefern, damit sie im Kalender erscheinen (nur für berechtigte Rollen). | SOLL | Kalender (E25) | Offen |
+| FLW-F-01 | Ablaufvorlagen mit Code, Titel, Gruppe, Stichtagname, Beschreibung und Startfeldern (Text, Zahl, Datum, Auswahl, Person). | MUSS | Ablaufvorlagen | Im Test |
+| FLW-F-02 | Schritte mit Titel, verantwortlicher Rolle, Frist relativ zum Stichtag (`T−21`), Vorgängern, Bedingung, zu informierenden Rollen, Nummer im Funktionendiagramm. | MUSS | Vorlage › Schritte | Im Test |
+| FLW-F-03 | **Quellenangabe bei jedem Schritt** (Gesetz/Paragraf, Merkblatt, interne Grundlage) mit Quellenverzeichnis je Vorlage. | MUSS (BESCHLOSSEN) | Quellen | Im Test |
+| FLW-F-04 | Ein Schritt ruft höchstens einen Vorgang aus dem Vorgangsregister auf; Parameter mit Platzhaltern aus Startfeldern, Datumsrechnung (`{stichtag-14}`) und Ergebnissen früherer Schritte (`{o5.benutzername}`). | MUSS | Vorgänge, Platzhalter | Im Test |
+| FLW-F-05 | Vorgangsregister: jedes Modul meldet Vorgänge mit Parametern, Ergebnis und Antwortart (sofort / mit Rückmeldung). | MUSS | Vorgänge der Module | Im Test |
+| FLW-F-06 | Prüfung vor Freigabe: Kreise, fehlende Parameter, unbekannte Platzhalter, Ergebnisse noch nicht vorhanden, Frist vor Vorgänger, Rolle gegen Funktionendiagramm (V/I). | MUSS | Vorlage › Prüfung | Im Test |
+| FLW-F-07 | Versionierung: Änderungen an freigegebener Vorlage ergeben einen Entwurf mit neuer Version; freigeben durch berechtigte Rolle (SV bereitet vor, RV gibt frei). | MUSS | Versionierung | Im Test |
+| FLW-F-08 | Ablaufbild (Bahnen je Rolle, Reihenfolge) zu jeder Vorlage. | SOLL | Ablaufbild | Im Test |
+| FLW-F-09 | Ablauf starten mit Kontext und Stichtag; Vorschau mit Fristen und entfallenden Schritten; Ablauf arbeitet mit Kopie der Vorlage. | MUSS | Ablauf starten | Im Test |
+| FLW-F-10 | Motor: Schritt wird «bereit», wenn Vorgänger erledigt sind; automatische Schritte laufen bei erreichter Frist; Rückmeldungen schliessen Schritte ab; Fehler mit «Erneut versuchen». | MUSS | Laufende Abläufe | Im Test |
+| FLW-F-11 | Meine Aufgaben je Rolle/Person mit Frist und Überfälligkeit; Schritte erledigen, überspringen (mit Begründung), Frist/Zuständigkeit ändern. | MUSS | Meine Aufgaben | Im Test |
+| FLW-F-12 | Hinweise an informierte Rollen (Start, Abschluss, Fehler). | SOLL | Hinweise | Im Test |
+| FLW-F-13 | Aufrufprotokoll mit aufgelösten Parametern, Antwort, Status, Auslöser – nachvollziehbar und unveränderbar. | MUSS | Aufrufprotokoll | Im Test |
+| FLW-F-14 | Funktionendiagramm pflegen (Nummer, Aufgabe, Kompetenz je Rolle); Vorschläge und Warnungen in der Vorlage. | SOLL | Funktionendiagramm | Im Test |
+| FLW-F-20 | Termin aus `planner` mit einer Ablaufvorlage verknüpfen; «Ablauf starten» übernimmt das Datum des Termins als Stichtag. | MUSS | Verknüpfung | Im Test |
+| FLW-F-21 | Abläufe automatisch starten durch Ereignisse anderer Module (Datensatz erstellt/geändert, Status geändert, z. B. «Anstellung genehmigt» → Onboarding), durch Termine aus `planner` (Start, sobald der erste Schritt fällig wird) und durch den Abschluss eines anderen Ablaufs; doppelte Starts werden protokolliert statt ausgeführt. | MUSS | Auslöser | Im Test |
+| FLW-F-23 | 45 Ablaufvorlagen des Prototyps als Startpaket (nach Prüfung der Quellen «ZU PRÜFEN»). | SOLL | Vorlagen | Im Test |
+| FLW-F-24 | Arten von Schritten: Aufgabe, Aufruf an Modul, Genehmigung (Ablehnung mit Begründung), Entscheidung (Möglichkeiten), Nachweis, Termin, Warten bis Frist, Benachrichtigung, Unterprozess. | MUSS | Vorlage › Schritt (Art) | Im Test |
+| FLW-F-25 | Verzweigung: Bedingung auf das Ergebnis eines früheren Schritts; entfällt ein Zweig, entfallen die Schritte, die nur auf ihn warten. Prüfung: der entscheidende Schritt muss Vorgänger sein. | MUSS | Zweige | Im Test |
+| FLW-F-26 | Unterprozess startet eine freigegebene Vorlage mit übernommenen Startwerten und schliesst den Schritt bei deren Abschluss ab; Kreise werden bei der Prüfung erkannt. | MUSS | Unterprozess | Im Test |
+| FLW-F-27 | Fristarten gesetzlich (Quelle mit Paragraf Pflicht), intern, Empfehlung; Eskalationsstufen je Fristart (Erinnerung, überfällig, vorgesetzte Stelle, Leitung); blockierte Schritte mit abgelaufener Frist als «Frist gefährdet». | MUSS | Fristen, Eskalation | Im Test |
+| FLW-F-28 | Eingriffe durch Prozessverantwortliche mit Begründung: pausieren/fortsetzen, abbrechen (Unterprozesse mit, Kompensationshinweis für ausgeführte Aufrufe), Stichtag verschieben, Schritt überspringen, wieder öffnen (ohne automatische Wiederholung), Zuständigkeit ändern, Schritt einfügen. | MUSS | Eingriffe | Im Test |
+| FLW-F-29 | Journal je Ablauf (Start, Entscheide, Unterprozesse, Eskalationen ab Stufe 3, Eingriffe) getrennt vom Aufrufprotokoll. | MUSS | Journal | Im Test |
+| FLW-F-32 | Stellvertretung während Abwesenheiten (Aufgaben, Hinweise, Eskalationen an die Vertretung) und Delegation einzelner Schritte (Verantwortung bleibt; Merkmal «nicht delegierbar» beachtet). | MUSS | Stellvertretungen, Delegieren | Im Test |
+| FLW-F-33 | Vier-Augen-Prinzip: nach einer Genehmigung zweite Prüfung durch eine andere Funktion; Mehrfachgenehmigung mit Quorum (alle, Mehrheit, mindestens n). | MUSS | Genehmigung | Im Test |
+| FLW-F-34 | Rollenbasierte Übersicht (Entscheide, Eskalationen, gesetzliche Fristen, Fehler, Belastung je Funktion). | SOLL | Übersicht | Im Test |
+| FLW-F-36 | Prozesslenkung: Prozessblatt (Nummer, Kategorie, Schutzbedarf, Reviewintervall, Gültigkeit, Dokumente), Freigabe mit Änderungsbegründung, Versionsverlauf, Prozessreviews, Prozesslandkarte. | SOLL | Stufe 3 | Im Test |
+| FLW-F-37 | Rechtsgrundlagen: Rückwärtssuche, Schritte ohne geprüfte Grundlage, Änderung einer Rechtsgrundlage (im Betrieb aus EduKSX-Codex) löst Reviews aus. | SOLL | Rechtsgrundlagen | Im Test |
+| FLW-F-38 | Vorlagenbibliothek mit Versionsvergleich und Drei-Wege-Abgleich; lokale Anpassungen werden nie überschrieben, laufende Abläufe nie verändert. | SOLL | Bibliothek | Im Test |
+| FLW-F-39 | Quellenverweis je Schritt strukturiert: Erlass bzw. Merkblatt aus EduKSX-Codex, Stelle (§), geprüfte Fassung; Freitext nur für schuleigene Unterlagen (E23, E24). | SOLL | Rechtsgrundlagen › EduKSX-Codex | Im Test |
+| FLW-F-40 | Abgleich mit EduKSX-Codex: neue Fassung eines verwendeten Erlasses macht den Review der betroffenen Vorlagen fällig (nicht doppelt); Prüfauftrag an die Prozessverantwortlichen. | SOLL | Abgleich mit EduKSX-Codex | Im Test |
+| FLW-F-31 | Einstellungen: Kataloge Kompetenzen, Funktionen (gruppiert), Aufgabenbereiche und Eskalation mit Kürzel, Bezeichnung, Beschreibung, Tooltip, Farbe, Aktiv; verwendete Einträge nur deaktivieren. Funktionendiagramm später in EduKSX-Organization (E15). | SOLL | Einstellungen | Im Test |
+| FLW-F-30 | Auslöseprotokoll mit Quelle, Vorlage, Ergebnis (gestartet, doppelt, ohne Ablauf). | SOLL | Auslöser | Im Test |
+| FLW-F-41 | Fristen offener Schritte an `planner` liefern, damit sie im Kalender erscheinen (nur für berechtigte Rollen). | SOLL | Kalender (E25) | Im Test |
 
 ### 6.2 Nicht fachlich
 
 | ID | Anforderung | Priorität | Status |
 | --- | --- | --- | --- |
-| FLW-NF-01 | Motor läuft serverseitig als geplanter Job (mind. alle 15 Min. und bei jedem Ereignis); idempotent, kein Schritt wird doppelt ausgelöst. | MUSS | Offen |
-| FLW-NF-02 | Aufrufe an Module mit Zeitlimit, Wiederholung mit Backoff, Idempotenzschlüssel (Aufruf-ID); Modul-Ausfall blockiert nur betroffene Schritte. | MUSS | Offen |
-| FLW-NF-03 | Aufrufprotokoll nur anhängend (append-only), Aufbewahrung gemäss Aktenführung (ab 1.1.2029 digital, ZU PRÜFEN). | MUSS | Offen |
-| FLW-NF-05 | Zeitzone Europe/Zurich; Arbeitstage, Feiertage und Ferien kommen aus `planner`. | MUSS | Offen |
-| FLW-NF-06 | Rollen aus EduKSX-Ident; Aufgaben nur für eigene Rollen sichtbar, Übersicht für Schulverwaltung/Schulleitung. | MUSS | Offen |
+| FLW-NF-01 | Motor läuft serverseitig als geplanter Job (mind. alle 15 Min. und bei jedem Ereignis); idempotent, kein Schritt wird doppelt ausgelöst. | MUSS | Im Test |
+| FLW-NF-02 | Aufrufe an Module mit Zeitlimit, Wiederholung mit Backoff, Idempotenzschlüssel (Aufruf-ID); Modul-Ausfall blockiert nur betroffene Schritte. | MUSS | Im Test |
+| FLW-NF-03 | Aufrufprotokoll nur anhängend (append-only), Aufbewahrung gemäss Aktenführung (ab 1.1.2029 digital, ZU PRÜFEN). | MUSS | Im Test |
+| FLW-NF-05 | Zeitzone Europe/Zurich; Arbeitstage, Feiertage und Ferien kommen aus `planner`. | MUSS | In Arbeit |
+| FLW-NF-06 | Rollen aus EduKSX-Ident; Aufgaben nur für eigene Rollen sichtbar, Übersicht für Schulverwaltung/Schulleitung. | MUSS | Im Test |
 
 ## 7. Umsetzung
 
@@ -369,5 +369,7 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 11. Verlauf
 
+- 2026-12-24: Umsetzung der Anforderungen in Abschnitt 6 im Test (Version 0.1.0). Offen bleibt FLW-NF-05: Flow rechnet in
+  Kalendertagen, bis EduKSX-Planner Schultage liefert. Abweichungen beim Datenmodell: [DATENMODELL](DATENMODELL.md).
 - 2026-12-24: Konzeptentwurf aus Prototyp 0.17.5, Konzept des Prototyps, Pflichtenheft und Chats zusammengeführt; E25 per Kachel
   entschieden, Kalender nach `planner` verschoben.

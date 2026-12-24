@@ -252,7 +252,7 @@ export default function LegalSources({
                                             <Button
                                                 size="sm"
                                                 variant="outline"
-                                                aria-label={`${s.code} bearbeiten`}
+                                                aria-label={`${s.code} ändern`}
                                                 onClick={() => editSource(s)}
                                             >
                                                 Ändern
@@ -261,7 +261,7 @@ export default function LegalSources({
                                                 <Button
                                                     size="sm"
                                                     variant="outline"
-                                                    aria-label={`Änderung bei ${s.code} melden`}
+                                                    aria-label={`Änderung melden bei ${s.code}`}
                                                     onClick={() => report(s)}
                                                 >
                                                     Änderung melden

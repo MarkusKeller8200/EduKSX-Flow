@@ -77,7 +77,7 @@ web_commit_signoff = "auto"       # Sign-off bei Commits im Browser (DCO); auto:
 secret_scanning = "auto"          # Secret Scanning + Push-Schutz; auto: öffentlich an (privat kostenpflichtig)
 branch_schutz = true              # Rulesets: Standard-Branch nicht löschen/force-pushen, Versions-Tags v* unveränderlich
 branch_schutz_ohne = ""            # Pflicht-Begründung, wenn branch_schutz = false (sonst Konformität «nicht bestanden»)
-pflicht_pruefungen = ["pruefungen"] # Status-Checks vor dem Merge (Job-Namen, z. B. ["pruefungen"]); start.py: team/öffentlich → ["pruefungen"]
+pflicht_pruefungen = ["ci", "postgres", "image"] # Status-Checks vor dem Merge (Job-Namen, z. B. ["pruefungen"]); start.py: team/öffentlich → ["pruefungen"]
 lineare_historie = "auto"         # keine Merge-Commits auf dem Standard-Branch; auto: öffentlich an
 
 [sponsoring]
@@ -153,7 +153,7 @@ release_titel = "{kurz} {version}"
 # Workflows (Namen), die für den Release-Commit grün sein müssen, z. B. ["pruefungen"] oder ["pruefungen", "installer"].
 # Leer = Release ohne Prüfung – das ist nur mit Begründung in «ohne_pruefung» eine gewollte Ausnahme; sonst warnen
 # release.py und apply.py (start.py trägt «pruefungen» ein).
-release_nach = ["pruefungen"]
+release_nach = ["ci"]
 ohne_pruefung = ""                # Begründung für ein Release ohne Prüfung, z. B. "reines Doku-Repository"
 # Workflows (Name oder Datei), die nach einem neuen Release starten sollen, z. B. ["paket"] für ein npm-Paket am
 # Release. Sie brauchen «workflow_dispatch» mit der Eingabe «tag» (z. B. v0.2.0). Nötig, weil ein Release, das
@@ -205,7 +205,7 @@ timeout_minuten = 60
 [ci]
 # Workflow «pruefungen»: Prüfbefehl auf allen Zielsystemen, Fehler als Anmerkungen. Als Pflichtprüfung bzw. für
 # release_nach den Namen «pruefungen» verwenden.
-aktiv = true
+aktiv = false                     # eigener Workflow ci.yml: Die Runner bringen kein PHP 8.5 mit
 befehl = ""                       # leer = projekt.pruefbefehl
 vorbereiten = "composer install --no-interaction --no-progress && npm ci" # z. B. "npm ci", "composer install --no-interaction", "pip install -r requirements.txt"
 betriebssysteme = "auto"          # auto: web → ubuntu; desktop → windows + macos; beides → alle drei
@@ -412,7 +412,7 @@ milestone_admins = []
 [actions]
 erlaubte_actions = "ausgewaehlt"  # «alle», «ausgewaehlt» (GitHub-eigene + verifizierte + Liste) oder «nur_github»
 verifizierte_erlauben = true      # Actions von verifizierten Erstellern (Marketplace-Haken)
-zusaetzlich_erlaubt = []          # weitere Actions, z. B. ["shivammathur/setup-php@*"]
+zusaetzlich_erlaubt = ["shivammathur/setup-php@*"] # weitere Actions, z. B. ["shivammathur/setup-php@*"]
 sha_pinning = "auto"              # Actions nur mit Commit-SHA erlauben; auto: öffentlich an (Workflows des Blueprints sind gepinnt)
 aufbewahrung_tage = "auto"        # Artefakte/Protokolle; auto: öffentlich 90, privat 30
 fork_freigabe = "all_external_contributors"  # öffentlich: Workflows aus Forks erst nach Freigabe
@@ -442,7 +442,7 @@ audit = true
 audit_schwelle = "high"           # low, moderate, high oder critical
 
 [dependabot]
-oekosysteme = ["github-actions", "composer", "npm"] # z. B. ["github-actions", "composer", "npm", "pip", "docker"]
+oekosysteme = ["github-actions", "composer", "npm", "docker"] # z. B. ["github-actions", "composer", "npm", "pip", "docker"]
 intervall = "weekly"
 # Neue Paketversionen erst nach so vielen Tagen vorschlagen (Schutz vor frisch veröffentlichten, kompromittierten
 # Paketen); Sicherheits-Updates kommen trotzdem sofort. 0 = aus

@@ -1,0 +1,185 @@
+name: ci
+
+# Prüfungen von EduKSX-Flow mit PHP 8.5 und Node 26. Ersetzt den Workflow «pruefungen» des Blueprints, weil die Runner
+# kein PHP 8.5 mitbringen ([ci] aktiv = false in .github/blueprint.toml).
+#   ci               composer ci:check auf SQLite, OpenAPI-Regeln, bekannte Lücken – auch im Entwurf
+#   postgres         dieselben Tests auf PostgreSQL 18
+#   image            Image bauen und starten, Update mit Sicherung, danach axe-core auf allen Seiten
+# Entwürfe prüfen nur «ci»; beim Wechsel auf «Bereit zur Prüfung» läuft alles. Reine Doku-Änderungen überspringen die
+# Prüfungen (Regeln in .github/blueprint/ci_plan.py); übersprungene Jobs gelten als bestanden.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  aenderungen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      nur_doku: ${{ steps.p.outputs.nur_doku }}
+      voll: ${{ steps.p.outputs.voll }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: p
+        name: Umfang bestimmen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, ".github/blueprint")
+          import ci_plan
+          cfg, ev = ci_plan.release.config(), ci_plan.event()
+          nur = ci_plan.only_docs(ci_plan.changed_files(ev), ci_plan.doc_patterns(cfg, "ci"))
+          entwurf = bool((ev.get("pull_request") or {}).get("draft"))
+          if nur:
+              print("::notice title=ci übersprungen::nur Dokumentation geändert")
+          elif entwurf:
+              print("::notice title=ci eingeschränkt::Entwurf – PostgreSQL und Image bei «Bereit zur Prüfung»")
+          ci_plan.write_outputs({"nur_doku": "true" if nur else "false",
+                                 "voll": "false" if nur or entwurf else "true"})
+          PY
+
+  ci:
+    needs: aenderungen
+    # !cancelled(): scheitert «aenderungen», läuft die Prüfung trotzdem
+    if: ${{ !cancelled() && needs.aenderungen.outputs.nur_doku != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # Tags für die Prüfung der Version
+      - name: PHP 8.5
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+          coverage: none
+      - name: Node 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      - name: Zwischenspeicher Composer und npm
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/composer
+            ~/.npm
+          key: deps-${{ runner.os }}-${{ hashFiles('composer.lock', 'package-lock.json') }}
+          restore-keys: |
+            deps-${{ runner.os }}-
+      - name: Anwendung einrichten
+        run: composer setup
+      - name: Bekannte Lücken in Abhängigkeiten
+        run: |
+          composer audit --no-dev --ignore-severity=low --ignore-severity=medium --abandoned=report
+          npm audit --omit=dev --audit-level=high
+      - name: Version und CHANGELOG
+        run: python3 .github/blueprint/release.py check
+      - name: OpenAPI nach dem Regelsatz eduksx
+        run: npx --yes @stoplight/spectral-cli@6.17.1 lint openapi/flow-v1.json --fail-severity=warn
+      - name: composer ci:check
+        run: composer ci:check
+
+  postgres:
+    needs: aenderungen
+    if: ${{ !cancelled() && needs.aenderungen.outputs.nur_doku != 'true' && needs.aenderungen.outputs.voll != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: flow
+          POSTGRES_PASSWORD: flow
+          POSTGRES_DB: flow_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U flow" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      DB_DATABASE: flow_test
+      DB_USERNAME: flow
+      DB_PASSWORD: flow
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: PHP 8.5
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          extensions: pdo_pgsql
+          tools: composer:v2
+          coverage: none
+      - name: Abhängigkeiten
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          cp .env.example .env
+          php artisan key:generate
+      - name: Migrationen und Grundbestand auf PostgreSQL
+        run: |
+          php artisan migrate --force
+          php artisan flow:grundbestand
+          php artisan flow:demo
+          php artisan flow:motor
+      - name: Tests auf PostgreSQL
+        # PHPUnit direkt: phpunit.xml gilt, nur die DB_*-Werte aus env überschreiben SQLite :memory:
+        env:
+          APP_ENV: testing
+        run: vendor/bin/phpunit
+
+  image:
+    needs: aenderungen
+    if: ${{ !cancelled() && needs.aenderungen.outputs.nur_doku != 'true' && needs.aenderungen.outputs.voll != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: docker
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Image bauen
+        run: docker build --build-arg APP_BUILD="$GITHUB_SHA" -t eduksx-flow:local ..
+      - name: Starten und Update mit Sicherung
+        run: |
+          docker compose up -d --no-build --wait --wait-timeout 180
+          docker compose up -d --no-build --wait --wait-timeout 180 --force-recreate
+          docker exec eduksx-flow sh -c 'ls storage/app/backups/vor-update-*.sqlite'
+          curl -fsS http://localhost:8090/version.json | grep "${GITHUB_SHA::7}"
+      - name: Barrierefreiheit aller Seiten
+        working-directory: .
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.66.0 @axe-core/playwright@4.14.1
+          npx playwright install --with-deps chromium
+          docker exec -u www-data eduksx-flow php artisan flow:demo
+          passwort="$(docker exec -u www-data eduksx-flow php artisan flow:konto-anlegen anna.muster@schule.example --name='Anna Muster' --rolle=admin --funktionen=SV,SL,ICT 2>/dev/null | sed -n 's/^Einmal-Passwort: //p')"
+          node scripts/barrierefreiheit.mjs http://localhost:8090 anna.muster@schule.example "$passwort"
+      - name: Start mit PostgreSQL
+        env:
+          DB_PASSWORD: nur-fuer-diese-pruefung
+        run: |
+          docker compose down -v
+          docker compose -f compose.yaml -f compose.postgres.yaml up -d --no-build --wait --wait-timeout 180
+          curl -fsS -o /dev/null http://localhost:8090/anmelden
+      - name: Meldungen bei Fehler
+        if: ${{ failure() }}
+        run: docker logs --tail 100 eduksx-flow

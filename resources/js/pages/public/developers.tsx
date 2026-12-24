@@ -31,7 +31,7 @@ export default function Developers({ repository }: PublicProps) {
             <InfoSection title="Lokal starten">
                 <CodeBlock
                     variant="console"
-                    code={`git clone ${repository}\ncd EduKSX-Flow\ndocker compose up -d --build`}
+                    code={`git clone ${repository}\ncd EduKSX-Flow/docker\ndocker compose up -d --build`}
                 />
                 <p>
                     Unter Windows erledigt das Script{' '}

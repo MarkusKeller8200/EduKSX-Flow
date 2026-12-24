@@ -254,7 +254,7 @@ export default function Responsibilities({
                                             <Button
                                                 size="sm"
                                                 variant="outline"
-                                                aria-label={`Aufgabe ${task.number} bearbeiten`}
+                                                aria-label={`Aufgabe ${task.number} ändern`}
                                                 onClick={() => editTask(task)}
                                             >
                                                 Ändern

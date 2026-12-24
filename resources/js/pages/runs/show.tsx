@@ -356,6 +356,16 @@ function StepTable({
     functions: FlowFunction[];
     titles: Map<string, string>;
 }) {
+    const state = (step: Step) => <StepState step={step} />;
+    const buttons = (step: Step) => (
+        <StepActions
+            runId={runId}
+            step={step}
+            functions={functions}
+            interventions
+        />
+    );
+
     return (
         <Table scrollLabel="Schritte">
             <TableHeader>
@@ -364,8 +374,8 @@ function StepTable({
                     <TableHead>Schritt</TableHead>
                     <TableHead>Zuständig</TableHead>
                     <TableHead>Frist</TableHead>
-                    <TableHead>Stand</TableHead>
-                    <TableHead>Aktion</TableHead>
+                    <TableHead className="max-md:hidden">Stand</TableHead>
+                    <TableHead className="max-md:hidden">Aktion</TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
@@ -380,7 +390,7 @@ function StepTable({
                         }
                     >
                         <TableCell numeric>{step.position}</TableCell>
-                        <TableCell className="min-w-64">
+                        <TableCell className="md:min-w-64">
                             <span className="font-medium">{step.title}</span>
                             <span className="block text-sm text-muted-foreground">
                                 {step.operation
@@ -392,6 +402,11 @@ function StepTable({
                                 <Badge variant="outline">eingefügt</Badge>
                             ) : null}
                             <StepDetails step={step} titles={titles} />
+                            {/* Auf dem Telefon ohne seitliches Schieben bedienbar */}
+                            <div className="mt-2 grid gap-2 md:hidden">
+                                {state(step)}
+                                {buttons(step)}
+                            </div>
                         </TableCell>
                         <TableCell>
                             <FunctionBadge
@@ -406,50 +421,52 @@ function StepTable({
                                 {offset(step.offset_days)}
                             </span>
                         </TableCell>
-                        <TableCell className="min-w-36">
-                            <span className="flex flex-wrap gap-1">
-                                <StepBadge status={step.status} />
-                                <DeadlineBadge deadline={step.deadline} />
-                            </span>
-                            {step.error ? (
-                                <span className="block text-sm text-destructive">
-                                    {step.error}
-                                </span>
-                            ) : null}
-                            <Pairs values={step.result} />
-                            {step.done_on ? (
-                                <span className="block text-xs text-muted-foreground">
-                                    {day(step.done_on)}
-                                    {step.done_by ? `, ${step.done_by}` : ''}
-                                </span>
-                            ) : null}
-                            {step.remark ? (
-                                <span className="block text-xs text-muted-foreground">
-                                    {step.remark}
-                                </span>
-                            ) : null}
-                            {step.child_run_id && step.status !== 'running' ? (
-                                <span className="block text-sm">
-                                    <TextLink
-                                        href={`/ablaeufe/${step.child_run_id}`}
-                                    >
-                                        Unterprozess
-                                    </TextLink>
-                                </span>
-                            ) : null}
+                        <TableCell className="min-w-36 max-md:hidden">
+                            {state(step)}
                         </TableCell>
-                        <TableCell className="min-w-44">
-                            <StepActions
-                                runId={runId}
-                                step={step}
-                                functions={functions}
-                                interventions
-                            />
+                        <TableCell className="min-w-44 max-md:hidden">
+                            {buttons(step)}
                         </TableCell>
                     </TableRow>
                 ))}
             </TableBody>
         </Table>
+    );
+}
+
+/** Stand, Ergebnis und Bemerkung eines Schritts */
+function StepState({ step }: { step: Step }) {
+    return (
+        <>
+            <span className="flex flex-wrap gap-1">
+                <StepBadge status={step.status} />
+                <DeadlineBadge deadline={step.deadline} />
+            </span>
+            {step.error ? (
+                <span className="block text-sm text-destructive">
+                    {step.error}
+                </span>
+            ) : null}
+            <Pairs values={step.result} />
+            {step.done_on ? (
+                <span className="block text-xs text-muted-foreground">
+                    {day(step.done_on)}
+                    {step.done_by ? `, ${step.done_by}` : ''}
+                </span>
+            ) : null}
+            {step.remark ? (
+                <span className="block text-xs text-muted-foreground">
+                    {step.remark}
+                </span>
+            ) : null}
+            {step.child_run_id && step.status !== 'running' ? (
+                <span className="block text-sm">
+                    <TextLink href={`/ablaeufe/${step.child_run_id}`}>
+                        Unterprozess
+                    </TextLink>
+                </span>
+            ) : null}
+        </>
     );
 }
 

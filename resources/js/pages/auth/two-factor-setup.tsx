@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { Button, CopyField } from '@eduksx/ui';
+import { Button, CopyField, Field } from '@eduksx/ui';
 import CodeForm from '@/components/code-form';
 import TextLink from '@/components/text-link';
 import AuthLayout from '@/layouts/auth-layout';
@@ -26,7 +26,9 @@ export default function TwoFactorSetup({
                         Authenticator, 1Password oder Bitwarden) ein Konto
                         hinzufügen und diesen Schlüssel eingeben:
                     </p>
-                    <CopyField label="Schlüssel" value={secret} />
+                    <Field label="Schlüssel">
+                        <CopyField label="Schlüssel kopieren" value={secret} />
+                    </Field>
                     <p className="mt-2">
                         Auf dem Handy geht auch:{' '}
                         <TextLink href={uri} external>

@@ -17,7 +17,7 @@
     },
     "servers": [
         {
-            "url": "/api/v1"
+            "url": "/"
         }
     ],
     "tags": [
@@ -51,7 +51,7 @@
         }
     ],
     "paths": {
-        "/me/tasks": {
+        "/api/v1/me/tasks": {
             "get": {
                 "operationId": "listMyTasks",
                 "tags": [
@@ -103,7 +103,7 @@
                 }
             }
         },
-        "/org/overview": {
+        "/api/v1/org/overview": {
             "get": {
                 "operationId": "getOrgOverview",
                 "tags": [
@@ -148,7 +148,7 @@
                 }
             }
         },
-        "/runs": {
+        "/api/v1/runs": {
             "get": {
                 "operationId": "listRuns",
                 "tags": [
@@ -175,7 +175,8 @@
                             ],
                             "default": "active"
                         },
-                        "description": "Laufende oder beendete Abläufe"
+                        "description": "Laufende oder beendete Abläufe",
+                        "example": "active"
                     }
                 ],
                 "responses": {
@@ -308,7 +309,7 @@
                 }
             }
         },
-        "/runs/preview": {
+        "/api/v1/runs/preview": {
             "post": {
                 "operationId": "previewRun",
                 "tags": [
@@ -381,7 +382,7 @@
                 }
             }
         },
-        "/runs/{run}": {
+        "/api/v1/runs/{run}": {
             "get": {
                 "operationId": "getRun",
                 "tags": [
@@ -403,7 +404,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     }
                 ],
                 "responses": {
@@ -448,7 +450,7 @@
                 }
             }
         },
-        "/runs/{run}/pause": {
+        "/api/v1/runs/{run}/pause": {
             "post": {
                 "operationId": "pauseRun",
                 "tags": [
@@ -470,7 +472,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "If-Match",
@@ -479,7 +482,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "ETag des gelesenen Stands"
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
                     }
                 ],
                 "requestBody": {
@@ -557,7 +561,7 @@
                 }
             }
         },
-        "/runs/{run}/resume": {
+        "/api/v1/runs/{run}/resume": {
             "post": {
                 "operationId": "resumeRun",
                 "tags": [
@@ -579,7 +583,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "If-Match",
@@ -588,7 +593,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "ETag des gelesenen Stands"
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
                     }
                 ],
                 "requestBody": {
@@ -666,7 +672,7 @@
                 }
             }
         },
-        "/runs/{run}/cancel": {
+        "/api/v1/runs/{run}/cancel": {
             "post": {
                 "operationId": "cancelRun",
                 "tags": [
@@ -688,7 +694,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "If-Match",
@@ -697,7 +704,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "ETag des gelesenen Stands"
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
                     }
                 ],
                 "requestBody": {
@@ -775,7 +783,7 @@
                 }
             }
         },
-        "/runs/{run}/reference-date": {
+        "/api/v1/runs/{run}/reference-date": {
             "post": {
                 "operationId": "moveReferenceDate",
                 "tags": [
@@ -797,7 +805,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "If-Match",
@@ -806,7 +815,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "ETag des gelesenen Stands"
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
                     }
                 ],
                 "requestBody": {
@@ -889,7 +899,7 @@
                 }
             }
         },
-        "/runs/{run}/steps": {
+        "/api/v1/runs/{run}/steps": {
             "post": {
                 "operationId": "addStep",
                 "tags": [
@@ -911,7 +921,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "If-Match",
@@ -920,7 +931,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "ETag des gelesenen Stands"
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
                     }
                 ],
                 "requestBody": {
@@ -1022,7 +1034,7 @@
                 }
             }
         },
-        "/runs/{run}/steps/{step}/completion": {
+        "/api/v1/runs/{run}/steps/{step}/completion": {
             "post": {
                 "operationId": "completeStep",
                 "tags": [
@@ -1044,7 +1056,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "step",
@@ -1052,7 +1065,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "o5"
                     }
                 ],
                 "requestBody": {
@@ -1140,7 +1154,7 @@
                 }
             }
         },
-        "/runs/{run}/steps/{step}/trigger": {
+        "/api/v1/runs/{run}/steps/{step}/trigger": {
             "post": {
                 "operationId": "triggerStep",
                 "tags": [
@@ -1162,7 +1176,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "step",
@@ -1170,7 +1185,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "o5"
                     }
                 ],
                 "responses": {
@@ -1221,7 +1237,7 @@
                 }
             }
         },
-        "/runs/{run}/steps/{step}/confirmation": {
+        "/api/v1/runs/{run}/steps/{step}/confirmation": {
             "post": {
                 "operationId": "confirmStep",
                 "tags": [
@@ -1243,7 +1259,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "step",
@@ -1251,7 +1268,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "o5"
                     }
                 ],
                 "requestBody": {
@@ -1321,7 +1339,7 @@
                 }
             }
         },
-        "/runs/{run}/steps/{step}/retry": {
+        "/api/v1/runs/{run}/steps/{step}/retry": {
             "post": {
                 "operationId": "retryStep",
                 "tags": [
@@ -1343,7 +1361,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "step",
@@ -1351,7 +1370,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "o5"
                     }
                 ],
                 "responses": {
@@ -1402,7 +1422,7 @@
                 }
             }
         },
-        "/runs/{run}/steps/{step}/delegation": {
+        "/api/v1/runs/{run}/steps/{step}/delegation": {
             "post": {
                 "operationId": "delegateStep",
                 "tags": [
@@ -1424,7 +1444,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "step",
@@ -1432,7 +1453,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "o5"
                     }
                 ],
                 "requestBody": {
@@ -1508,7 +1530,7 @@
                 }
             }
         },
-        "/runs/{run}/steps/{step}/revoke-delegation": {
+        "/api/v1/runs/{run}/steps/{step}/revoke-delegation": {
             "post": {
                 "operationId": "revokeDelegation",
                 "tags": [
@@ -1530,7 +1552,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "step",
@@ -1538,7 +1561,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "o5"
                     }
                 ],
                 "responses": {
@@ -1589,7 +1613,7 @@
                 }
             }
         },
-        "/runs/{run}/steps/{step}/skip": {
+        "/api/v1/runs/{run}/steps/{step}/skip": {
             "post": {
                 "operationId": "skipStep",
                 "tags": [
@@ -1611,7 +1635,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "step",
@@ -1619,7 +1644,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "o5"
                     }
                 ],
                 "requestBody": {
@@ -1691,7 +1717,7 @@
                 }
             }
         },
-        "/runs/{run}/steps/{step}/role": {
+        "/api/v1/runs/{run}/steps/{step}/role": {
             "post": {
                 "operationId": "changeStepRole",
                 "tags": [
@@ -1713,7 +1739,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "step",
@@ -1721,7 +1748,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "o5"
                     }
                 ],
                 "requestBody": {
@@ -1797,7 +1825,7 @@
                 }
             }
         },
-        "/runs/{run}/steps/{step}/reopen": {
+        "/api/v1/runs/{run}/steps/{step}/reopen": {
             "post": {
                 "operationId": "reopenStep",
                 "tags": [
@@ -1819,7 +1847,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
                     },
                     {
                         "name": "step",
@@ -1827,7 +1856,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "o5"
                     }
                 ],
                 "requestBody": {
@@ -1899,7 +1929,7 @@
                 }
             }
         },
-        "/templates": {
+        "/api/v1/templates": {
             "get": {
                 "operationId": "listTemplates",
                 "tags": [
@@ -1921,7 +1951,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Weiter ab dieser Stelle (meta.next_cursor)"
+                        "description": "Weiter ab dieser Stelle (meta.next_cursor)",
+                        "example": "eyJjb2RlIjoib25ib2FyZGluZyJ9"
                     },
                     {
                         "name": "limit",
@@ -1930,7 +1961,8 @@
                         "schema": {
                             "type": "integer"
                         },
-                        "description": "Einträge je Seite"
+                        "description": "Einträge je Seite",
+                        "example": 50
                     },
                     {
                         "name": "sort",
@@ -1939,7 +1971,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Sortierfeld, mit - absteigend"
+                        "description": "Sortierfeld, mit - absteigend",
+                        "example": "-title"
                     }
                 ],
                 "responses": {
@@ -1981,7 +2014,7 @@
                 }
             }
         },
-        "/templates/{code}": {
+        "/api/v1/templates/{code}": {
             "get": {
                 "operationId": "getTemplate",
                 "tags": [
@@ -2002,7 +2035,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "onboarding"
                     }
                 ],
                 "responses": {
@@ -2047,7 +2081,7 @@
                 }
             }
         },
-        "/templates/{code}/diagram": {
+        "/api/v1/templates/{code}/diagram": {
             "get": {
                 "operationId": "getTemplateDiagram",
                 "tags": [
@@ -2068,7 +2102,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "onboarding"
                     }
                 ],
                 "responses": {
@@ -2135,7 +2170,7 @@
                 }
             }
         },
-        "/templates/{code}/release": {
+        "/api/v1/templates/{code}/release": {
             "post": {
                 "operationId": "releaseTemplate",
                 "tags": [
@@ -2156,7 +2191,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "onboarding"
                     },
                     {
                         "name": "If-Match",
@@ -2165,7 +2201,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "ETag des gelesenen Stands"
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
                     }
                 ],
                 "requestBody": {
@@ -2243,7 +2280,7 @@
                 }
             }
         },
-        "/templates/{code}/copy": {
+        "/api/v1/templates/{code}/copy": {
             "post": {
                 "operationId": "copyTemplate",
                 "tags": [
@@ -2264,7 +2301,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "onboarding"
                     }
                 ],
                 "requestBody": {
@@ -2340,7 +2378,7 @@
                 }
             }
         },
-        "/source-changes": {
+        "/api/v1/source-changes": {
             "post": {
                 "operationId": "reportSourceChange",
                 "tags": [
@@ -2441,7 +2479,7 @@
                 }
             }
         },
-        "/trigger-events": {
+        "/api/v1/trigger-events": {
             "get": {
                 "operationId": "listTriggerEvents",
                 "tags": [
@@ -2463,7 +2501,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Weiter ab dieser Stelle (meta.next_cursor)"
+                        "description": "Weiter ab dieser Stelle (meta.next_cursor)",
+                        "example": "eyJjb2RlIjoib25ib2FyZGluZyJ9"
                     },
                     {
                         "name": "limit",
@@ -2472,7 +2511,8 @@
                         "schema": {
                             "type": "integer"
                         },
-                        "description": "Einträge je Seite"
+                        "description": "Einträge je Seite",
+                        "example": 50
                     },
                     {
                         "name": "sort",
@@ -2481,7 +2521,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Sortierfeld, mit - absteigend"
+                        "description": "Sortierfeld, mit - absteigend",
+                        "example": "-title"
                     }
                 ],
                 "responses": {
@@ -2523,7 +2564,7 @@
                 }
             }
         },
-        "/modules": {
+        "/api/v1/modules": {
             "get": {
                 "operationId": "listModules",
                 "tags": [
@@ -2571,7 +2612,7 @@
                 }
             }
         },
-        "/modules/{key}/registration": {
+        "/api/v1/modules/{key}/registration": {
             "post": {
                 "operationId": "registerModule",
                 "tags": [
@@ -2592,7 +2633,8 @@
                         "required": true,
                         "schema": {
                             "type": "string"
-                        }
+                        },
+                        "example": "staffing"
                     }
                 ],
                 "requestBody": {
@@ -2639,10 +2681,11 @@
                     "429": {
                         "$ref": "#/components/responses/E429"
                     }
-                }
+                },
+                "x-eduksx-ability": "modules.write"
             }
         },
-        "/operation-calls/{call}": {
+        "/api/v1/operation-calls/{call}": {
             "get": {
                 "operationId": "getOperationCall",
                 "tags": [
@@ -2664,7 +2707,8 @@
                         "schema": {
                             "type": "string",
                             "format": "uuid"
-                        }
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c08"
                     }
                 ],
                 "responses": {
@@ -2698,10 +2742,11 @@
                     "429": {
                         "$ref": "#/components/responses/E429"
                     }
-                }
+                },
+                "x-eduksx-ability": "operation_calls.write"
             }
         },
-        "/operation-calls/callback": {
+        "/api/v1/operation-calls/callback": {
             "post": {
                 "operationId": "answerOperationCall",
                 "tags": [
@@ -2765,10 +2810,11 @@
                     "429": {
                         "$ref": "#/components/responses/E429"
                     }
-                }
+                },
+                "x-eduksx-ability": "operation_calls.write"
             }
         },
-        "/deadlines": {
+        "/api/v1/deadlines": {
             "get": {
                 "operationId": "listDeadlines",
                 "tags": [
@@ -2791,7 +2837,8 @@
                             "type": "string",
                             "format": "date"
                         },
-                        "description": "ab Tag, Vorgabe heute"
+                        "description": "ab Tag, Vorgabe heute",
+                        "example": "2027-01-04"
                     },
                     {
                         "name": "until",
@@ -2801,7 +2848,8 @@
                             "type": "string",
                             "format": "date"
                         },
-                        "description": "bis Tag, Vorgabe in 90 Tagen"
+                        "description": "bis Tag, Vorgabe in 90 Tagen",
+                        "example": "2027-04-04"
                     }
                 ],
                 "responses": {
@@ -2842,7 +2890,8 @@
                     "429": {
                         "$ref": "#/components/responses/E429"
                     }
-                }
+                },
+                "x-eduksx-ability": "deadlines.read"
             }
         }
     },
@@ -3411,7 +3460,8 @@
                     "parameters": {
                         "type": "array",
                         "items": {
-                            "type": "string"
+                            "type": "string",
+                            "example": "person"
                         }
                     },
                     "results": {
@@ -3641,7 +3691,8 @@
                     "parameters": {
                         "type": "object",
                         "additionalProperties": {
-                            "type": "string"
+                            "type": "string",
+                            "example": "Lea Muster"
                         }
                     },
                     "requested_at": {

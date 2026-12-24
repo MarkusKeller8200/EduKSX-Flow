@@ -9,6 +9,7 @@ import {
 } from '@eduksx/ui';
 import type { BadgeVariant } from '@eduksx/ui';
 import TextLink from '@/components/text-link';
+import { fieldLabel } from '@/lib/operation-fields';
 import { day } from '@/lib/format';
 
 export type Call = {
@@ -31,14 +32,6 @@ export const CALL_STATUS: Record<Call['status'], [string, BadgeVariant]> = {
 };
 
 /** Bezeichnung der Ergebnisse, die Flow selbst setzt */
-const RESULTS: Record<string, string> = {
-    decision: 'Entscheid',
-    choice: 'Wahl',
-    evidence: 'Nachweis',
-    date: 'Datum',
-    location: 'Ort',
-};
-
 export function Pairs({ values }: { values: Record<string, unknown> | null }) {
     // «done» sagt nichts, was der Stand nicht schon zeigt
     const entries = Object.entries(values ?? {}).filter(
@@ -49,7 +42,12 @@ export function Pairs({ values }: { values: Record<string, unknown> | null }) {
         <ul className="text-xs text-muted-foreground">
             {entries.map(([key, value]) => (
                 <li key={key} className="wrap-anywhere">
-                    {RESULTS[key] ?? key}: {String(value)}
+                    {fieldLabel(key)}:{' '}
+                    {typeof value === 'boolean'
+                        ? value
+                            ? 'ja'
+                            : 'nein'
+                        : String(value)}
                 </li>
             ))}
         </ul>

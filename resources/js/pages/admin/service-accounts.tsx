@@ -8,6 +8,7 @@ import {
     CardHeader,
     CopyField,
     DeleteButton,
+    Field,
 } from '@eduksx/ui';
 import { useState } from 'react';
 import { Facts, Nothing } from '@/components/data-list';
@@ -95,7 +96,9 @@ export default function ServiceAccounts({
                         Es erscheint nur jetzt. Direkt im anderen Modul
                         eintragen, nicht verschicken.
                     </p>
-                    <CopyField label="Token" value={token.plain} />
+                    <Field label="Token">
+                        <CopyField label="Token kopieren" value={token.plain} />
+                    </Field>
                 </Alert>
             ) : null}
             {accounts.length === 0 ? (

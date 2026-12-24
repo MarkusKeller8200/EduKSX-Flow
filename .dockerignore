@@ -3,10 +3,14 @@
 .claude
 node_modules
 vendor
+bootstrap/cache/*.php
 public/build
 public/hot
+public/version.json
 storage/logs/*
-storage/app/database/*.sqlite
+storage/framework/**/*.php
+storage/app/backups
+storage/app/database
 **/.env
-docs
+**/*.sqlite
 tests

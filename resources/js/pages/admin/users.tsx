@@ -4,6 +4,7 @@ import {
     Badge,
     Button,
     CopyField,
+    Field,
     Table,
     TableBody,
     TableCell,
@@ -127,7 +128,12 @@ export default function Users({
                         Es erscheint nur jetzt. Bitte persönlich oder über einen
                         sicheren Weg übergeben, nicht per E-Mail.
                     </p>
-                    <CopyField label="Passwort" value={password.password} />
+                    <Field label="Passwort">
+                        <CopyField
+                            label="Passwort kopieren"
+                            value={password.password}
+                        />
+                    </Field>
                 </Alert>
             ) : null}
             <Table scrollLabel="Konten">
@@ -169,7 +175,7 @@ export default function Users({
                                     <Button
                                         size="sm"
                                         variant="outline"
-                                        aria-label={`${u.name} bearbeiten`}
+                                        aria-label={`${u.name} ändern`}
                                         onClick={() => edit(u)}
                                     >
                                         Ändern

@@ -29,6 +29,7 @@ import FormDialog, { REASON } from '@/components/form-dialog';
 import type { FormSpec, Option } from '@/components/form-dialog';
 import SourceText from '@/components/source-text';
 import { ReviewBadge, TemplateBadge } from '@/components/template-badges';
+import { fieldLabel } from '@/lib/operation-fields';
 import AppLayout from '@/layouts/app-layout';
 import { day, DEADLINE_TYPES, offset } from '@/lib/format';
 import {
@@ -550,7 +551,10 @@ function StepList({
                                                 ? `startet «${options.templates[step.sub_template] ?? step.sub_template}»`
                                                 : null,
                                             Object.entries(step.parameters)
-                                                .map(([k, v]) => `${k}: ${v}`)
+                                                .map(
+                                                    ([k, v]) =>
+                                                        `${fieldLabel(k)}: ${v}`,
+                                                )
                                                 .join(', ') || null,
                                         ]
                                             .filter((line) => line !== null)
@@ -619,7 +623,7 @@ function StepList({
                                                 <Button
                                                     size="sm"
                                                     variant="outline"
-                                                    aria-label={`«${step.title}» bearbeiten`}
+                                                    aria-label={`«${step.title}» ändern`}
                                                     onClick={() => onEdit(step)}
                                                 >
                                                     Ändern
@@ -740,7 +744,7 @@ function FieldList({
                                         <Button
                                             size="sm"
                                             variant="outline"
-                                            aria-label={`«${field.label}» bearbeiten`}
+                                            aria-label={`«${field.label}» ändern`}
                                             onClick={() => onEdit(field)}
                                         >
                                             Ändern

@@ -51,11 +51,9 @@ export default function HeaderTools() {
     return (
         <>
             <CommandPaletteButton items={items} />
-            <ViewWidthToggle
-                value={view}
-                onChange={setView}
-                className="hidden lg:inline-flex"
-            />
+            <span className="hidden lg:inline-flex">
+                <ViewWidthToggle value={view} onChange={setView} />
+            </span>
             <ColorSchemeToggle value={scheme} onChange={setScheme} />
             <ContrastToggle value={contrast} onChange={setContrast} />
             <AppearanceButton

@@ -140,7 +140,7 @@ export default function AppLayout({
                         <InertiaLinks className="min-w-0">
                             <Breadcrumbs items={trail} />
                         </InertiaLinks>
-                        <div className="ml-auto flex shrink-0 items-center gap-2">
+                        <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
                             <FunctionSwitch />
                             <HeaderTools />
                         </div>

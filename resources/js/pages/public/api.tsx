@@ -31,7 +31,6 @@ type Operation = {
 type Spec = {
     info: { version: string; description: string };
     tags: { name: string; description: string }[];
-    servers: { url: string }[];
     paths: Record<string, Record<string, Operation>>;
     components: Record<string, Record<string, unknown>>;
 };
@@ -74,7 +73,7 @@ export default function ApiPage({ spec }: { spec: Spec }) {
         Object.entries(methods)
             .filter(([method]) => method !== 'parameters')
             .map(([method, operation]) => ({
-                path: spec.servers[0].url + path,
+                path,
                 method: method.toUpperCase() as HttpMethod,
                 operation,
             })),

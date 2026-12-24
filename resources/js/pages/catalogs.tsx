@@ -177,7 +177,7 @@ export default function Catalogs({
                                         <Button
                                             size="sm"
                                             variant="outline"
-                                            aria-label={`${entry.code} bearbeiten`}
+                                            aria-label={`${entry.code} ändern`}
                                             onClick={() => edit(entry)}
                                         >
                                             Ändern
