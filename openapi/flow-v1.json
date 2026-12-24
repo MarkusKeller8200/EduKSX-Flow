@@ -899,6 +899,123 @@
                 }
             }
         },
+        "/api/v1/runs/{run}/context": {
+            "post": {
+                "operationId": "correctRun",
+                "tags": [
+                    "Eingriffe"
+                ],
+                "summary": "Angaben berichtigen",
+                "description": "Angaben berichtigen. Nur Prozessverantwortliche. Nicht genannte Angaben bleiben, der Stichtag hat eine eigene Adresse.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason",
+                                    "context"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    },
+                                    "context": {
+                                        "type": "object",
+                                        "additionalProperties": true,
+                                        "description": "Startwerte nach Vorlage"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "412": {
+                        "$ref": "#/components/responses/E412"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "428": {
+                        "$ref": "#/components/responses/E428"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
         "/api/v1/runs/{run}/steps": {
             "post": {
                 "operationId": "addStep",
@@ -1100,6 +1217,11 @@
                                     },
                                     "reason": {
                                         "type": "string"
+                                    },
+                                    "form": {
+                                        "type": "object",
+                                        "additionalProperties": true,
+                                        "description": "Eingaben nach form_fields des Schritts"
                                     }
                                 }
                             }
@@ -3083,6 +3205,7 @@
                             "approval",
                             "decision",
                             "evidence",
+                            "form",
                             "appointment",
                             "call",
                             "notification",
@@ -3176,6 +3299,13 @@
                             "type": "boolean"
                         },
                         "description": "Was die aktive Funktion jetzt tun darf"
+                    },
+                    "form_fields": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Field"
+                        },
+                        "description": "Felder der Art «Formular»"
                     }
                 }
             },

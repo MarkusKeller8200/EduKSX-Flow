@@ -16,11 +16,22 @@ final class StartInput
      */
     public static function validate(ReleasedTemplate $template, array $input): array
     {
+        return self::check($template->fields(), $input);
+    }
+
+    /**
+     * @param  array<array-key, array<string, mixed>>  $fields
+     * @param  array<array-key, mixed>  $input
+     * @param  list<string>  $always  Pflicht, auch wenn die Vorlage es nicht sagt
+     * @return array<string, mixed>
+     */
+    public static function check(array $fields, array $input, array $always = ['person', 'stichtag']): array
+    {
         $rules = [];
         $labels = [];
-        foreach ($template->fields() as $field) {
+        foreach ($fields as $field) {
             $key = Expression::text($field['key'] ?? '');
-            $required = (bool) ($field['required'] ?? false) || in_array($key, ['person', 'stichtag'], true);
+            $required = (bool) ($field['required'] ?? false) || in_array($key, $always, true);
             $rules[$key] = [$required ? 'required' : 'nullable', ...match ($field['type'] ?? 'text') {
                 'date' => ['date_format:Y-m-d', 'after:1999-12-31', 'before:2100-01-01'],
                 'number' => ['numeric', 'between:-999999999,999999999'],

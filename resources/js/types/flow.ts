@@ -17,6 +17,7 @@ export type StepType =
     | 'approval'
     | 'decision'
     | 'evidence'
+    | 'form'
     | 'appointment'
     | 'wait'
     | 'notification'
@@ -88,6 +89,7 @@ export type Step = {
     automatic: boolean;
     parameters: Record<string, string> | null;
     options: string[];
+    form_fields: TemplateField[];
     result: Record<string, string> | null;
     error: string | null;
     remark: string | null;
@@ -153,6 +155,8 @@ export type TemplateStep = {
     source: string;
     checked_version: string | null;
     options: string[];
+    /** fehlt in Fassungen von vor der Schrittart «Formular» */
+    form_fields?: TemplateField[];
     sub_template: string | null;
     sub_offset_days: number;
     approval_roles: string[];

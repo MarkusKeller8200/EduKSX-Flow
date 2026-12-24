@@ -24,6 +24,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Anmeldung mit Passkey, auch als zweiter Faktor und zum Bestätigen; Seite «Mein Konto» (#29)
 - Tägliche Sicherung (`flow:sichern`) und Script zum Wiederherstellen für SQLite; Konten löschen, gesperrte Konten nach
   365 Tagen automatisch; Beschreibung der Ereignisse auf der Seite «Entwickler» (#30)
+- Angaben in einem laufenden Ablauf mit Begründung berichtigen (#32)
+- Schrittart «Formular» mit eigenen Feldern (#33)
 
 ### Geändert
 

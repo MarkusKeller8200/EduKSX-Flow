@@ -44,6 +44,7 @@ import {
 import type { EditContext, EditorOptions } from '@/lib/template-forms';
 import type {
     TemplateContent,
+    TemplateField,
     TemplateStep,
     TemplateSummary,
 } from '@/types/flow';
@@ -365,16 +366,67 @@ export default function ShowTemplate({
                     },
                     {
                         id: 'fields',
-                        title: `Angaben beim Start (${content.fields.length})`,
+                        title: 'Angaben',
                         content: (
-                            <FieldList
-                                content={content}
-                                canEdit={canEdit}
-                                onEdit={(field) =>
-                                    setForm(fieldForm(edit, field))
-                                }
-                                onSave={save}
-                            />
+                            <div className="flex flex-col gap-8">
+                                <Section title="Beim Start">
+                                    <p className="max-w-3xl text-sm text-muted-foreground">
+                                        Diese Angaben erfasst, wer den Ablauf
+                                        startet. In den Schritten stehen sie als
+                                        Platzhalter bereit, dazu Daten wie{' '}
+                                        <code>{'{stichtag-14}'}</code> und
+                                        Ergebnisse früherer Schritte wie{' '}
+                                        <code>{'{o5.benutzername}'}</code>.
+                                    </p>
+                                    <FieldList
+                                        label="Angaben beim Start"
+                                        fields={content.fields}
+                                        fixed={['person', 'stichtag']}
+                                        canEdit={canEdit}
+                                        onEdit={(field) =>
+                                            setForm(fieldForm(edit, field))
+                                        }
+                                        onSave={(fields) => save({ fields })}
+                                    />
+                                </Section>
+                                {content.steps
+                                    .filter((s) => s.type === 'form')
+                                    .map((step) => (
+                                        <Section
+                                            key={step.code}
+                                            title={`Formular «${step.title}»`}
+                                        >
+                                            <FieldList
+                                                label={`Felder von «${step.title}»`}
+                                                fields={step.form_fields ?? []}
+                                                prefix={`${step.code}.`}
+                                                canEdit={canEdit}
+                                                onEdit={(field) =>
+                                                    setForm(
+                                                        fieldForm(
+                                                            edit,
+                                                            field,
+                                                            step,
+                                                        ),
+                                                    )
+                                                }
+                                                onSave={(form_fields) =>
+                                                    save({
+                                                        steps: content.steps.map(
+                                                            (s) =>
+                                                                s === step
+                                                                    ? {
+                                                                          ...s,
+                                                                          form_fields,
+                                                                      }
+                                                                    : s,
+                                                        ),
+                                                    })
+                                                }
+                                            />
+                                        </Section>
+                                    ))}
+                            </div>
                         ),
                     },
                     {
@@ -547,6 +599,9 @@ function StepList({
                                             step.options.length > 0
                                                 ? `Wahl: ${step.options.join(', ')}`
                                                 : null,
+                                            step.form_fields?.length
+                                                ? `Felder: ${step.form_fields.map((f) => f.label).join(', ')}`
+                                                : null,
                                             step.sub_template
                                                 ? `startet «${options.templates[step.sub_template] ?? step.sub_template}»`
                                                 : null,
@@ -691,91 +746,98 @@ const FIELD_TYPE: Record<string, string> = {
 };
 
 function FieldList({
-    content,
+    label,
+    fields,
+    prefix = '',
+    fixed = [],
     canEdit,
     onEdit,
     onSave,
 }: {
-    content: TemplateContent;
+    label: string;
+    fields: TemplateField[];
+    /** Kürzel des Schritts vor dem Platzhalter */
+    prefix?: string;
+    /** Felder, die es immer braucht */
+    fixed?: string[];
     canEdit: boolean;
-    onEdit: (field: TemplateContent['fields'][number] | null) => void;
-    onSave: (change: Partial<TemplateContent>) => void;
+    onEdit: (field: TemplateField | null) => void;
+    onSave: (fields: TemplateField[]) => void;
 }) {
     return (
         <div className="flex flex-col items-start gap-4">
-            <p className="max-w-3xl text-sm text-muted-foreground">
-                Diese Angaben erfasst, wer den Ablauf startet. In den Schritten
-                stehen sie als Platzhalter bereit, dazu Daten wie{' '}
-                <code>{'{stichtag-14}'}</code> und Ergebnisse früherer Schritte
-                wie <code>{'{o5.benutzername}'}</code>.
-            </p>
-            <Table scrollLabel="Angaben beim Start">
-                <TableHeader>
-                    <TableRow>
-                        <TableHead>Bezeichnung</TableHead>
-                        <TableHead>Platzhalter</TableHead>
-                        <TableHead>Art</TableHead>
-                        {canEdit ? <TableHead>Bearbeiten</TableHead> : null}
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {content.fields.map((field) => (
-                        <TableRow key={field.key}>
-                            <TableCell>
-                                {field.label}{' '}
-                                {field.required ? (
-                                    <Badge variant="outline">Pflicht</Badge>
-                                ) : null}
-                            </TableCell>
-                            <TableCell>
-                                <code>{`{${field.key}}`}</code>
-                            </TableCell>
-                            <TableCell>
-                                {FIELD_TYPE[field.type]}
-                                {field.options.length > 0 ? (
-                                    <span className="block text-xs text-muted-foreground">
-                                        {field.options.join(', ')}
-                                    </span>
-                                ) : null}
-                            </TableCell>
-                            {canEdit ? (
-                                <TableCell>
-                                    <span className="flex gap-1">
-                                        <Button
-                                            size="sm"
-                                            variant="outline"
-                                            aria-label={`«${field.label}» ändern`}
-                                            onClick={() => onEdit(field)}
-                                        >
-                                            Ändern
-                                        </Button>
-                                        {['person', 'stichtag'].includes(
-                                            field.key,
-                                        ) ? null : (
-                                            <DeleteButton
-                                                size="sm"
-                                                iconOnly
-                                                itemKind="Angabe"
-                                                itemName={field.label}
-                                                onDelete={() =>
-                                                    onSave({
-                                                        fields: content.fields.filter(
-                                                            (f) => f !== field,
-                                                        ),
-                                                    })
-                                                }
-                                            />
-                                        )}
-                                    </span>
-                                </TableCell>
-                            ) : null}
+            {fields.length > 0 ? (
+                <Table scrollLabel={label}>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Bezeichnung</TableHead>
+                            <TableHead>Platzhalter</TableHead>
+                            <TableHead>Art</TableHead>
+                            {canEdit ? <TableHead>Bearbeiten</TableHead> : null}
                         </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
+                    </TableHeader>
+                    <TableBody>
+                        {fields.map((field) => (
+                            <TableRow key={field.key}>
+                                <TableCell>
+                                    {field.label}{' '}
+                                    {field.required ? (
+                                        <Badge variant="outline">Pflicht</Badge>
+                                    ) : null}
+                                </TableCell>
+                                <TableCell>
+                                    <code>{`{${prefix}${field.key}}`}</code>
+                                </TableCell>
+                                <TableCell>
+                                    {FIELD_TYPE[field.type]}
+                                    {field.options.length > 0 ? (
+                                        <span className="block text-xs text-muted-foreground">
+                                            {field.options.join(', ')}
+                                        </span>
+                                    ) : null}
+                                </TableCell>
+                                {canEdit ? (
+                                    <TableCell>
+                                        <span className="flex gap-1">
+                                            <Button
+                                                size="sm"
+                                                variant="outline"
+                                                aria-label={`«${field.label}» ändern`}
+                                                onClick={() => onEdit(field)}
+                                            >
+                                                Ändern
+                                            </Button>
+                                            {fixed.includes(
+                                                field.key,
+                                            ) ? null : (
+                                                <DeleteButton
+                                                    size="sm"
+                                                    iconOnly
+                                                    itemKind="Angabe"
+                                                    itemName={field.label}
+                                                    onDelete={() =>
+                                                        onSave(
+                                                            fields.filter(
+                                                                (f) =>
+                                                                    f !== field,
+                                                            ),
+                                                        )
+                                                    }
+                                                />
+                                            )}
+                                        </span>
+                                    </TableCell>
+                                ) : null}
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            ) : (
+                <Nothing title="Noch keine Felder" />
+            )}
             {canEdit ? (
                 <Button variant="outline" onClick={() => onEdit(null)}>
-                    Angabe hinzufügen
+                    {prefix ? 'Feld' : 'Angabe'} hinzufügen
                 </Button>
             ) : null}
         </div>

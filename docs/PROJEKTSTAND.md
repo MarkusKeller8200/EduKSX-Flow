@@ -11,6 +11,7 @@
 | Funktionendiagramm und Kataloge | Im Test | 0.1.0 | 3.7 |
 | Auslöser, API, Ereignisse | Im Test | 0.1.0 | 3.3, 7 |
 | Anmeldung, Administration, öffentliche Seiten | Im Test | 0.1.0 | 5, 7 |
+| Angaben berichtigen, Schrittart «Formular» | Im Test | 0.1.0 | 3.1, 3.4 |
 | Passkey und «Mein Konto» | Im Test | 0.1.0 | 8 (G-05) |
 | Nachweise zu den Prüfpunkten, tägliche Sicherung, Wiederherstellung | Im Test | 0.1.0 | 8 |
 | Docker-Image und Script | Im Test | 0.1.0 | – |

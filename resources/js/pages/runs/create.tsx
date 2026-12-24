@@ -22,11 +22,12 @@ import { useEffect, useState } from 'react';
 import { DueOn } from '@/components/badges';
 import { Section } from '@/components/data-list';
 import { FormControl } from '@/components/form-dialog';
-import type { FormField, Value } from '@/components/form-dialog';
+import type { Value } from '@/components/form-dialog';
 import TextLink from '@/components/text-link';
 import AppLayout from '@/layouts/app-layout';
 import { day } from '@/lib/format';
 import { postJson } from '@/lib/post-json';
+import { startField } from '@/lib/start-field';
 import type { DeadlineType, TemplateField } from '@/types/flow';
 
 type Choice = {
@@ -183,7 +184,7 @@ function StartForm({ template }: { template: Selected }) {
                             {template.fields.map((f) => (
                                 <FormControl
                                     key={f.key}
-                                    field={control(f)}
+                                    field={startField(f)}
                                     value={context[f.key]}
                                     error={errors[f.key]}
                                     onChange={(value) =>
@@ -331,24 +332,4 @@ function PreviewTable({ steps }: { steps: Preview['steps'] }) {
             </TableBody>
         </Table>
     );
-}
-
-function control(field: TemplateField): FormField {
-    return {
-        name: field.key,
-        label: field.label,
-        required:
-            field.required ||
-            field.key === 'person' ||
-            field.key === 'stichtag',
-        type:
-            field.type === 'choice'
-                ? 'select'
-                : field.type === 'number'
-                  ? 'number'
-                  : field.type === 'date'
-                    ? 'date'
-                    : 'text',
-        options: field.options.map((o) => ({ value: o, label: o })),
-    };
 }

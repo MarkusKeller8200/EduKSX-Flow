@@ -69,7 +69,10 @@ export default function Help() {
                 <p>
                     Prozessverantwortliche können einen Ablauf pausieren,
                     abbrechen, den Stichtag verschieben, Schritte einfügen oder
-                    überspringen. Jeder Eingriff verlangt eine Begründung.
+                    überspringen. Falsche Angaben, zum Beispiel ein
+                    Schreibfehler im Namen, lassen sich mit «Berichtigen»
+                    ändern; das gilt für die offenen Schritte. Jeder Eingriff
+                    verlangt eine Begründung.
                 </p>
             </InfoSection>
             <InfoSection id="vertreten" title="Vertreten und delegieren">

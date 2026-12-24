@@ -64,6 +64,7 @@ final class OpenApiTest extends TestCase
         $this->check('post', '/api/v1/runs/{run}/pause', $this->postJson("{$run}/pause", ['reason' => 'Test'], ['If-Match' => '"veraltet"']), 412);
         $this->check('post', '/api/v1/runs/{run}/pause', $this->postJson("{$run}/pause", ['reason' => 'Test'], $etag()));
         $this->check('post', '/api/v1/runs/{run}/resume', $this->postJson("{$run}/resume", ['reason' => 'Test'], $etag()));
+        $this->check('post', '/api/v1/runs/{run}/context', $this->postJson("{$run}/context", ['reason' => 'Test', 'context' => ['person' => 'Kim Beispiel']], $etag()));
         $this->check('post', '/api/v1/runs/{run}/reference-date', $this->postJson("{$run}/reference-date", ['reason' => 'Test', 'reference_on' => now()->addDays(70)->toDateString()], $etag()));
         $this->check('post', '/api/v1/runs/{run}/steps', $this->postJson("{$run}/steps", ['reason' => 'Test', 'title' => 'Zusatz', 'type' => 'task', 'role' => 'SV', 'due_on' => now()->addDays(5)->toDateString()], $etag()));
         $step = collect($this->getJson($run)->json('data.steps'))->firstWhere('status', 'ready');
