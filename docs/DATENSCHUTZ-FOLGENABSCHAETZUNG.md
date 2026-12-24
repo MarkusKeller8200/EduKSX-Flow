@@ -25,10 +25,10 @@ Vorgänge in anderen EduKSX-Modulen aufrufen. Welche Daten bearbeitet werden, st
 | Risiko | Wahrscheinlichkeit | Schwere | Massnahmen | Restrisiko | Status |
 | --- | --- | --- | --- | --- | --- |
 | Unbefugter Zugriff innerhalb der Schule | mittel | hoch | Sicht nur für beteiligte Funktionen, Test je Rolle | mittel, weil Funktionen von mehreren Personen besetzt sind | Offen |
-| Zugriff mit gestohlenem Konto | mittel | hoch | zweiter Faktor für alle, erneute Bestätigung für heikle Aktionen | tief | Im Test |
+| Zugriff mit gestohlenem Konto | mittel | hoch | Passkey oder zweiter Faktor für alle, erneute Bestätigung für heikle Aktionen | tief | Im Test |
 | Heikle Angaben in Freitexten | hoch | hoch | kurze Felder, Hinweis in der Hilfe; Weisung der Schule nötig | mittel | Offen |
 | Leistungsüberwachung von Mitarbeitenden | mittel | mittel | keine Auswertung je Person, Übersicht nur je Funktion | tief | Im Test |
-| Verlust oder Verfälschung | tief | mittel | Sicherung vor jedem Update, Änderungen protokolliert, Journal nur ergänzbar | mittel, bis die Sicherung ausserhalb des Servers eingerichtet ist | Offen |
+| Verlust oder Verfälschung | tief | mittel | Sicherung täglich und vor jedem Update, Wiederherstellung getestet, Änderungen protokolliert, Journal nur ergänzbar | mittel, bis die Sicherung ausserhalb des Servers eingerichtet ist | Offen |
 | Zu viele Angaben an andere Module | tief | hoch | nur die im Register gemeldeten Angaben je Vorgang | tief | Im Test |
 
 ## 4. Ergebnis
@@ -39,4 +39,5 @@ Vorgänge in anderen EduKSX-Modulen aufrufen. Welche Daten bearbeitet werden, st
 
 ## 5. Verlauf
 
+- 2026-12-24: Massnahmen nachgeführt (Passkey, tägliche Sicherung).
 - 2026-12-24: Entwurf angelegt.

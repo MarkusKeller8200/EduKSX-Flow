@@ -2,6 +2,7 @@
 
 namespace App\Privacy;
 
+use App\Access\Accounts;
 use App\Models\Notice;
 use App\Models\OutgoingEvent;
 use App\Models\PlannerDate;
@@ -9,6 +10,7 @@ use App\Models\Run;
 use App\Models\RunStep;
 use App\Models\Substitution;
 use App\Models\TriggerEvent;
+use App\Models\User;
 use App\Support\Dates;
 use App\Support\FlowSettings;
 use App\Support\Organization;
@@ -22,7 +24,7 @@ use Illuminate\Support\Facades\DB;
 /** Löschfristen (IDG § 5: nur so lange wie nötig). Abläufe verschwinden mit Schritten, Journal, Aufrufen und Historie. */
 final class Retention
 {
-    public function __construct(private readonly Settings $settings) {}
+    public function __construct(private readonly Settings $settings, private readonly Accounts $accounts) {}
 
     /** @return array<string, int> gelöschte (bzw. in der Vorschau fällige) Einträge */
     public function run(bool $preview = false): array
@@ -39,11 +41,13 @@ final class Retention
             'Termine' => PlannerDate::query()->where('occurs_on', '<', $logsBefore),
             'Stellvertretungen' => Substitution::query()->where('valid_until', '<', $logsBefore),
         ];
-        $counts = ['Abläufe' => (clone $runs)->count(), ...array_map(fn ($q): int => (clone $q)->count(), $logs)];
+        $accounts = User::query()->where('disabled_at', '<', Carbon::now()->subDays($this->settings->int(FlowSettings::LOG_RETENTION)));
+        $counts = ['Abläufe' => (clone $runs)->count(), 'Gesperrte Konten' => (clone $accounts)->count(), ...array_map(fn ($q): int => (clone $q)->count(), $logs)];
         if ($preview || array_sum($counts) === 0) {
             return $counts;
         }
-        DB::transaction(function () use ($runs, $logs): void {
+        DB::transaction(function () use ($runs, $logs, $accounts): void {
+            $accounts->get()->each($this->accounts->delete(...));
             $runs->pluck('id')->chunk(200)->each(function ($ids): void {
                 $steps = RunStep::query()->whereIn('run_id', $ids)->pluck('id');
                 foreach ([['runs', $ids], ['run_steps', $steps]] as [$table, $subjects]) {

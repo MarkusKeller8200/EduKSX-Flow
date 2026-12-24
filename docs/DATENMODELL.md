@@ -30,11 +30,16 @@ und wo das Modell bewusst von der Skizze in [KONZEPT-FLOW](KONZEPT-FLOW.md) Absc
 | `planner_dates` | Kopie der Termine aus EduKSX-Planner, die Flow als Auslöser braucht | intern | 365 Tage nach dem Termin |
 | `substitutions` | Stellvertretungen zwischen Funktionen | intern | 365 Tage nach Ende |
 | `outgoing_events` | Postausgang an andere Module, nur Kennungen | intern | 30 Tage nach Zustellung |
-| `users` | lokale Konten mit Rolle und Funktionen | vertraulich (Personendaten) | von Hand durch die Administration |
+| `users` | lokale Konten mit Rolle und Funktionen | vertraulich (Personendaten) | gesperrt von Hand; danach von Hand oder automatisch 365 Tage nach dem Sperren gelöscht |
+| `auth_passkeys` | Passkeys je Konto: Bezeichnung des Geräts, öffentlicher Schlüssel, Zähler; nie Fingerabdruck oder Gesicht | vertraulich (Personendaten) | mit dem Konto |
+| `sessions` | laufende Anmeldungen | vertraulich (Personendaten) | mit dem Abmelden, sonst nach Ablauf der Sitzung |
+| `received_events` | Kennungen empfangener Ereignisse gegen doppelte Verarbeitung | intern | nach Vorgabe des Core |
 | `service_accounts` und Tokens | Zugänge anderer Module, Token nur als Hash | intern | von Hand |
 | `security_events`, `data_changes`, `settings` und weitere aus `eduksx/core` | Sicherheitsprotokoll, Änderungen, Einstellungen | vertraulich | nach Vorgabe des Core |
 
 Die Fristen für Abläufe und Protokolle sind unter Administration › Einstellungen änderbar. `flow:aufraeumen` löscht täglich.
+Ein Test vergleicht diese Liste mit der Datenbank: Eine neue Tabelle ohne Löschfrist fällt auf. Was in Sicherungen steht,
+verschwindet mit der Sicherung (die letzten zehn je Art).
 
 ## Bewusste Abweichungen von der Skizze
 

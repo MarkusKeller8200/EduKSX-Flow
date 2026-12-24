@@ -151,6 +151,9 @@ final class TemplateChecker
                 $this->error($id, "{$title}: Die Angabe «{$name}» für {$operation->operation_key} fehlt.");
             }
         }
+        foreach (array_diff(array_keys($step['parameters'] ?? []), array_map(Expression::text(...), $operation->parameters)) as $name) {
+            $this->error($id, "{$title}: Die Angabe «{$name}» gehört nicht zu {$operation->operation_key}. Bitte entfernen, das Modul braucht sie nicht.");
+        }
         foreach ($step['parameters'] ?? [] as $value) {
             preg_match_all('/\{([^}]+)\}/', Expression::text($value), $matches);
             foreach ($matches[1] as $key) {

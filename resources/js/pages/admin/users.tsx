@@ -4,6 +4,7 @@ import {
     Badge,
     Button,
     CopyField,
+    DeleteButton,
     Field,
     Table,
     TableBody,
@@ -207,6 +208,18 @@ export default function Users({
                                                     ? 'Sperren'
                                                     : 'Entsperren'}
                                             </Button>
+                                            {u.active ? null : (
+                                                <DeleteButton
+                                                    size="sm"
+                                                    iconOnly
+                                                    itemKind="Konto"
+                                                    itemName={u.name}
+                                                    consequence="Das Konto lässt sich nicht zurückholen. Erledigte Schritte bleiben im Journal der Abläufe."
+                                                    onDelete={() =>
+                                                        act(u, 'delete')
+                                                    }
+                                                />
+                                            )}
                                         </>
                                     )}
                                 </span>

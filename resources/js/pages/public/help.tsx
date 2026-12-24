@@ -89,12 +89,26 @@ export default function Help() {
                 </p>
                 <Picture name="vorlage" alt="Vorlage mit Ablaufbild" />
             </InfoSection>
+            <InfoSection id="passkey" title="Mit Passkey anmelden">
+                <p>
+                    Mit einem Passkey melden Sie sich mit Fingerabdruck, Gesicht
+                    oder PIN Ihres Geräts an, ohne Passwort und Code. Einrichten
+                    unter «Mein Konto» im Menü bei Ihrem Namen, am besten auf
+                    zwei Geräten.
+                </p>
+                <p>
+                    Ein privates Gerät ist nicht nötig, ein Sicherheitsschlüssel
+                    geht auch. Fehlt das Gerät, melden Sie sich mit Passwort und
+                    Code an. Fehlt beides, setzt die Administration den Zugang
+                    zurück; alle Passkeys des Kontos fallen dabei weg.
+                </p>
+            </InfoSection>
             <InfoSection id="administration" title="Konten verwalten">
                 <p>
                     Unter «Konten» legt die Administration Konten an und weist
                     Rolle und Funktionen zu. Das Passwort erscheint einmal. Vor
-                    jeder Änderung fragt Flow nach einem frischen Code aus der
-                    Authenticator-App.
+                    jeder Änderung verlangt Flow eine frische Bestätigung mit
+                    Passkey oder Code.
                 </p>
             </InfoSection>
         </InfoLayout>

@@ -12,6 +12,7 @@ use App\Models\Run;
 use App\Models\RunStep;
 use App\Models\Template;
 use App\Models\TemplateVersion;
+use App\Models\User;
 use App\Outbox\Delivery;
 use App\Privacy\Retention;
 use App\Support\BaseData;
@@ -23,7 +24,9 @@ use EduKSX\Core\Testing\SendsPlatformEvents;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 /** API v1 und Zusammenarbeit mit anderen Modulen. */
@@ -140,6 +143,40 @@ final class ApiTest extends TestCase
         app(Retention::class)->run();
         $this->assertSame($count - 1, Run::query()->count());
         $this->assertSame(0, RunStep::query()->where('run_id', $run->id)->count() + Notice::query()->where('run_id', $run->id)->count() + DB::table(DataChanges::table())->where('subject_id', $run->id)->count());
+    }
+
+    public function test_every_table_has_a_retention_rule(): void
+    {
+        $documented = File::get(base_path('docs/DATENMODELL.md'));
+        foreach (array_column(Schema::getTables(), 'name') as $table) {
+            if (in_array($table, ['migrations', 'sqlite_sequence', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs'], true) || preg_match('/^(service_|security_)/', $table) === 1) {
+                continue;
+            }
+            $this->assertStringContainsString("`{$table}`", $documented, "{$table} fehlt in docs/DATENMODELL.md mit Löschfrist");
+        }
+    }
+
+    public function test_locked_accounts_are_deleted_with_every_trace(): void
+    {
+        $user = User::factory()->withTwoFactor()->create(['email' => 'weg@schule.example']);
+        $admin = $this->signIn();
+        $this->post("/admin/konten/{$user->id}/delete")->assertSessionHasErrors('action');
+        $this->post("/admin/konten/{$user->id}/lock")->assertSessionHasNoErrors();
+        $this->assertSame(0, app(Retention::class)->run(true)['Gesperrte Konten']);
+        $this->post("/admin/konten/{$user->id}/delete")->assertSessionHasNoErrors();
+        $this->assertGone($user);
+
+        $old = User::factory()->create(['disabled_at' => now()->subDays(366)]);
+        $this->assertSame(1, app(Retention::class)->run()['Gesperrte Konten']);
+        $this->assertGone($old);
+        $this->assertNotNull($admin->fresh());
+    }
+
+    private function assertGone(User $user): void
+    {
+        $this->assertNull(User::query()->find($user->id));
+        $this->assertSame(0, DB::table(DataChanges::table())->where('subject_id', $user->id)->count());
+        $this->assertSame(0, DB::table('security_events')->where(fn ($q) => $q->where('actor_id', $user->id)->orWhere('target_id', $user->id)->orWhere('details', 'like', "%{$user->id}%"))->count());
     }
 
     /** @param  list<string>  $scopes

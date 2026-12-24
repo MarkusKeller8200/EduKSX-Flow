@@ -21,3 +21,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Kopfzeile mit Vollbild, Ausrichtung der Seite und Wechsel zu anderen Modulen, Anmeldung mit den Bausteinen aus
   `@eduksx/ui`, Hinweis zu den Daten unter «Rechtliches» (#5, #20)
 - Docker-Image «eduksx-flow» und Script `scripts\flow-aktualisieren.cmd` für Merge, Checkout und Ausrollen (#22)
+- Anmeldung mit Passkey, auch als zweiter Faktor und zum Bestätigen; Seite «Mein Konto» (#29)
+- Tägliche Sicherung (`flow:sichern`) und Script zum Wiederherstellen für SQLite; Konten löschen, gesperrte Konten nach
+  365 Tagen automatisch; Beschreibung der Ereignisse auf der Seite «Entwickler» (#30)
+
+### Geändert
+
+- An ein Modul gehen nur noch Angaben, die der Vorgang im Register nennt; die Prüfung der Vorlagen meldet überzählige (#30)
+
+### Behoben
+
+- Gleichzeitige Läufe des Motors stiessen mit SQLite auf eine gesperrte Datenbank (#30)
+- Ein fehlerhafter Ablauf hielt alle anderen auf; jetzt wird er übersprungen und gemeldet (#30)

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ServiceAccountController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasskeyController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\CallLogController;
 use App\Http\Controllers\CatalogController;
@@ -41,6 +42,13 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/anmelden/abbrechen', [TwoFactorController::class, 'cancel'])->name('login.cancel');
     Route::get('/anmelden/zwei-faktor', [TwoFactorController::class, 'setup'])->name('two-factor.setup');
     Route::post('/anmelden/zwei-faktor', [TwoFactorController::class, 'confirm'])->middleware('throttle:20,1');
+    // block(): zwei gleichzeitige Anfragen lesen nie dieselbe Aufgabe aus der Sitzung
+    Route::middleware('throttle:20,1')->group(function (): void {
+        Route::post('/anmelden/passkey/optionen', [PasskeyController::class, 'loginOptions'])->block();
+        Route::post('/anmelden/passkey', [PasskeyController::class, 'login'])->block();
+        Route::post('/anmelden/code/passkey/optionen', [PasskeyController::class, 'secondFactorOptions'])->block();
+        Route::post('/anmelden/code/passkey', [PasskeyController::class, 'secondFactor'])->block();
+    });
 });
 
 Route::middleware(['auth', 'two-factor'])->group(function (): void {
@@ -48,6 +56,15 @@ Route::middleware(['auth', 'two-factor'])->group(function (): void {
     Route::get('/anmelden/wiederherstellungscodes', [TwoFactorController::class, 'codes'])->name('two-factor.codes');
     Route::get('/bestaetigen', [TwoFactorController::class, 'stepUp'])->name('step-up');
     Route::post('/bestaetigen', [TwoFactorController::class, 'confirmStepUp'])->middleware('throttle:10,1');
+    Route::post('/bestaetigen/passkey/optionen', [PasskeyController::class, 'stepUpOptions'])->middleware('throttle:20,1')->block();
+    Route::post('/bestaetigen/passkey', [PasskeyController::class, 'stepUp'])->middleware('throttle:10,1')->block();
+    Route::get('/konto', [PasskeyController::class, 'index'])->name('account');
+    Route::middleware('two-factor.fresh')->group(function (): void {
+        Route::post('/konto/passkeys/optionen', [PasskeyController::class, 'registrationOptions'])->middleware('throttle:20,1')->block();
+        Route::post('/konto/passkeys', [PasskeyController::class, 'store'])->middleware('throttle:20,1')->block();
+        Route::put('/konto/passkeys/{passkey}', [PasskeyController::class, 'update'])->whereUuid('passkey');
+        Route::delete('/konto/passkeys/{passkey}', [PasskeyController::class, 'destroy'])->whereUuid('passkey');
+    });
     Route::post('/funktion', [SessionController::class, 'function'])->name('function');
     Route::get('/sitemap', fn () => Inertia::render('sitemap'))->name('sitemap');
 
@@ -124,7 +141,7 @@ Route::middleware(['auth', 'two-factor'])->group(function (): void {
             Route::middleware('two-factor.fresh')->group(function (): void {
                 Route::post('/konten', [UserController::class, 'store'])->name('users.store');
                 Route::put('/konten/{user}', [UserController::class, 'update'])->whereUuid('user')->name('users.update');
-                Route::post('/konten/{user}/{action}', [UserController::class, 'act'])->whereUuid('user')->whereIn('action', ['reset', 'lock', 'unlock'])->name('users.act');
+                Route::post('/konten/{user}/{action}', [UserController::class, 'act'])->whereUuid('user')->whereIn('action', ['reset', 'lock', 'unlock', 'delete'])->name('users.act');
                 Route::post('/modulzugaenge', [ServiceAccountController::class, 'store'])->name('service-accounts.store');
                 Route::post('/modulzugaenge/{account}/token', [ServiceAccountController::class, 'token'])->whereUuid('account')->name('service-accounts.token');
                 Route::post('/modulzugaenge/{account}/status', [ServiceAccountController::class, 'toggle'])->whereUuid('account')->name('service-accounts.toggle');
