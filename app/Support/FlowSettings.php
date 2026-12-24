@@ -34,7 +34,7 @@ final class FlowSettings
 
         $settings->define(self::PLANNER_AUTOSTART, ['type' => 'bool', 'label' => 'Abläufe durch Termine aus EduKSX-Planner automatisch starten', 'default' => true, 'group' => 'Automatik', 'hint' => 'Aus: Verknüpfte Abläufe starten nur von Hand.']);
         $settings->define(self::RETENTION, ['type' => 'int', 'label' => 'Abgeschlossene Abläufe löschen nach (Tagen)', 'default' => 730, 'min' => 30, 'max' => 3650, 'group' => 'Aufbewahrung', 'hint' => 'Vorgabe 2 Jahre. Massgebend sind die Aufbewahrungsvorschriften der Organisation; Akten gehören in die Geschäftsverwaltung, nicht in Flow.']);
-        $settings->define(self::LOG_RETENTION, ['type' => 'int', 'label' => 'Mitteilungen und Auslöseprotokoll löschen nach (Tagen)', 'default' => 365, 'min' => 30, 'max' => 3650, 'group' => 'Aufbewahrung', 'hint' => '']);
+        $settings->define(self::LOG_RETENTION, ['type' => 'int', 'label' => 'Mitteilungen, Auslöseprotokoll und gesperrte Konten löschen nach (Tagen)', 'default' => 365, 'min' => 30, 'max' => 3650, 'group' => 'Aufbewahrung', 'hint' => '']);
 
         $settings->define('links.pages', $url('Projektseite', 'Verweise', 'Link «GitHub Pages» in der Fusszeile; leer = kein Link.', 'https://markuskeller8200.github.io/EduKSX-Flow/'));
         $settings->define('links.donate', $url('Spendenlink', 'Verweise', 'Einfacher Link ohne eingebettete Inhalte; leer = kein Link.', 'https://ko-fi.com/markussxch'));

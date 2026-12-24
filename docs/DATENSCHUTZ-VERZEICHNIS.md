@@ -24,7 +24,7 @@ Stand: 2026-12-24 · Modulversion: 0.1.0 (Entwicklung) · Verantwortlich (Modul)
 | Abläufe planen und führen | Mitarbeitende, Lernende (nur soweit der Ablauf sie betrifft) | Name, Funktion, Daten und Angaben aus den Startfeldern, Ergebnisse der Schritte, Begründungen | `runs`, `run_steps`, `run_journal_entries`, `notices` | Konten mit beteiligter Funktion, Schulverwaltung und Schulleitung | 730 Tage nach Abschluss, Mitteilungen 365 Tage | Im Test |
 | Vorgänge in anderen Modulen aufrufen | wie oben | nur die Angaben, die der Vorgang nennt | `operation_calls` | das aufgerufene Modul | mit dem Ablauf | Im Test |
 | Ereignisse melden | – | nur Kennungen, keine Namen | `outgoing_events` | eingetragene Module | 30 Tage | Im Test |
-| Anmeldung und Rechte | Mitarbeitende mit Konto | Name, E-Mail, Rolle, Funktionen, Tag der letzten Anmeldung | `users`, `sessions` | Administration | von Hand | Im Test |
+| Anmeldung und Rechte | Mitarbeitende mit Konto | Name, E-Mail, Rolle, Funktionen, Tag der letzten Anmeldung; Passkeys mit Bezeichnung des Geräts und öffentlichem Schlüssel, nie Fingerabdruck oder Gesicht | `users`, `sessions`, `auth_passkeys` | Administration | nach dem Sperren von Hand, spätestens 365 Tage danach | Im Test |
 | Nachweis und Sicherheit | Mitarbeitende mit Konto | wer was wann geändert hat | `data_changes`, `security_events` | Administration | nach Vorgabe des Core | Im Test |
 
 Rechtsgrundlage je Ablauf: Sie steht als Quelle bei jedem Schritt der Vorlage. Die fachliche Prüfung ist **offen**
@@ -37,7 +37,7 @@ Verweise öffnen fremde Seiten erst auf Klick.
 
 ## 4. Technische und organisatorische Massnahmen
 
-- Anmeldung mit Passwort und zweitem Faktor für alle; heikle Aktionen verlangen eine erneute Bestätigung.
+- Anmeldung mit Passkey oder mit Passwort und zweitem Faktor für alle; heikle Aktionen verlangen eine erneute Bestätigung.
 - Rechte je Rolle und je Funktion; Aufgaben und Abläufe sieht nur, wer beteiligt ist, dazu Schulverwaltung und Schulleitung.
 - Trennung der Organisationen in jeder Abfrage, mit Test über zwei Organisationen.
 - Protokolle ohne Feldwerte: Das Zugriffsprotokoll enthält weder Abfragen noch Referrer, Datenbankfehler keine Werte.
@@ -49,9 +49,10 @@ Verweise öffnen fremde Seiten erst auf Klick.
 | --- | --- | --- |
 | Auskunft | Administration › Auskunft an Personen, Datei zum Herausgeben | Im Test |
 | Berichtigung | Angaben beim Start sind nach dem Start fest (E9); Berichtigung heute durch Abbruch und Neustart | Offen |
-| Löschung | nach Frist automatisch; vorzeitig noch nicht vorgesehen | Offen |
+| Löschung | nach Frist automatisch; Konten auch vorzeitig unter Administration › Konten, Abläufe vorzeitig noch nicht | In Arbeit |
 | Einschränkung | Ablauf pausieren; ein eigenes Merkmal fehlt | Offen |
 
 ## 6. Verlauf
 
+- 2026-12-24: Passkeys, Löschung der Konten.
 - 2026-12-24: angelegt.

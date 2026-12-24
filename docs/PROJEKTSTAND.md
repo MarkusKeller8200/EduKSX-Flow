@@ -11,6 +11,8 @@
 | Funktionendiagramm und Kataloge | Im Test | 0.1.0 | 3.7 |
 | Auslöser, API, Ereignisse | Im Test | 0.1.0 | 3.3, 7 |
 | Anmeldung, Administration, öffentliche Seiten | Im Test | 0.1.0 | 5, 7 |
+| Passkey und «Mein Konto» | Im Test | 0.1.0 | 8 (G-05) |
+| Nachweise zu den Prüfpunkten, tägliche Sicherung, Wiederherstellung | Im Test | 0.1.0 | 8 |
 | Docker-Image und Script | Im Test | 0.1.0 | – |
 
 ## Offen bzw. geplant
@@ -18,7 +20,8 @@
 | Punkt | Warum | Status |
 | --- | --- | --- |
 | Aufrufe an echte Module | Die anderen Module melden noch keine Vorgänge. Bis dahin erzeugt die Simulation erfundene Ergebnisse, in Produktion erfasst eine Person die Rückmeldung. | Offen |
-| Passkey und Anmeldung über den Mandanten der Schule | Konzept-Anmeldung AN12 und AN13; heute Passwort mit Einmalcode | Offen |
+| Passkey als Pflicht, Notfallkonten | AN13; braucht einen Mailversand für die Wiederherstellung | Offen |
+| Anmeldung über den Mandanten der Schule | AN12, vor dem Echtbetrieb | Offen |
 | Bausteine `Sitemap` und `RightsOverview` aus `@eduksx/ui` | Fehlen in der stabilen Version 0.13; Flow hat die Sitemap bis dahin selbst gebaut. | Offen |
 | Einbindung von EduKSX-Glossary (MV6) | Erst nach den Auflagen des Datenschutzes; bewusste Abweichung bis dahin. | Offen |
 | Fristen nach Schultagen statt Kalendertagen (FLW-NF-05) | braucht EduKSX-Planner | Offen |

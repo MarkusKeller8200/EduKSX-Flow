@@ -11,6 +11,7 @@ use App\Support\Appearance;
 use App\Support\AppVersion;
 use App\Support\Today;
 use Closure;
+use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Platform\ModuleList;
 use EduKSX\Core\Settings\Settings;
 use Illuminate\Http\Request;
@@ -63,6 +64,7 @@ class HandleInertiaRequests extends Middleware
             'user' => ['name' => $user->name, 'role' => User::ROLES[$user->role] ?? $user->role],
             'can' => app(Permissions::class)->map(),
             'function' => $code === null ? null : ['code' => $code, 'name' => $directory->name($code)],
+            'passkeys' => Passkeys::count($user->id),
             'functions' => array_map(fn (string $c): array => ['code' => $c, 'name' => $directory->name($c)], $function->available()),
             'notices' => $code === null ? 0 : Notice::query()->where('function_code', $code)->where('day', '>=', now()->subDays(7)->toDateString())->count(),
         ];

@@ -306,12 +306,12 @@ Ereignisse (`/module-events`, `/source-changes`, `/trigger-events`), Rückmeldun
 | FLW-P-01 | Alle Quellen mit «ZU PRÜFEN» (44 Schritte im Prototyp 0.17.5) fachlich geklärt; jede freigegebene Vorlage hat bei jedem Schritt eine gültige Quelle. | Fachlich | Offen |
 | FLW-P-02 | Vorlagen der Personalabläufe mit Schulverwaltung und Ressortvorstand abgenommen (Funktionendiagramm der Gemeinde). | Fachlich | Offen |
 | FLW-P-03 | Fristen aus Terminen von `planner` mit Referenztests geprüft (Ferien, Arbeitstage, Jahreswechsel). | Tests | Offen |
-| FLW-P-04 | Motor: Doppelauslösung ausgeschlossen (paralleler Worker, Neustart), Fehler und Wiederholung getestet, Modul-Ausfall simuliert. | Tests | Offen |
+| FLW-P-04 | Motor: Doppelauslösung ausgeschlossen (paralleler Worker, Neustart), Fehler und Wiederholung getestet, Modul-Ausfall simuliert. | Tests | Im Test |
 | FLW-P-05 | Jedes angebundene Modul hat seine Vorgänge im Register gemeldet; Vertragstests (Parameter/Ergebnis) je Vorgang grün. | Schnittstellen | Offen |
-| FLW-P-06 | Aufrufprotokoll enthält keine unnötigen Personendaten (nur Verweise und benötigte Parameter); Aufbewahrungsfrist festgelegt. | Datenschutz | Offen |
+| FLW-P-06 | Aufrufprotokoll enthält keine unnötigen Personendaten (nur Verweise und benötigte Parameter); Aufbewahrungsfrist festgelegt. | Datenschutz | Im Test |
 | FLW-P-07 | Offene Fragen der Prozessliste entschieden (Zeitpunkt Login, Sperrregeln Offboarding, Modul für Schlüssel/Geräte). | Fachlich | Offen |
 | FLW-P-09 | Pilot: ein Eintritt und ein Austritt einer Lehrperson vollständig über Flow mit echten Modulaufrufen. | Abnahme | Offen |
-| FLW-P-10 | Stufe 1: Zweige, Unterprozess (inkl. Abbruch), Pause, Stichtag verschieben, Wiederöffnen ohne Doppelaufruf, doppelter Auslöser mit den Szenarien des Prototyps getestet. | Tests | Offen |
+| FLW-P-10 | Stufe 1: Zweige, Unterprozess (inkl. Abbruch), Pause, Stichtag verschieben, Wiederöffnen ohne Doppelaufruf, doppelter Auslöser mit den Szenarien des Prototyps getestet. | Tests | Im Test |
 | FLW-P-11 | Einstufung gesetzlicher Fristen und Eskalationsstufen fachlich abgenommen (Konzept E6, E12). | Fachlich | Offen |
 
 Gemeinsame Prüfpunkte aller Module:
@@ -321,20 +321,41 @@ Gemeinsame Prüfpunkte aller Module:
 | G-01 | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle nach IDG Kanton Zürich geprüft; Verzeichnis der Bearbeitungstätigkeiten nachgeführt. | Datenschutz | Offen |
 | G-02 | ISDS-Konzept (Schutzbedarf, Massnahmen) erstellt; Personendaten nur so viele wie nötig (Datenminimierung). | Datenschutz | Offen |
 | G-03 | Datenhaltung und Sicherungen in der Schweiz; Auftragsbearbeitungsvertrag mit dem Betreiber. | Datenschutz | Offen |
-| G-04 | Aufbewahrungs- und Löschfristen je Tabelle festgelegt (Archivgesetz, Personalrecht), Löschung bzw. Anonymisierung automatisiert. | Datenschutz | Offen |
-| G-05 | Anmeldung nach KONZEPT-ANMELDUNG umgesetzt: Passkey für Erwachsene (AN13), vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12), Ident als weiterer Anbieter; zwei Notfallkonten. | Sicherheit | Offen |
-| G-06 | Mandantentrennung technisch durchgesetzt (Row-Level-Security o. ä.) und mit Tests über zwei Mandanten belegt. | Sicherheit | Offen |
-| G-07 | Rechte-Matrix umgesetzt und je Rolle automatisiert getestet (positiv und negativ). | Sicherheit | Offen |
-| G-08 | Änderungsprotokoll (wer, wann, alt/neu) für alle fachlichen Tabellen; Protokolle manipulationssicher und mit Frist. | Sicherheit | Offen |
+| G-04 | Aufbewahrungs- und Löschfristen je Tabelle festgelegt (Archivgesetz, Personalrecht), Löschung bzw. Anonymisierung automatisiert. | Datenschutz | Im Test |
+| G-05 | Anmeldung nach KONZEPT-ANMELDUNG umgesetzt: Passkey für Erwachsene (AN13), vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12), Ident als weiterer Anbieter; zwei Notfallkonten. | Sicherheit | In Arbeit |
+| G-06 | Mandantentrennung technisch durchgesetzt (Row-Level-Security o. ä.) und mit Tests über zwei Mandanten belegt. | Sicherheit | Im Test |
+| G-07 | Rechte-Matrix umgesetzt und je Rolle automatisiert getestet (positiv und negativ). | Sicherheit | Im Test |
+| G-08 | Änderungsprotokoll (wer, wann, alt/neu) für alle fachlichen Tabellen; Protokolle manipulationssicher und mit Frist. | Sicherheit | Im Test |
 | G-09 | Sicherheitsprüfung (OWASP ASVS Stufe 2, Penetrationstest) ohne offene hohe Befunde; CodeQL und Abhängigkeitsprüfung grün. | Sicherheit | Offen |
-| G-10 | OpenAPI-Beschreibung vollständig, Konformitätstests gegen die laufende API grün (Fehlerformat, ETag/If-Match, Seiten). | Schnittstellen | Offen |
-| G-11 | Ereignisse an andere Module beschrieben, mit Wiederholung bei Ausfall und Idempotenz. | Schnittstellen | Offen |
-| G-12 | Barrierefreiheit WCAG 2.1 AA geprüft (Tastatur, Screenreader, Kontrast, Status nicht nur über Farbe). | Bedienung | Offen |
+| G-10 | OpenAPI-Beschreibung vollständig, Konformitätstests gegen die laufende API grün (Fehlerformat, ETag/If-Match, Seiten). | Schnittstellen | Im Test |
+| G-11 | Ereignisse an andere Module beschrieben, mit Wiederholung bei Ausfall und Idempotenz. | Schnittstellen | Im Test |
+| G-12 | Barrierefreiheit WCAG 2.1 AA geprüft (Tastatur, Screenreader, Kontrast, Status nicht nur über Farbe). | Bedienung | In Arbeit |
 | G-13 | Auftritt nach CI MarKusSXCH; keine Fremd-/Herstellernamen; Begriffe über EduKSX-Glossary. | Bedienung | Offen |
-| G-14 | Sicherung und Wiederherstellung getestet; RTO/RPO dokumentiert und eingehalten. | Betrieb | Offen |
-| G-15 | Überwachung (Verfügbarkeit, Fehler, Laufzeiten) ohne Personendaten in Protokollen; Betriebshandbuch vorhanden. | Betrieb | Offen |
-| G-16 | Datenübernahme aus Prototyp bzw. Altsystem getestet; Testdaten des Prototyps nicht in der Produktion. | Betrieb | Offen |
+| G-14 | Sicherung und Wiederherstellung getestet; RTO/RPO dokumentiert und eingehalten. | Betrieb | Im Test |
+| G-15 | Überwachung (Verfügbarkeit, Fehler, Laufzeiten) ohne Personendaten in Protokollen; Betriebshandbuch vorhanden. | Betrieb | Im Test |
+| G-16 | Datenübernahme aus Prototyp bzw. Altsystem getestet; Testdaten des Prototyps nicht in der Produktion. | Betrieb | In Arbeit |
 | G-17 | Abnahme durch Projektverantwortliche:r mit Pilotschule; Schulung und Hilfetexte bereit. | Abnahme | Offen |
+
+### Nachweise
+
+«Im Test» heisst: Es gibt einen automatischen Nachweis, die Abnahme durch Projektverantwortliche:r steht aus.
+
+| Nr. | Nachweis | Was noch fehlt | Status |
+| --- | --- | --- | --- |
+| FLW-P-04 | `EngineReliabilityTest`: zwei Läufe gleichzeitig, Abbruch mitten im Lauf, Modul-Ausfall mit Wiederholung, ein fehlerhafter Ablauf hält die anderen nicht auf | – | Im Test |
+| FLW-P-06 | `EngineReliabilityTest`: ein Aufruf enthält nur die Angaben, die der Vorgang im Register nennt. Frist: mit dem Ablauf, 730 Tage nach Abschluss | Frage zum Personaldossier (Abschnitt 9) | Im Test |
+| FLW-P-10 | `EngineTest`, `EngineReliabilityTest`: Zweige, Unterprozess mit Abbruch, Pause, Stichtag, Wiederöffnen, doppelter Auslöser | – | Im Test |
+| G-04 | [DATENMODELL](DATENMODELL.md) nennt die Frist jeder Tabelle, `ApiTest` vergleicht mit der Datenbank; `flow:aufraeumen` täglich | Fristen durch Fachperson bestätigen (#3) | Im Test |
+| G-05 | Passkey zum Anmelden, als zweiter Faktor und zum Bestätigen: `PasskeyTest` | Passkey als Pflicht mit Frist, OIDC, Ident, Notfallkonten | In Arbeit |
+| G-06 | Filter im Modell statt Regeln in der Datenbank; `OrganizationScopeTest` prüft jede Tabelle mit zwei Organisationen | – | Im Test |
+| G-07 | `AccessMatrixTest`: jede Route mit jeder Rolle, erlaubt und verboten | – | Im Test |
+| G-08 | `OrganizationScopeTest`: Änderungen an Fachtabellen stehen im Protokoll; das Sicherheitsprotokoll ist verkettet (EduKSX-Core) | – | Im Test |
+| G-10 | `OpenApiTest`: jede Route ist beschrieben, Antworten entsprechen der Beschreibung; `ConformanceTest` prüft die gemeinsamen Regeln | – | Im Test |
+| G-11 | Seite «Entwickler» beschreibt die Ereignisse; Postausgang mit Wiederholung, Kennung gegen doppelte Verarbeitung | Empfang durch ein echtes Modul | Im Test |
+| G-12 | Prüfung mit axe auf allen Seiten hell und dunkel, in der CI | Durchgang mit Tastatur und Screenreader durch eine Person | In Arbeit |
+| G-14 | `OperationTest` spielt eine Sicherung zurück; Zeiten und Ablauf in [BETRIEB](BETRIEB.md) | Sicherung ausserhalb des Servers, PostgreSQL | Im Test |
+| G-15 | `/up`, `/health` und Protokolle ohne Angaben zu Personen (`OperationTest`); Handbuch [BETRIEB](BETRIEB.md) | Anschluss an die Überwachung des Betriebs | Im Test |
+| G-16 | `OperationTest`: in Produktion keine Beispieldaten und keine Simulation | Datenübernahme, falls es ein Altsystem gibt | In Arbeit |
 
 ## 9. Offene Punkte
 
@@ -369,6 +390,9 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 11. Verlauf
 
+- 2026-12-24: Anmeldung mit Passkey umgesetzt (AN13, noch ohne Pflicht), Nachweise zu den Prüfpunkten in Abschnitt 8. Dabei
+  behoben: Schreibsperre bei gleichzeitigen Läufen, ein fehlerhafter Ablauf hielt alle auf, Konten liessen sich nicht löschen,
+  keine tägliche Sicherung.
 - 2026-12-24: Umsetzung der Anforderungen in Abschnitt 6 im Test (Version 0.1.0). Offen bleibt FLW-NF-05: Flow rechnet in
   Kalendertagen, bis EduKSX-Planner Schultage liefert. Abweichungen beim Datenmodell: [DATENMODELL](DATENMODELL.md).
 - 2026-12-24: Konzeptentwurf aus Prototyp 0.17.5, Konzept des Prototyps, Pflichtenheft und Chats zusammengeführt; E25 per Kachel

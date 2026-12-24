@@ -11,6 +11,7 @@ use App\Models\Run;
 use App\Models\RunStep;
 use App\Models\User;
 use App\Support\Organization;
+use EduKSX\Core\Auth\Passkeys;
 
 /**
  * Angaben zu einer Person für Auskunft und Herausgabe. Flow führt keine Personen: Gesucht wird der Name in Startwerten und
@@ -30,7 +31,7 @@ final class PersonExport
 
         return [
             'name' => $name, 'created_at' => now()->toIso8601String(), 'runs' => $runs,
-            'accounts' => array_values(User::query()->where('organization_id', Organization::id())->get()->filter(fn (User $u): bool => $this->contains($u->name, $name))->map(fn (User $u): array => ['name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'functions' => $u->functions, 'last_login_on' => $u->last_login_on])->all()),
+            'accounts' => array_values(User::query()->where('organization_id', Organization::id())->get()->filter(fn (User $u): bool => $this->contains($u->name, $name))->map(fn (User $u): array => ['name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'functions' => $u->functions, 'last_login_on' => $u->last_login_on, 'passkeys' => Passkeys::count($u->id)])->all()),
         ];
     }
 

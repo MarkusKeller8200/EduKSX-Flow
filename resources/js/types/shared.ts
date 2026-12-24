@@ -23,6 +23,8 @@ export type Auth = {
     can: Record<Rule, boolean>;
     function: CodeName | null;
     functions: CodeName[];
+    /** eingerichtete Passkeys des eigenen Kontos */
+    passkeys: number;
     notices: number;
 };
 

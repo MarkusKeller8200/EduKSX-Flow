@@ -54,6 +54,11 @@ class UserController extends Controller
         if ($action === 'reset') {
             return back()->with('status', 'Das Passwort ist zurückgesetzt.')->with('one_time_password', ['email' => $account->email, 'password' => $this->accounts->reset($account)]);
         }
+        if ($action === 'delete') {
+            $this->accounts->delete($account);
+
+            return back()->with('status', 'Das Konto ist gelöscht.');
+        }
         $action === 'lock' ? $this->accounts->lock($account) : $this->accounts->unlock($account);
 
         return back()->with('status', $action === 'lock' ? 'Das Konto ist gesperrt.' : 'Das Konto ist entsperrt.');

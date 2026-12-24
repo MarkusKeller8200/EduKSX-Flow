@@ -39,6 +39,13 @@ export default function Privacy({ operator, retention }: PublicProps) {
                         und Tag der letzten Anmeldung.
                     </li>
                     <li>
+                        <strong>Passkeys:</strong> Bezeichnung, öffentlicher
+                        Schlüssel, Tag der Einrichtung und der letzten Nutzung.
+                        Fingerabdruck und Gesicht bleiben auf dem Gerät. Einen
+                        synchronisierten Passkey speichert der Anbieter des
+                        Geräts, z. B. Apple, Google oder Microsoft.
+                    </li>
+                    <li>
                         <strong>Protokolle:</strong> Anmeldungen und Änderungen
                         an Konten und Einstellungen.
                     </li>
@@ -68,8 +75,8 @@ export default function Privacy({ operator, retention }: PublicProps) {
                         Beendete Abläufe: {retention.runs} Tage, dann gelöscht.
                     </li>
                     <li>
-                        Mitteilungen und Auslöseprotokoll: {retention.logs}{' '}
-                        Tage.
+                        Mitteilungen, Auslöseprotokoll und gesperrte Konten:{' '}
+                        {retention.logs} Tage.
                     </li>
                 </ul>
             </InfoSection>

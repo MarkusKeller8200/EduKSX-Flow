@@ -116,6 +116,11 @@ export default function AppLayout({
                                 detail={auth.function?.name ?? auth.user.role}
                                 items={[
                                     {
+                                        id: 'account',
+                                        label: 'Mein Konto',
+                                        onSelect: () => router.visit('/konto'),
+                                    },
+                                    {
                                         id: 'help',
                                         label: 'Hilfe',
                                         onSelect: () => router.visit('/hilfe'),

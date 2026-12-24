@@ -95,6 +95,14 @@ return [
         'passkeys' => ['rp_id' => null, 'rp_name' => null, 'origins' => []],
     ],
 
+    // Löschregister: Diese Zeilen löscht eine Wiederherstellung erneut, wenn das Konto nach der Sicherung gelöscht wurde
+    'erasure' => [
+        'key' => env('EDUKSX_ERASURE_KEY'),
+        'previous_keys' => [],
+        'path' => env('EDUKSX_ERASURE_PATH'),
+        'targets' => ['account' => ['access_assignments.subject', 'users.id', 'auth_passkeys.account_id', 'data_changes.subject_id[subject_type=users]']],
+    ],
+
     /*
     | Prüfungen der Seite «System». Ohne «mail»: Flow versendet keine E-Mails (KONZEPT-FLOW, E13).
     */

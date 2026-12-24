@@ -8,6 +8,7 @@ import {
     TableRow,
 } from '@eduksx/ui';
 import { Nothing } from '@/components/data-list';
+import ViewLinks from '@/components/view-links';
 import AppLayout from '@/layouts/app-layout';
 import { dateTime } from '@/lib/format';
 import { PageLinks } from '@/pages/call-log';
@@ -18,6 +19,9 @@ const ACTIONS: Record<string, string> = {
     'login.locked': 'Anmeldung vorübergehend gesperrt',
     'session.logout': 'Abmeldung',
     'session.expired': 'Sitzung abgelaufen',
+    'passkey.added': 'Passkey eingerichtet',
+    'passkey.removed': 'Passkey entfernt',
+    'mfa.step_up': 'Mit Passkey bestätigt',
     'mfa.enabled': 'Zweiter Faktor eingerichtet',
     'mfa.recovery_used': 'Wiederherstellungscode verwendet',
     'settings.updated': 'Einstellungen geändert',
@@ -26,16 +30,20 @@ const ACTIONS: Record<string, string> = {
     'erasure.applied': 'Daten gelöscht',
     'account.created': 'Konto angelegt',
     'account.locked': 'Konto gesperrt',
+    'account.deleted': 'Konto gelöscht',
     'account.unlocked': 'Konto entsperrt',
     'password.reset': 'Passwort zurückgesetzt',
     'mfa.reset': 'Zweiter Faktor zurückgesetzt',
 };
 
 export default function SecurityLog({
+    platform,
     page,
     more,
     entries,
 }: {
+    /** Passkeys und Befehle statt Konten und Einstellungen */
+    platform: boolean;
     page: number;
     more: boolean;
     entries: {
@@ -48,13 +56,28 @@ export default function SecurityLog({
     }[];
 }) {
     const link = (number: number) =>
-        `/admin/sicherheitsprotokoll?seite=${number}`;
+        `/admin/sicherheitsprotokoll?${platform ? 'bereich=plattform&' : ''}seite=${number}`;
 
     return (
         <AppLayout
             title="Sicherheitsprotokoll"
             description="Anmeldungen, Änderungen an Konten und Einstellungen. Einträge lassen sich nicht ändern."
         >
+            <ViewLinks
+                label="Bereich"
+                links={[
+                    {
+                        href: '/admin/sicherheitsprotokoll',
+                        label: 'Konten und Einstellungen',
+                        current: !platform,
+                    },
+                    {
+                        href: '/admin/sicherheitsprotokoll?bereich=plattform',
+                        label: 'Passkeys und Befehle',
+                        current: platform,
+                    },
+                ]}
+            />
             {entries.length > 0 ? (
                 <Table scrollLabel="Sicherheitsprotokoll">
                     <TableHeader>

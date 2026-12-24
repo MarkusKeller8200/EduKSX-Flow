@@ -213,6 +213,13 @@
         "icon": "Server",
         "ability": "administration.access"
     },
+    {
+        "id": "account",
+        "path": "/konto",
+        "label": "Mein Konto",
+        "group": "Info",
+        "via": "Menü beim eigenen Namen"
+    },
     { "id": "help", "path": "/hilfe", "label": "Hilfe", "group": "Info" },
     {
         "id": "versions",

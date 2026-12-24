@@ -6,4 +6,6 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('flow:motor')->everyFifteenMinutes()->name('flow-engine')->withoutOverlapping()->onOneServer();
 Schedule::command('flow:ereignisse-zustellen')->everyMinute()->name('flow-outbox')->withoutOverlapping()->onOneServer();
 Schedule::command('flow:aufraeumen')->dailyAt('03:20')->name('flow-retention')->withoutOverlapping()->onOneServer();
+// Tägliche Kopie der SQLite-Datenbank im Volume; PostgreSQL sichert der Betrieb (docs/BETRIEB.md)
+Schedule::command('flow:sichern')->dailyAt('01:30')->name('flow-backup')->withoutOverlapping()->onOneServer();
 Schedule::command('queue:prune-failed --hours=720')->dailyAt('04:10')->name('flow-failed-jobs')->onOneServer();

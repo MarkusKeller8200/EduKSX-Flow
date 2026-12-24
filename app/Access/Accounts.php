@@ -4,8 +4,11 @@ namespace App\Access;
 
 use App\Models\User;
 use App\Support\Organization;
+use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Data\Actor;
+use EduKSX\Core\Data\DataChanges;
+use EduKSX\Core\Erasure\ErasureRegister;
 use EduKSX\Core\Security\SecurityLog;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -39,14 +42,14 @@ final class Accounts
         $this->log('roles.changed', $user, ['from' => $previous, 'to' => $role]);
     }
 
-    /** Neues Passwort; der zweite Faktor wird beim nächsten Anmelden neu eingerichtet und alle Sitzungen enden. */
+    /** Neues Passwort; Passkeys fallen weg (PP6: Verlust), der zweite Faktor wird beim nächsten Anmelden neu eingerichtet und alle Sitzungen enden. */
     public function reset(User $user): string
     {
         $password = $this->password();
         $user->forceFill(['password' => $password, 'two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null, 'two_factor_last_step' => null, 'disabled_at' => null])->save();
         $this->endSessions($user);
         $this->log('password.reset', $user);
-        $this->log('mfa.reset', $user);
+        $this->log('mfa.reset', $user, ['passkeys' => Passkeys::forgetAccount($user->id)]);
 
         return $password;
     }
@@ -66,6 +69,29 @@ final class Accounts
     {
         $user->forceFill(['disabled_at' => null])->save();
         $this->log('account.unlocked', $user);
+    }
+
+    /**
+     * Gesperrtes Konto endgültig löschen, samt Passkeys, Historie und Bezug im Sicherheitsprotokoll. Wer Schritte erledigt
+     * hat, bleibt im Journal der Abläufe bis zu deren Frist genannt.
+     */
+    public function delete(User $user): void
+    {
+        if ($user->isActive()) {
+            throw ValidationException::withMessages(['action' => 'Bitte das Konto zuerst sperren.']);
+        }
+        DB::transaction(function () use ($user): void {
+            if (ErasureRegister::enabled()) {
+                // damit eine später zurückgespielte Sicherung das Konto nicht zurückbringt
+                ErasureRegister::record('account', $user->id, 'source');
+            }
+            $this->endSessions($user);
+            User::query()->whereKey($user->id)->toBase()->delete();
+            DB::table(DataChanges::table())->where('subject_type', 'users')->where('subject_id', $user->id)->delete();
+            Passkeys::forgetAccount($user->id);
+            SecurityLog::forget($user->id);
+        });
+        SecurityLog::step('account.deleted', null, 'ok', $user->organization_id, [], null, Auth::id() === null ? null : new Actor('user', (string) Auth::id()));
     }
 
     private function keepAdministrator(User $user): void

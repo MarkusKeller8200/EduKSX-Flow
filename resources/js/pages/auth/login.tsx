@@ -1,10 +1,14 @@
 import { router } from '@inertiajs/react';
 import { LoginForm } from '@eduksx/ui';
+import PasskeyButton from '@/components/passkey-button';
 import AuthLayout from '@/layouts/auth-layout';
 
 export default function Login() {
     return (
         <AuthLayout title="Anmelden">
+            <PasskeyButton url="/anmelden/passkey">
+                Mit Passkey anmelden
+            </PasskeyButton>
             <LoginForm
                 userLabel="E-Mail"
                 submitLabel="Weiter"

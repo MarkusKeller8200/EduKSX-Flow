@@ -13,6 +13,7 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 **Stand Code und CI**
 
 - Das Modul liegt seit 2026-12-24 auf `main` (Pull Request 23). Die Einstellungen des Repositorys sind gesetzt.
+- Passkeys gelten nur für die Adresse in `APP_URL`; lokal darum `localhost`, nicht `127.0.0.1`.
 - Noch kein Release. Das nächste nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check` (unter einer Minute). PostgreSQL, Image und Barrierefreiheit prüft `ci.yml`.
 
@@ -21,6 +22,7 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
 | #5 bis #22 | 0.1.0 bis 0.5.0 | `_3 Beta-Test` | Funktionen des Moduls, Testliste je Issue |
+| #29, #30 | 0.5.0 | `_3 Beta-Test` | Passkey und «Mein Konto»; Nachweise, Löschung, Sicherung |
 | #3 | 0.1.0 – Grundgerüst | `triage` | Datenschutz-Folgenabschätzung prüfen lassen |
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
@@ -48,6 +50,14 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-24 – Offene Punkte aus dem Konzept
+
+- Passkey (#29); Nachweise zu den Prüfpunkten, Löschung der Konten, tägliche Sicherung, Wiederherstellung (#30).
+- Offen: Entscheide aus [KONZEPT-FLOW](KONZEPT-FLOW.md) Abschnitt 4 (E4, E9, E10) und 9; Prüfpunkte, die auf EduKSX-Planner,
+  andere Module oder Fachpersonen warten (Abschnitt 8).
+- EduKSX-Core schreibt Passkey-Ereignisse ohne Organisation ins Sicherheitsprotokoll. Flow zeigt sie darum in einer eigenen
+  Ansicht «Passkeys und Befehle».
 
 ### Sitzung 2026-12-24 – Modul umgesetzt
 

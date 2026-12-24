@@ -31,7 +31,7 @@
         "package": "eduksx/core"
       },
       "checked": {
-        "version": "0.12.0-beta.12",
+        "version": "0.12.0-beta.13",
         "license": "MIT",
         "date": "2026-12-24"
       },
@@ -52,6 +52,26 @@
       },
       "checked": {
         "version": "3.8.0",
+        "license": "MIT",
+        "date": "2026-12-24"
+      },
+      "vermarkten": {
+        "stufe": "frei"
+      }
+    },
+    {
+      "id": "packagist:web-auth/webauthn-lib",
+      "group": "laufzeit",
+      "name": "web-auth/webauthn-lib",
+      "use": "Prüfung der Passkeys (WebAuthn) auf dem Server, mit ihren Teilbibliotheken",
+      "license": "MIT",
+      "url": "https://github.com/web-auth/webauthn-lib",
+      "check": {
+        "type": "packagist",
+        "package": "web-auth/webauthn-lib"
+      },
+      "checked": {
+        "version": "5.4.0",
         "license": "MIT",
         "date": "2026-12-24"
       },
