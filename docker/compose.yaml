@@ -1,0 +1,54 @@
+# EduKSX-Flow im eigenen Docker. Start und Update: scripts\flow-aktualisieren.cmd (Windows) oder im Ordner docker:
+#   docker compose up -d --build
+# Vorgabe: SQLite im Volume, nur auf diesem Rechner erreichbar, nur erfundene Testdaten.
+# Betrieb mit Personendaten: PostgreSQL mit compose.postgres.yaml und Werte aus .env (docs/BETRIEB.md).
+name: eduksx-flow
+
+x-logging: &logging
+    driver: json-file
+    options:
+        max-size: 10m
+        max-file: '3'
+
+x-app: &app
+    image: ${FLOW_IMAGE:-eduksx-flow:local}
+    restart: unless-stopped
+    logging: *logging
+    env_file:
+        - path: .env
+          required: false
+    volumes:
+        - flow-storage:/var/www/html/storage
+
+services:
+    app:
+        <<: *app
+        container_name: eduksx-flow
+        build:
+            context: ..
+            args:
+                APP_BUILD: ${APP_BUILD:-}
+        ports:
+            - '${FLOW_BIND:-127.0.0.1}:${FLOW_PORT:-8090}:80'
+        environment: &env
+            APP_ENV: ${APP_ENV:-staging}
+            APP_URL: ${APP_URL:-http://localhost:8090}
+            SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
+
+    # Fristen, automatische Schritte, Ereignisse, Aufräumen (alle 15 Minuten bzw. jede Minute)
+    scheduler:
+        <<: *app
+        container_name: eduksx-flow-scheduler
+        user: www-data
+        depends_on:
+            app:
+                condition: service_healthy
+        environment:
+            <<: *env
+            FLOW_ROLE: scheduler
+        command: php artisan schedule:work
+        healthcheck:
+            disable: true
+
+volumes:
+    flow-storage:

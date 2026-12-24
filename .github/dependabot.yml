@@ -12,3 +12,42 @@ updates:
     groups:
       github_actions:
         patterns: ["*"]
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "abhaengigkeiten"
+    cooldown:
+      default-days: 5
+    groups:
+      composer:
+        patterns: ["*"]
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "abhaengigkeiten"
+    cooldown:
+      default-days: 5
+    groups:
+      npm:
+        patterns: ["*"]
+  # Basis-Images im Dockerfile. PHP- und Node-Hauptversionen wechseln mit eigenem Issue (Dockerfile und ci.yml zusammen).
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "abhaengigkeiten"
+    cooldown:
+      default-days: 5
+    groups:
+      docker:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "php"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]

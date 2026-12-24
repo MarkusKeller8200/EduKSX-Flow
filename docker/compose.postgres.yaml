@@ -1,0 +1,46 @@
+# PostgreSQL 18 für den Betrieb, Zusatz zu compose.yaml. Einschalten in docker/.env:
+#   COMPOSE_FILE=compose.yaml:compose.postgres.yaml     (Windows: COMPOSE_PATH_SEPARATOR=: dazu)
+#   DB_PASSWORD=<eigenes, langes Passwort>
+# Die Datenbank ist nur im Netz dieser Installation erreichbar.
+x-db: &db
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_PORT: '5432'
+    DB_DATABASE: ${DB_DATABASE:-flow}
+    DB_USERNAME: ${DB_USERNAME:-flow}
+    DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD in docker/.env setzen}
+
+services:
+    db:
+        image: postgres:18
+        container_name: eduksx-flow-db
+        restart: unless-stopped
+        # Fehlermeldungen ohne DETAIL-Zeile, sonst stehen Feldwerte im Protokoll
+        command: ['postgres', '-c', 'log_error_verbosity=terse']
+        environment:
+            POSTGRES_DB: ${DB_DATABASE:-flow}
+            POSTGRES_USER: ${DB_USERNAME:-flow}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD in docker/.env setzen}
+        volumes:
+            - flow-db:/var/lib/postgresql
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+                ]
+            interval: 10s
+            timeout: 5s
+            retries: 12
+
+    app:
+        depends_on:
+            db:
+                condition: service_healthy
+        environment: *db
+
+    scheduler:
+        environment: *db
+
+volumes:
+    flow-db:

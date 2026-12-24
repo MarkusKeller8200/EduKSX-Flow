@@ -1,21 +1,35 @@
 # EduKSX-Flow – Projektstand
 
-> Stand JJJJ-MM-TT (hh:mm): ein bis drei Sätze – was umgesetzt ist, was im Beta-Test ist, was als Nächstes kommt.
->
-> Davor JJJJ-MM-TT: … (neueste Einträge oben; ältere gelegentlich nach PROJEKTSTAND-ARCHIV.md verschieben)
+> Stand 2026-12-24: Version 0.1.0 ist umgesetzt und im Test. Kein Release, kein Echtbetrieb, nur erfundene Daten.
 
 ## Umgesetzt
 
-| Bereich  | Stand                            | Seit Version | Konzept                    |
-| -------- | -------------------------------- | ------------ | -------------------------- |
-| Beispiel | fertig / im Beta-Test / Prototyp | 0.1.0        | `docs/KONZEPT-BEISPIEL.md` |
+| Bereich | Stand | Seit Version | Konzept |
+| --- | --- | --- | --- |
+| Abläufe, Aufgaben, Fristen, Eingriffe, Protokolle | Im Test | 0.1.0 | [KONZEPT-FLOW](KONZEPT-FLOW.md) 3.1–3.5 |
+| Vorlagen, Bibliothek, Prozesslenkung, Rechtsgrundlagen | Im Test | 0.1.0 | 3.1, 3.6, 3.8 |
+| Funktionendiagramm und Kataloge | Im Test | 0.1.0 | 3.7 |
+| Auslöser, API, Ereignisse | Im Test | 0.1.0 | 3.3, 7 |
+| Anmeldung, Administration, öffentliche Seiten | Im Test | 0.1.0 | 5, 7 |
+| Docker-Image und Script | Im Test | 0.1.0 | – |
 
 ## Offen bzw. geplant
 
-- Meilenstein «0.2.0 – Thema»: #… (Status)
-- Sammlungen Fehler / Verbesserungen / Funktionen: nur nach Freigabe
+| Punkt | Warum | Status |
+| --- | --- | --- |
+| Aufrufe an echte Module | Die anderen Module melden noch keine Vorgänge. Bis dahin erzeugt die Simulation erfundene Ergebnisse, in Produktion erfasst eine Person die Rückmeldung. | Offen |
+| Passkey und Anmeldung über den Mandanten der Schule | Konzept-Anmeldung AN12 und AN13; heute Passwort mit Einmalcode | Offen |
+| Fristen nach Schultagen statt Kalendertagen (FLW-NF-05) | braucht EduKSX-Planner | Offen |
+| Unterschied je Paragraf aus EduKSX-Codex | braucht Codex #46; heute Meldung von Hand oder über die API | Offen |
+| Datenschutz-Folgenabschätzung | Entwurf liegt vor, Prüfung durch Fachperson fehlt (#3) | Offen |
+| Fachliche Prüfung der Schritte mit «ZU PRÜFEN» | Prüfpunkt FLW-P-01 | Offen |
+| Verschlüsselte Sicherung ausserhalb des Servers | vor dem Echtbetrieb | Offen |
+| Einstellungen des Repositorys | brauchen das Secret `BLUEPRINT_ADMIN_TOKEN` (#4) | Offen |
 
 ## Technik
 
-- Aufbau, wichtige Module, Datenablage, Schnittstellen – so knapp, dass ein neuer Chat sich zurechtfindet.
-- Prüfen: `composer ci:check`
+- Laravel 13 und PHP 8.5, Oberfläche mit Inertia, React und `@eduksx/ui`. Rechte, Protokolle und API-Regeln aus `eduksx/core`.
+- `app/Engine`: Motor und Schnittstelle zu den Modulen (`Gateway`). `app/Actions`: Befehle an Abläufe, gleich für Oberfläche und
+  API. `app/Templates`: Prüfung, Vergleich, Freigabe. `app/Access`: wer darf was. `database/data`: Startpaket.
+- Eine Liste der Seiten für Navigation, Suche und Sitemap: `resources/js/lib/pages.json`.
+- Prüfen: `composer ci:check`; auf GitHub zusätzlich PostgreSQL 18, Start des Images und Barrierefreiheit (`ci.yml`).

@@ -1,0 +1,3815 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "EduKSX-Flow API",
+        "version": "0.1.0",
+        "description": "Abläufe, Aufgaben und Vorlagen von EduKSX-Flow. Personen nutzen die API mit ihrer Sitzung (zweiter Faktor nötig), andere Module mit einem Servicekonto und eigenem Scope. Ereignisse anderer Module kommen signiert an `/api/v1/platform-events` (EduKSX-Core).",
+        "license": {
+            "name": "AGPL-3.0-or-later",
+            "identifier": "AGPL-3.0-or-later"
+        },
+        "contact": {
+            "name": "EduKSX",
+            "url": "https://github.com/MarkusKeller8200/EduKSX-Flow"
+        },
+        "x-eduksx-module": "flow",
+        "x-eduksx-api-standard": "1.3"
+    },
+    "servers": [
+        {
+            "url": "/"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Aufgaben",
+            "description": "Offene Schritte und Zahlen"
+        },
+        {
+            "name": "Abläufe",
+            "description": "Starten und lesen"
+        },
+        {
+            "name": "Schritte",
+            "description": "Erledigen, delegieren, wiederholen"
+        },
+        {
+            "name": "Eingriffe",
+            "description": "Eingriffe der Prozessverantwortlichen"
+        },
+        {
+            "name": "Vorlagen",
+            "description": "Vorlagen und Rechtsgrundlagen"
+        },
+        {
+            "name": "Automatik",
+            "description": "Auslöser"
+        },
+        {
+            "name": "Module",
+            "description": "Zusammenarbeit mit anderen Modulen"
+        }
+    ],
+    "paths": {
+        "/api/v1/me/tasks": {
+            "get": {
+                "operationId": "listMyTasks",
+                "tags": [
+                    "Aufgaben"
+                ],
+                "summary": "Eigene offene Schritte",
+                "description": "Offene Schritte der aktiven Funktion, auch in Stellvertretung und Delegation.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.read",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Task"
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/Meta"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/org/overview": {
+            "get": {
+                "operationId": "getOrgOverview",
+                "tags": [
+                    "Aufgaben"
+                ],
+                "summary": "Zahlen zur ganzen Organisation",
+                "description": "Nur für Schulverwaltung und Schulleitung.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.read",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OrgOverview"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs": {
+            "get": {
+                "operationId": "listRuns",
+                "tags": [
+                    "Abläufe"
+                ],
+                "summary": "Abläufe auflisten",
+                "description": "Nur Abläufe, an denen die aktive Funktion beteiligt ist; Schulverwaltung und Schulleitung sehen alle.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.read",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "active",
+                                "ended"
+                            ],
+                            "default": "active"
+                        },
+                        "description": "Laufende oder beendete Abläufe",
+                        "example": "active"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/RunSummary"
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/Meta"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "startRun",
+                "tags": [
+                    "Abläufe"
+                ],
+                "summary": "Ablauf starten",
+                "description": "Ablauf starten.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "template",
+                                    "context"
+                                ],
+                                "properties": {
+                                    "template": {
+                                        "type": "string"
+                                    },
+                                    "context": {
+                                        "type": "object",
+                                        "description": "Startwerte nach Vorlage, mit stichtag"
+                                    },
+                                    "confirm_duplicate": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Gestartet",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            },
+                            "Location": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uri-reference"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/preview": {
+            "post": {
+                "operationId": "previewRun",
+                "tags": [
+                    "Abläufe"
+                ],
+                "summary": "Start prüfen, ohne etwas anzulegen",
+                "description": "Start prüfen, ohne etwas anzulegen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "template",
+                                    "context"
+                                ],
+                                "properties": {
+                                    "template": {
+                                        "type": "string"
+                                    },
+                                    "context": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Preview"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}": {
+            "get": {
+                "operationId": "getRun",
+                "tags": [
+                    "Abläufe"
+                ],
+                "summary": "Ablauf lesen",
+                "description": "Ablauf lesen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.read",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/pause": {
+            "post": {
+                "operationId": "pauseRun",
+                "tags": [
+                    "Eingriffe"
+                ],
+                "summary": "Ablauf pausieren",
+                "description": "Ablauf pausieren. Nur Prozessverantwortliche.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "412": {
+                        "$ref": "#/components/responses/E412"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "428": {
+                        "$ref": "#/components/responses/E428"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/resume": {
+            "post": {
+                "operationId": "resumeRun",
+                "tags": [
+                    "Eingriffe"
+                ],
+                "summary": "Ablauf fortsetzen",
+                "description": "Ablauf fortsetzen. Nur Prozessverantwortliche.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "412": {
+                        "$ref": "#/components/responses/E412"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "428": {
+                        "$ref": "#/components/responses/E428"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/cancel": {
+            "post": {
+                "operationId": "cancelRun",
+                "tags": [
+                    "Eingriffe"
+                ],
+                "summary": "Ablauf abbrechen",
+                "description": "Ablauf abbrechen. Nur Prozessverantwortliche.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "412": {
+                        "$ref": "#/components/responses/E412"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "428": {
+                        "$ref": "#/components/responses/E428"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/reference-date": {
+            "post": {
+                "operationId": "moveReferenceDate",
+                "tags": [
+                    "Eingriffe"
+                ],
+                "summary": "Stichtag ändern",
+                "description": "Stichtag ändern. Nur Prozessverantwortliche.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason",
+                                    "reference_on"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    },
+                                    "reference_on": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "412": {
+                        "$ref": "#/components/responses/E412"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "428": {
+                        "$ref": "#/components/responses/E428"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps": {
+            "post": {
+                "operationId": "addStep",
+                "tags": [
+                    "Eingriffe"
+                ],
+                "summary": "Schritt einfügen",
+                "description": "Schritt einfügen. Nur Prozessverantwortliche.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason",
+                                    "title",
+                                    "type",
+                                    "role",
+                                    "due_on"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    },
+                                    "title": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                    },
+                                    "type": {
+                                        "type": "string"
+                                    },
+                                    "role": {
+                                        "type": "string"
+                                    },
+                                    "due_on": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "after": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "412": {
+                        "$ref": "#/components/responses/E412"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "428": {
+                        "$ref": "#/components/responses/E428"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps/{step}/completion": {
+            "post": {
+                "operationId": "completeStep",
+                "tags": [
+                    "Schritte"
+                ],
+                "summary": "Schritt erledigen",
+                "description": "Schritt erledigen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "step",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "o5"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [],
+                                "properties": {
+                                    "decision": {
+                                        "type": "string",
+                                        "enum": [
+                                            "approved",
+                                            "rejected"
+                                        ]
+                                    },
+                                    "choice": {
+                                        "type": "string"
+                                    },
+                                    "evidence": {
+                                        "type": "string",
+                                        "maxLength": 500
+                                    },
+                                    "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "location": {
+                                        "type": "string"
+                                    },
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps/{step}/trigger": {
+            "post": {
+                "operationId": "triggerStep",
+                "tags": [
+                    "Schritte"
+                ],
+                "summary": "Geplanten Schritt vorzeitig auslösen",
+                "description": "Geplanten Schritt vorzeitig auslösen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "step",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "o5"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps/{step}/confirmation": {
+            "post": {
+                "operationId": "confirmStep",
+                "tags": [
+                    "Schritte"
+                ],
+                "summary": "Rückmeldung eines Moduls von Hand erfassen",
+                "description": "Rückmeldung eines Moduls von Hand erfassen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "step",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "o5"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [],
+                                "properties": {
+                                    "values": {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps/{step}/retry": {
+            "post": {
+                "operationId": "retryStep",
+                "tags": [
+                    "Schritte"
+                ],
+                "summary": "Fehlgeschlagenen Aufruf wiederholen",
+                "description": "Fehlgeschlagenen Aufruf wiederholen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "step",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "o5"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps/{step}/delegation": {
+            "post": {
+                "operationId": "delegateStep",
+                "tags": [
+                    "Schritte"
+                ],
+                "summary": "Schritt delegieren",
+                "description": "Schritt delegieren.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "step",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "o5"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "to",
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "to": {
+                                        "type": "string"
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps/{step}/revoke-delegation": {
+            "post": {
+                "operationId": "revokeDelegation",
+                "tags": [
+                    "Schritte"
+                ],
+                "summary": "Delegation zurücknehmen",
+                "description": "Delegation zurücknehmen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "step",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "o5"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps/{step}/skip": {
+            "post": {
+                "operationId": "skipStep",
+                "tags": [
+                    "Schritte"
+                ],
+                "summary": "Schritt überspringen",
+                "description": "Schritt überspringen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "step",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "o5"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps/{step}/role": {
+            "post": {
+                "operationId": "changeStepRole",
+                "tags": [
+                    "Schritte"
+                ],
+                "summary": "Zuständigkeit ändern",
+                "description": "Zuständigkeit ändern.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "step",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "o5"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "role",
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "role": {
+                                        "type": "string"
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/steps/{step}/reopen": {
+            "post": {
+                "operationId": "reopenStep",
+                "tags": [
+                    "Schritte"
+                ],
+                "summary": "Schritt wieder öffnen",
+                "description": "Schritt wieder öffnen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "step",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "o5"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/templates": {
+            "get": {
+                "operationId": "listTemplates",
+                "tags": [
+                    "Vorlagen"
+                ],
+                "summary": "Vorlagen auflisten",
+                "description": "Vorlagen auflisten.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "templates.read",
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Weiter ab dieser Stelle (meta.next_cursor)",
+                        "example": "eyJjb2RlIjoib25ib2FyZGluZyJ9"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "Einträge je Seite",
+                        "example": 50
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Sortierfeld, mit - absteigend",
+                        "example": "-title"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/TemplateSummary"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "description": "Seitenangaben mit next_cursor"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/templates/{code}": {
+            "get": {
+                "operationId": "getTemplate",
+                "tags": [
+                    "Vorlagen"
+                ],
+                "summary": "Vorlage lesen",
+                "description": "Vorlage lesen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "templates.read",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "onboarding"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Template"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/templates/{code}/diagram": {
+            "get": {
+                "operationId": "getTemplateDiagram",
+                "tags": [
+                    "Vorlagen"
+                ],
+                "summary": "Ablaufbild als Knoten und Kanten",
+                "description": "Ablaufbild als Knoten und Kanten.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "templates.read",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "onboarding"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "required": [
+                                                "nodes",
+                                                "edges"
+                                            ],
+                                            "properties": {
+                                                "nodes": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "edges": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "required": [
+                                                            "from",
+                                                            "to"
+                                                        ],
+                                                        "properties": {
+                                                            "from": {
+                                                                "type": "string"
+                                                            },
+                                                            "to": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/templates/{code}/release": {
+            "post": {
+                "operationId": "releaseTemplate",
+                "tags": [
+                    "Vorlagen"
+                ],
+                "summary": "Entwurf freigeben",
+                "description": "Entwurf freigeben.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "templates.write",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "onboarding"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Template"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "412": {
+                        "$ref": "#/components/responses/E412"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "428": {
+                        "$ref": "#/components/responses/E428"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/templates/{code}/copy": {
+            "post": {
+                "operationId": "copyTemplate",
+                "tags": [
+                    "Vorlagen"
+                ],
+                "summary": "Vorlage kopieren",
+                "description": "Vorlage kopieren.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "templates.write",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "onboarding"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "title"
+                                ],
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Kopiert",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Template"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            },
+                            "Location": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uri-reference"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/source-changes": {
+            "post": {
+                "operationId": "reportSourceChange",
+                "tags": [
+                    "Vorlagen"
+                ],
+                "summary": "Änderung einer Rechtsgrundlage melden",
+                "description": "Betroffene Vorlagen kommen zum Review.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "templates.write",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "source",
+                                    "type"
+                                ],
+                                "properties": {
+                                    "source": {
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "type": "string"
+                                    },
+                                    "valid_from": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "passage": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "remark": {
+                                        "type": "string",
+                                        "maxLength": 500
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Gemeldet",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "required": [
+                                                "affected_templates"
+                                            ],
+                                            "properties": {
+                                                "affected_templates": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Location": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uri-reference"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/trigger-events": {
+            "get": {
+                "operationId": "listTriggerEvents",
+                "tags": [
+                    "Automatik"
+                ],
+                "summary": "Auslöseprotokoll",
+                "description": "Auslöseprotokoll.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "logs.read",
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Weiter ab dieser Stelle (meta.next_cursor)",
+                        "example": "eyJjb2RlIjoib25ib2FyZGluZyJ9"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "Einträge je Seite",
+                        "example": 50
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Sortierfeld, mit - absteigend",
+                        "example": "-title"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/TriggerEvent"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "description": "Seitenangaben mit next_cursor"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/modules": {
+            "get": {
+                "operationId": "listModules",
+                "tags": [
+                    "Module"
+                ],
+                "summary": "Register der Vorgänge und Ereignisse",
+                "description": "Register der Vorgänge und Ereignisse.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "templates.read",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Module"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/modules/{key}/registration": {
+            "post": {
+                "operationId": "registerModule",
+                "tags": [
+                    "Module"
+                ],
+                "summary": "Vorgänge und Ereignisse eines Moduls melden",
+                "description": "Ersetzt das Register des Moduls. Was fehlt, wird deaktiviert, nicht gelöscht.",
+                "security": [
+                    {
+                        "service_token": []
+                    }
+                ],
+                "x-eduksx-scope": "flow:modules.write",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "staffing"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ModuleRegistration"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Module"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                },
+                "x-eduksx-ability": "modules.write"
+            }
+        },
+        "/api/v1/operation-calls/{call}": {
+            "get": {
+                "operationId": "getOperationCall",
+                "tags": [
+                    "Module"
+                ],
+                "summary": "Angaben zu einem Aufruf",
+                "description": "Das Ereignis flow.operation.invoked nennt nur die Kennung; die Parameter holt das Modul hier.",
+                "security": [
+                    {
+                        "service_token": []
+                    }
+                ],
+                "x-eduksx-scope": "flow:operation_calls.write",
+                "parameters": [
+                    {
+                        "name": "call",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c08"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OperationCall"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                },
+                "x-eduksx-ability": "operation_calls.write"
+            }
+        },
+        "/api/v1/operation-calls/callback": {
+            "post": {
+                "operationId": "answerOperationCall",
+                "tags": [
+                    "Module"
+                ],
+                "summary": "Aufruf beantworten",
+                "description": "Aufruf beantworten.",
+                "security": [
+                    {
+                        "service_token": []
+                    }
+                ],
+                "x-eduksx-scope": "flow:operation_calls.write",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "call_id"
+                                ],
+                                "properties": {
+                                    "call_id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "values": {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                            "type": "string",
+                                            "maxLength": 500
+                                        }
+                                    },
+                                    "error": {
+                                        "type": "string",
+                                        "maxLength": 200,
+                                        "description": "Grund einer Ablehnung, ohne Personendaten"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Übernommen"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                },
+                "x-eduksx-ability": "operation_calls.write"
+            }
+        },
+        "/api/v1/deadlines": {
+            "get": {
+                "operationId": "listDeadlines",
+                "tags": [
+                    "Module"
+                ],
+                "summary": "Fristen offener Schritte",
+                "description": "Für EduKSX-Planner. Ohne die Bezeichnung des Ablaufs, weil sie den Namen einer Person enthalten kann.",
+                "security": [
+                    {
+                        "service_token": []
+                    }
+                ],
+                "x-eduksx-scope": "flow:deadlines.read",
+                "parameters": [
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "description": "ab Tag, Vorgabe heute",
+                        "example": "2027-01-04"
+                    },
+                    {
+                        "name": "until",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "description": "bis Tag, Vorgabe in 90 Tagen",
+                        "example": "2027-04-04"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Deadline"
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/Meta"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                },
+                "x-eduksx-ability": "deadlines.read"
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "session": {
+                "type": "apiKey",
+                "in": "cookie",
+                "name": "eduksx_flow_session",
+                "description": "Sitzung der Oberfläche; schreibende Anfragen mit X-XSRF-TOKEN"
+            },
+            "service_token": {
+                "type": "http",
+                "scheme": "bearer",
+                "description": "Token eines Servicekontos (Administration › Modulzugänge)"
+            }
+        },
+        "schemas": {
+            "Problem": {
+                "type": "object",
+                "required": [
+                    "type",
+                    "title",
+                    "status"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "integer"
+                    },
+                    "detail": {
+                        "type": "string"
+                    },
+                    "errors": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "description": "Fehler nach RFC 9457"
+            },
+            "Meta": {
+                "type": "object",
+                "required": [
+                    "total"
+                ],
+                "properties": {
+                    "total": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "RunSummary": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "number",
+                    "title",
+                    "version",
+                    "template",
+                    "subject",
+                    "status",
+                    "reference_on",
+                    "started_on",
+                    "steps_done",
+                    "steps_total",
+                    "overdue"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "number": {
+                        "type": "string",
+                        "examples": [
+                            "L0001"
+                        ]
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "template": {
+                        "type": "string"
+                    },
+                    "subject": {
+                        "type": "string",
+                        "description": "Bezeichnung, z. B. Name der Person; Personendaten"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "running",
+                            "paused",
+                            "completed",
+                            "cancelled"
+                        ]
+                    },
+                    "reference_label": {
+                        "type": "string"
+                    },
+                    "reference_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "started_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "ended_on": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "trigger": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "parent_run_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "steps_done": {
+                        "type": "integer"
+                    },
+                    "steps_total": {
+                        "type": "integer"
+                    },
+                    "overdue": {
+                        "type": "integer"
+                    },
+                    "next": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Nächster offener Schritt"
+                    }
+                }
+            },
+            "Step": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "code",
+                    "title",
+                    "type",
+                    "status",
+                    "role",
+                    "due_on",
+                    "can"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "position": {
+                        "type": "integer"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "task",
+                            "approval",
+                            "decision",
+                            "evidence",
+                            "appointment",
+                            "call",
+                            "notification",
+                            "wait",
+                            "subprocess"
+                        ]
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "waiting",
+                            "scheduled",
+                            "ready",
+                            "running",
+                            "failed",
+                            "done",
+                            "skipped",
+                            "cancelled"
+                        ]
+                    },
+                    "role": {
+                        "type": "string",
+                        "description": "Kürzel der zuständigen Funktion"
+                    },
+                    "role_name": {
+                        "type": "string"
+                    },
+                    "delegated_to": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "due_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "deadline_type": {
+                        "type": "string",
+                        "enum": [
+                            "internal",
+                            "statutory"
+                        ]
+                    },
+                    "deadline": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "overdue",
+                            "at_risk",
+                            "today",
+                            "soon",
+                            null
+                        ]
+                    },
+                    "predecessors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "result": {
+                        "type": [
+                            "object",
+                            "null"
+                        ]
+                    },
+                    "error": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "done_on": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "done_by": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "can": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "boolean"
+                        },
+                        "description": "Was die aktive Funktion jetzt tun darf"
+                    }
+                }
+            },
+            "Run": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/RunSummary"
+                    },
+                    {
+                        "type": "object",
+                        "required": [
+                            "steps"
+                        ],
+                        "properties": {
+                            "steps": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/Step"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "Task": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Step"
+                    },
+                    {
+                        "type": "object",
+                        "required": [
+                            "run"
+                        ],
+                        "properties": {
+                            "run": {
+                                "type": "object",
+                                "required": [
+                                    "id",
+                                    "number",
+                                    "title",
+                                    "subject"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "number": {
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "subject": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "Preview": {
+                "type": "object",
+                "required": [
+                    "steps",
+                    "late",
+                    "duplicate"
+                ],
+                "properties": {
+                    "steps": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "code",
+                                "title",
+                                "plan"
+                            ],
+                            "properties": {
+                                "code": {
+                                    "type": "string"
+                                },
+                                "title": {
+                                    "type": "string"
+                                },
+                                "type": {
+                                    "type": "string"
+                                },
+                                "role": {
+                                    "type": "string"
+                                },
+                                "due_on": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "plan": {
+                                    "type": "string",
+                                    "enum": [
+                                        "planned",
+                                        "dropped",
+                                        "decided_later"
+                                    ]
+                                },
+                                "past": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "late": {
+                        "type": "boolean"
+                    },
+                    "duplicate": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Ablauf mit gleicher Bezeichnung und gleichem Stichtag"
+                    }
+                }
+            },
+            "TemplateSummary": {
+                "type": "object",
+                "required": [
+                    "code",
+                    "title",
+                    "version",
+                    "status"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "group": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "released",
+                            "archived"
+                        ]
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "steps": {
+                        "type": "integer"
+                    },
+                    "active_runs": {
+                        "type": "integer"
+                    },
+                    "errors": {
+                        "type": "integer"
+                    },
+                    "warnings": {
+                        "type": "integer"
+                    },
+                    "triggers": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "process_number": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "process_category": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "protection_need": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "review": {
+                        "type": "object"
+                    }
+                }
+            },
+            "Template": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/TemplateSummary"
+                    },
+                    {
+                        "type": "object",
+                        "required": [
+                            "content",
+                            "findings"
+                        ],
+                        "properties": {
+                            "content": {
+                                "type": "object"
+                            },
+                            "findings": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object"
+                                }
+                            },
+                            "lock_version": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                ]
+            },
+            "Field": {
+                "type": "object",
+                "required": [
+                    "key",
+                    "label",
+                    "type"
+                ],
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "label": {
+                        "type": "string",
+                        "maxLength": 80
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "text",
+                            "number",
+                            "date",
+                            "choice"
+                        ]
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "Operation": {
+                "type": "object",
+                "required": [
+                    "key",
+                    "title",
+                    "parameters",
+                    "results",
+                    "response_type"
+                ],
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "description": "Beginnt mit dem Modulschlüssel"
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "parameters": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "example": "person"
+                        }
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "response_type": {
+                        "type": "string",
+                        "enum": [
+                            "immediate",
+                            "callback"
+                        ]
+                    }
+                }
+            },
+            "EventType": {
+                "type": "object",
+                "required": [
+                    "key",
+                    "title",
+                    "event_type",
+                    "fields"
+                ],
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "event_type": {
+                        "type": "string",
+                        "enum": [
+                            "record_created",
+                            "record_changed",
+                            "status_changed"
+                        ]
+                    },
+                    "fields": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Field"
+                        }
+                    }
+                }
+            },
+            "Module": {
+                "type": "object",
+                "required": [
+                    "key",
+                    "name",
+                    "operations",
+                    "events"
+                ],
+                "properties": {
+                    "key": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "purpose": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "operations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Operation"
+                        }
+                    },
+                    "events": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EventType"
+                        }
+                    }
+                }
+            },
+            "ModuleRegistration": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "operations",
+                    "events"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "purpose": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "operations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Operation"
+                        }
+                    },
+                    "events": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EventType"
+                        }
+                    }
+                }
+            },
+            "TriggerEvent": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "day",
+                    "source",
+                    "outcome"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "day": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "source": {
+                        "type": "string"
+                    },
+                    "template": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "run_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "outcome": {
+                        "type": "string",
+                        "enum": [
+                            "started",
+                            "duplicate",
+                            "no_template"
+                        ]
+                    },
+                    "text": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Deadline": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "run_id",
+                    "run_number",
+                    "template_title",
+                    "step_title",
+                    "due_on",
+                    "deadline_type",
+                    "function",
+                    "status"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "run_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "run_number": {
+                        "type": "string"
+                    },
+                    "template_title": {
+                        "type": "string"
+                    },
+                    "step_title": {
+                        "type": "string"
+                    },
+                    "due_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "deadline_type": {
+                        "type": "string",
+                        "enum": [
+                            "internal",
+                            "statutory"
+                        ]
+                    },
+                    "function": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "OperationCall": {
+                "type": "object",
+                "required": [
+                    "call_id",
+                    "operation",
+                    "parameters",
+                    "requested_at"
+                ],
+                "properties": {
+                    "call_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "operation": {
+                        "type": "string"
+                    },
+                    "parameters": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string",
+                            "example": "Lea Muster"
+                        }
+                    },
+                    "requested_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "OrgOverview": {
+                "type": "object",
+                "required": [
+                    "active_runs",
+                    "paused_runs",
+                    "open_steps",
+                    "overdue_steps",
+                    "failed_steps"
+                ],
+                "properties": {
+                    "active_runs": {
+                        "type": "integer"
+                    },
+                    "paused_runs": {
+                        "type": "integer"
+                    },
+                    "open_steps": {
+                        "type": "integer"
+                    },
+                    "overdue_steps": {
+                        "type": "integer"
+                    },
+                    "failed_steps": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "E401": {
+                "description": "Nicht angemeldet",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E403": {
+                "description": "Keine Berechtigung",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E404": {
+                "description": "Nicht gefunden",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E409": {
+                "description": "Im jetzigen Stand nicht möglich",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E412": {
+                "description": "Inzwischen geändert",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E422": {
+                "description": "Ungültige Angaben",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E428": {
+                "description": "If-Match fehlt",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E429": {
+                "description": "Zu viele Anfragen",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,102 @@
+[
+    {
+        "code": "G1",
+        "deadline_type": "statutory",
+        "level": 1,
+        "offset_days": -7,
+        "recipient": "responsible",
+        "recipient_function": null,
+        "text": "Erinnerung (gesetzliche Frist)",
+        "is_active": true
+    },
+    {
+        "code": "G2",
+        "deadline_type": "statutory",
+        "level": 2,
+        "offset_days": -2,
+        "recipient": "responsible",
+        "recipient_function": null,
+        "text": "Dringend: gesetzliche Frist in 2 Tagen",
+        "is_active": true
+    },
+    {
+        "code": "G3",
+        "deadline_type": "statutory",
+        "level": 3,
+        "offset_days": 0,
+        "recipient": "superior",
+        "recipient_function": null,
+        "text": "Gesetzliche Frist erreicht – Information an die vorgesetzte Stelle",
+        "is_active": true
+    },
+    {
+        "code": "G4",
+        "deadline_type": "statutory",
+        "level": 4,
+        "offset_days": 2,
+        "recipient": "function",
+        "recipient_function": "SPr",
+        "text": "Gesetzliche Frist verpasst – Eskalation an das Schulpräsidium",
+        "is_active": true
+    },
+    {
+        "code": "I1",
+        "deadline_type": "internal",
+        "level": 1,
+        "offset_days": -2,
+        "recipient": "responsible",
+        "recipient_function": null,
+        "text": "Erinnerung",
+        "is_active": true
+    },
+    {
+        "code": "I2",
+        "deadline_type": "internal",
+        "level": 2,
+        "offset_days": 0,
+        "recipient": "responsible",
+        "recipient_function": null,
+        "text": "Frist erreicht bzw. überschritten",
+        "is_active": true
+    },
+    {
+        "code": "I3",
+        "deadline_type": "internal",
+        "level": 3,
+        "offset_days": 2,
+        "recipient": "superior",
+        "recipient_function": null,
+        "text": "Information an die vorgesetzte Stelle",
+        "is_active": true
+    },
+    {
+        "code": "I4",
+        "deadline_type": "internal",
+        "level": 4,
+        "offset_days": 5,
+        "recipient": "function",
+        "recipient_function": "SPr",
+        "text": "Eskalation an das Schulpräsidium",
+        "is_active": true
+    },
+    {
+        "code": "E1",
+        "deadline_type": "recommendation",
+        "level": 1,
+        "offset_days": 0,
+        "recipient": "responsible",
+        "recipient_function": null,
+        "text": "Empfohlener Zeitpunkt erreicht",
+        "is_active": true
+    },
+    {
+        "code": "E2",
+        "deadline_type": "recommendation",
+        "level": 2,
+        "offset_days": 7,
+        "recipient": "responsible",
+        "recipient_function": null,
+        "text": "Empfohlener Zeitpunkt überschritten",
+        "is_active": true
+    }
+]

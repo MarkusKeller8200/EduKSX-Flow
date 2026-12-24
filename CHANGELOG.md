@@ -5,3 +5,17 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 **Unveröffentlicht**; `python3 .github/blueprint/release.py set X.Y.Z --commit` macht daraus eine Version.
 
 ## [Unveröffentlicht]
+
+### Neu
+
+- Abläufe: Start mit Vorschau, Ablaufmotor mit neun Schrittarten, Zweigen und Unterprozessen, Fristen mit Eskalation, Eingriffe
+  mit Begründung, Journal und Aufrufprotokoll (#7, #8, #10, #11, #13)
+- Meine Aufgaben, Übersicht je Funktion, Mitteilungen, Stellvertretung und Delegation (#9, #12)
+- Ablaufvorlagen mit Prüfung, Freigabe, Versionsvergleich, Ablaufbild und Prozessblatt; Startpaket mit 45 Vorlagen und
+  Bibliothek (#14, #15)
+- Funktionendiagramm, Kataloge, Rechtsgrundlagen, Reviews und Prozesslandkarte (#16, #17)
+- Automatischer Start durch Ereignisse, Termine und abgeschlossene Abläufe (#18)
+- API `flow` v1 mit OpenAPI, Vorgangsregister und Ereignissen an andere Module (#19)
+- Anmeldung mit lokalem Konto und zweitem Faktor, Administration, Auskunft an Personen, Löschung nach Frist (#6, #21)
+- Öffentliche Seiten mit Hilfe, Sitemap (#20)
+- Docker-Image «eduksx-flow» und Script `scripts\flow-aktualisieren.cmd` für Merge, Checkout und Ausrollen (#22)

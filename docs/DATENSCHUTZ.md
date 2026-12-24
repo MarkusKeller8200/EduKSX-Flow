@@ -15,6 +15,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 > **DSFA bzw. Vorabkontrolle:** Wegen besonders schützenswerter Daten ist zu klären, ob eine Datenschutz-Folgenabschätzung bzw. Vorabkontrolle nötig ist – dazu gibt es das Issue «Datenschutz: DSFA bzw. Vorabkontrolle klären».
 
+Ausgearbeitet in [DATENSCHUTZ-VERZEICHNIS](DATENSCHUTZ-VERZEICHNIS.md), [DATENSCHUTZ-FOLGENABSCHAETZUNG](DATENSCHUTZ-FOLGENABSCHAETZUNG.md)
+und [NACHWEIS-ISMS](NACHWEIS-ISMS.md) (Entwürfe vom 24.12.2026, nicht durch eine Fachperson geprüft).
+
 ## 1. Datenfluss
 
 **Status: OFFEN**

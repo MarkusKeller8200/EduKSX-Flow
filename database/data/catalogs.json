@@ -1,0 +1,1308 @@
+[
+    {
+        "catalog": "competence",
+        "code": "E",
+        "name": "Entscheid",
+        "description": "Verbindliche Entscheidung treffen",
+        "data": {},
+        "is_active": true,
+        "position": 1
+    },
+    {
+        "catalog": "competence",
+        "code": "V",
+        "name": "Verantwortung",
+        "description": "Operativer Lead, Vorbereitung des Entscheids",
+        "data": {},
+        "is_active": true,
+        "position": 2
+    },
+    {
+        "catalog": "competence",
+        "code": "M",
+        "name": "Mitwirkung",
+        "description": "Anhörung, Vernehmlassung und Mitwirkung",
+        "data": {},
+        "is_active": true,
+        "position": 3
+    },
+    {
+        "catalog": "competence",
+        "code": "C",
+        "name": "Controlling",
+        "description": "Regelmässige Überwachung und Kontrolle",
+        "data": {},
+        "is_active": true,
+        "position": 4
+    },
+    {
+        "catalog": "competence",
+        "code": "I",
+        "name": "Information",
+        "description": "Wird über Sachverhalte und Entscheide informiert",
+        "data": {},
+        "is_active": true,
+        "position": 5
+    },
+    {
+        "catalog": "competence",
+        "code": "A",
+        "name": "Ausführung",
+        "description": "Operative Umsetzung einer Aufgabe",
+        "data": {},
+        "is_active": true,
+        "position": 6
+    },
+    {
+        "catalog": "competence",
+        "code": "G",
+        "name": "Genehmigung",
+        "description": "Formelle Genehmigung eines Antrags oder Ergebnisses",
+        "data": {},
+        "is_active": true,
+        "position": 7
+    },
+    {
+        "catalog": "competence",
+        "code": "P",
+        "name": "Prüfung",
+        "description": "Fachliche, rechtliche oder finanzielle Prüfung",
+        "data": {},
+        "is_active": true,
+        "position": 8
+    },
+    {
+        "catalog": "competence",
+        "code": "B",
+        "name": "Beratung",
+        "description": "Beratende Funktion ohne Entscheidungsbefugnis",
+        "data": {},
+        "is_active": true,
+        "position": 9
+    },
+    {
+        "catalog": "competence",
+        "code": "K",
+        "name": "Koordination",
+        "description": "Abstimmung zwischen beteiligten Organisationseinheiten",
+        "data": {},
+        "is_active": true,
+        "position": 10
+    },
+    {
+        "catalog": "competence",
+        "code": "F",
+        "name": "Freigabe",
+        "description": "Freigabe zur Umsetzung oder Veröffentlichung",
+        "data": {},
+        "is_active": true,
+        "position": 11
+    },
+    {
+        "catalog": "competence",
+        "code": "U",
+        "name": "Unterstützung",
+        "description": "Unterstützende Tätigkeit bei der Ausführung",
+        "data": {},
+        "is_active": true,
+        "position": 12
+    },
+    {
+        "catalog": "competence",
+        "code": "S",
+        "name": "Stellvertretung",
+        "description": "Übernahme einer Kompetenz im Vertretungsfall",
+        "data": {},
+        "is_active": true,
+        "position": 13
+    },
+    {
+        "catalog": "competence",
+        "code": "Z",
+        "name": "Zustimmung",
+        "description": "Erforderliche Zustimmung zu einem Entscheid",
+        "data": {},
+        "is_active": true,
+        "position": 14
+    },
+    {
+        "catalog": "competence",
+        "code": "R",
+        "name": "Rechenschaft",
+        "description": "Rechenschafts- und Berichterstattungspflicht",
+        "data": {},
+        "is_active": true,
+        "position": 15
+    },
+    {
+        "catalog": "competence",
+        "code": "T",
+        "name": "Antragstellung",
+        "description": "Formelle Einreichung eines Antrags",
+        "data": {},
+        "is_active": true,
+        "position": 16
+    },
+    {
+        "catalog": "competence",
+        "code": "D",
+        "name": "Delegation",
+        "description": "Befugnis zur Übertragung einer Aufgabe oder Kompetenz",
+        "data": {},
+        "is_active": true,
+        "position": 17
+    },
+    {
+        "catalog": "competence",
+        "code": "W",
+        "name": "Weisungsbefugnis",
+        "description": "Erteilung verbindlicher Anweisungen",
+        "data": {},
+        "is_active": true,
+        "position": 18
+    },
+    {
+        "catalog": "task_area",
+        "code": "1",
+        "name": "Organisation und Führung",
+        "description": "Grundlagen, Strategie, Organisationsentwicklung, Governance",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 1
+    },
+    {
+        "catalog": "task_area",
+        "code": "1.1",
+        "name": "Grundlagen",
+        "description": null,
+        "data": {
+            "parent": "1"
+        },
+        "is_active": true,
+        "position": 2
+    },
+    {
+        "catalog": "task_area",
+        "code": "1.2",
+        "name": "Strategie",
+        "description": null,
+        "data": {
+            "parent": "1"
+        },
+        "is_active": true,
+        "position": 3
+    },
+    {
+        "catalog": "task_area",
+        "code": "1.3",
+        "name": "Organisationsentwicklung",
+        "description": null,
+        "data": {
+            "parent": "1"
+        },
+        "is_active": true,
+        "position": 4
+    },
+    {
+        "catalog": "task_area",
+        "code": "1.4",
+        "name": "Governance",
+        "description": null,
+        "data": {
+            "parent": "1"
+        },
+        "is_active": true,
+        "position": 5
+    },
+    {
+        "catalog": "task_area",
+        "code": "2",
+        "name": "Personalwesen",
+        "description": "Rekrutierung, Anstellung, Personalentwicklung, Austritte",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 6
+    },
+    {
+        "catalog": "task_area",
+        "code": "2.1",
+        "name": "Rekrutierung",
+        "description": null,
+        "data": {
+            "parent": "2"
+        },
+        "is_active": true,
+        "position": 7
+    },
+    {
+        "catalog": "task_area",
+        "code": "2.2",
+        "name": "Anstellung",
+        "description": null,
+        "data": {
+            "parent": "2"
+        },
+        "is_active": true,
+        "position": 8
+    },
+    {
+        "catalog": "task_area",
+        "code": "2.3",
+        "name": "Personalentwicklung",
+        "description": null,
+        "data": {
+            "parent": "2"
+        },
+        "is_active": true,
+        "position": 9
+    },
+    {
+        "catalog": "task_area",
+        "code": "2.4",
+        "name": "Austritte",
+        "description": null,
+        "data": {
+            "parent": "2"
+        },
+        "is_active": true,
+        "position": 10
+    },
+    {
+        "catalog": "task_area",
+        "code": "3",
+        "name": "Finanzen",
+        "description": "Budget, Rechnungswesen, Finanzplanung, Kredite",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 11
+    },
+    {
+        "catalog": "task_area",
+        "code": "3.1",
+        "name": "Budget",
+        "description": null,
+        "data": {
+            "parent": "3"
+        },
+        "is_active": true,
+        "position": 12
+    },
+    {
+        "catalog": "task_area",
+        "code": "3.2",
+        "name": "Rechnungswesen",
+        "description": null,
+        "data": {
+            "parent": "3"
+        },
+        "is_active": true,
+        "position": 13
+    },
+    {
+        "catalog": "task_area",
+        "code": "3.3",
+        "name": "Finanzplanung",
+        "description": null,
+        "data": {
+            "parent": "3"
+        },
+        "is_active": true,
+        "position": 14
+    },
+    {
+        "catalog": "task_area",
+        "code": "3.4",
+        "name": "Kredite",
+        "description": null,
+        "data": {
+            "parent": "3"
+        },
+        "is_active": true,
+        "position": 15
+    },
+    {
+        "catalog": "task_area",
+        "code": "4",
+        "name": "Schulbetrieb",
+        "description": "Schuljahresplanung, Stundenplanung, Klassenbildung",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 16
+    },
+    {
+        "catalog": "task_area",
+        "code": "4.1",
+        "name": "Schuljahresplanung",
+        "description": null,
+        "data": {
+            "parent": "4"
+        },
+        "is_active": true,
+        "position": 17
+    },
+    {
+        "catalog": "task_area",
+        "code": "4.2",
+        "name": "Stundenplanung",
+        "description": null,
+        "data": {
+            "parent": "4"
+        },
+        "is_active": true,
+        "position": 18
+    },
+    {
+        "catalog": "task_area",
+        "code": "4.3",
+        "name": "Klassenbildung",
+        "description": null,
+        "data": {
+            "parent": "4"
+        },
+        "is_active": true,
+        "position": 19
+    },
+    {
+        "catalog": "task_area",
+        "code": "5",
+        "name": "Pädagogik",
+        "description": "Unterricht, Schulentwicklung, Lehrmittel, Beurteilung",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 20
+    },
+    {
+        "catalog": "task_area",
+        "code": "5.1",
+        "name": "Unterricht",
+        "description": null,
+        "data": {
+            "parent": "5"
+        },
+        "is_active": true,
+        "position": 21
+    },
+    {
+        "catalog": "task_area",
+        "code": "5.2",
+        "name": "Schulentwicklung",
+        "description": null,
+        "data": {
+            "parent": "5"
+        },
+        "is_active": true,
+        "position": 22
+    },
+    {
+        "catalog": "task_area",
+        "code": "5.3",
+        "name": "Lehrmittel",
+        "description": null,
+        "data": {
+            "parent": "5"
+        },
+        "is_active": true,
+        "position": 23
+    },
+    {
+        "catalog": "task_area",
+        "code": "5.4",
+        "name": "Beurteilung",
+        "description": null,
+        "data": {
+            "parent": "5"
+        },
+        "is_active": true,
+        "position": 24
+    },
+    {
+        "catalog": "task_area",
+        "code": "6",
+        "name": "Schülerinnen und Schüler",
+        "description": "Aufnahme, Zuteilung, Absenzen, Disziplinarmassnahmen",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 25
+    },
+    {
+        "catalog": "task_area",
+        "code": "6.1",
+        "name": "Aufnahme",
+        "description": null,
+        "data": {
+            "parent": "6"
+        },
+        "is_active": true,
+        "position": 26
+    },
+    {
+        "catalog": "task_area",
+        "code": "6.2",
+        "name": "Zuteilung",
+        "description": null,
+        "data": {
+            "parent": "6"
+        },
+        "is_active": true,
+        "position": 27
+    },
+    {
+        "catalog": "task_area",
+        "code": "6.3",
+        "name": "Absenzen",
+        "description": null,
+        "data": {
+            "parent": "6"
+        },
+        "is_active": true,
+        "position": 28
+    },
+    {
+        "catalog": "task_area",
+        "code": "6.4",
+        "name": "Disziplinarmassnahmen",
+        "description": null,
+        "data": {
+            "parent": "6"
+        },
+        "is_active": true,
+        "position": 29
+    },
+    {
+        "catalog": "task_area",
+        "code": "7",
+        "name": "Sonderpädagogik",
+        "description": "Fördermassnahmen, Sonderschulung, Therapien",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 30
+    },
+    {
+        "catalog": "task_area",
+        "code": "7.1",
+        "name": "Fördermassnahmen",
+        "description": null,
+        "data": {
+            "parent": "7"
+        },
+        "is_active": true,
+        "position": 31
+    },
+    {
+        "catalog": "task_area",
+        "code": "7.2",
+        "name": "Sonderschulung",
+        "description": null,
+        "data": {
+            "parent": "7"
+        },
+        "is_active": true,
+        "position": 32
+    },
+    {
+        "catalog": "task_area",
+        "code": "7.3",
+        "name": "Therapien",
+        "description": null,
+        "data": {
+            "parent": "7"
+        },
+        "is_active": true,
+        "position": 33
+    },
+    {
+        "catalog": "task_area",
+        "code": "8",
+        "name": "Betreuung und Tagesstrukturen",
+        "description": "Mittagstisch, Betreuung, Ferienangebote",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 34
+    },
+    {
+        "catalog": "task_area",
+        "code": "8.1",
+        "name": "Mittagstisch",
+        "description": null,
+        "data": {
+            "parent": "8"
+        },
+        "is_active": true,
+        "position": 35
+    },
+    {
+        "catalog": "task_area",
+        "code": "8.2",
+        "name": "Betreuung",
+        "description": null,
+        "data": {
+            "parent": "8"
+        },
+        "is_active": true,
+        "position": 36
+    },
+    {
+        "catalog": "task_area",
+        "code": "8.3",
+        "name": "Ferienangebote",
+        "description": null,
+        "data": {
+            "parent": "8"
+        },
+        "is_active": true,
+        "position": 37
+    },
+    {
+        "catalog": "task_area",
+        "code": "9",
+        "name": "ICT und Digitalisierung",
+        "description": "Infrastruktur, Anwendungen, Support, Digitalisierung",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 38
+    },
+    {
+        "catalog": "task_area",
+        "code": "9.1",
+        "name": "Infrastruktur",
+        "description": null,
+        "data": {
+            "parent": "9"
+        },
+        "is_active": true,
+        "position": 39
+    },
+    {
+        "catalog": "task_area",
+        "code": "9.2",
+        "name": "Anwendungen",
+        "description": null,
+        "data": {
+            "parent": "9"
+        },
+        "is_active": true,
+        "position": 40
+    },
+    {
+        "catalog": "task_area",
+        "code": "9.3",
+        "name": "Support",
+        "description": null,
+        "data": {
+            "parent": "9"
+        },
+        "is_active": true,
+        "position": 41
+    },
+    {
+        "catalog": "task_area",
+        "code": "9.4",
+        "name": "Digitalisierung",
+        "description": null,
+        "data": {
+            "parent": "9"
+        },
+        "is_active": true,
+        "position": 42
+    },
+    {
+        "catalog": "task_area",
+        "code": "10",
+        "name": "Informationssicherheit",
+        "description": "ISMS, Risikomanagement, Sicherheitsvorfälle, Notfallmanagement",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 43
+    },
+    {
+        "catalog": "task_area",
+        "code": "10.1",
+        "name": "ISMS",
+        "description": null,
+        "data": {
+            "parent": "10"
+        },
+        "is_active": true,
+        "position": 44
+    },
+    {
+        "catalog": "task_area",
+        "code": "10.2",
+        "name": "Risikomanagement",
+        "description": null,
+        "data": {
+            "parent": "10"
+        },
+        "is_active": true,
+        "position": 45
+    },
+    {
+        "catalog": "task_area",
+        "code": "10.3",
+        "name": "Sicherheitsvorfälle",
+        "description": null,
+        "data": {
+            "parent": "10"
+        },
+        "is_active": true,
+        "position": 46
+    },
+    {
+        "catalog": "task_area",
+        "code": "10.4",
+        "name": "Notfallmanagement",
+        "description": null,
+        "data": {
+            "parent": "10"
+        },
+        "is_active": true,
+        "position": 47
+    },
+    {
+        "catalog": "task_area",
+        "code": "11",
+        "name": "Datenschutz",
+        "description": "Datenbearbeitung, Auskunftsbegehren, Datenschutzvorfälle",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 48
+    },
+    {
+        "catalog": "task_area",
+        "code": "11.1",
+        "name": "Datenbearbeitung",
+        "description": null,
+        "data": {
+            "parent": "11"
+        },
+        "is_active": true,
+        "position": 49
+    },
+    {
+        "catalog": "task_area",
+        "code": "11.2",
+        "name": "Auskunftsbegehren",
+        "description": null,
+        "data": {
+            "parent": "11"
+        },
+        "is_active": true,
+        "position": 50
+    },
+    {
+        "catalog": "task_area",
+        "code": "11.3",
+        "name": "Datenschutzvorfälle",
+        "description": null,
+        "data": {
+            "parent": "11"
+        },
+        "is_active": true,
+        "position": 51
+    },
+    {
+        "catalog": "task_area",
+        "code": "12",
+        "name": "Immobilien und Infrastruktur",
+        "description": "Gebäude, Unterhalt, Reinigung, Raumplanung",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 52
+    },
+    {
+        "catalog": "task_area",
+        "code": "12.1",
+        "name": "Gebäude",
+        "description": null,
+        "data": {
+            "parent": "12"
+        },
+        "is_active": true,
+        "position": 53
+    },
+    {
+        "catalog": "task_area",
+        "code": "12.2",
+        "name": "Unterhalt",
+        "description": null,
+        "data": {
+            "parent": "12"
+        },
+        "is_active": true,
+        "position": 54
+    },
+    {
+        "catalog": "task_area",
+        "code": "12.3",
+        "name": "Reinigung",
+        "description": null,
+        "data": {
+            "parent": "12"
+        },
+        "is_active": true,
+        "position": 55
+    },
+    {
+        "catalog": "task_area",
+        "code": "12.4",
+        "name": "Raumplanung",
+        "description": null,
+        "data": {
+            "parent": "12"
+        },
+        "is_active": true,
+        "position": 56
+    },
+    {
+        "catalog": "task_area",
+        "code": "13",
+        "name": "Beschaffungswesen",
+        "description": "Ausschreibungen, Evaluationen, Bestellungen, Verträge",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 57
+    },
+    {
+        "catalog": "task_area",
+        "code": "13.1",
+        "name": "Ausschreibungen",
+        "description": null,
+        "data": {
+            "parent": "13"
+        },
+        "is_active": true,
+        "position": 58
+    },
+    {
+        "catalog": "task_area",
+        "code": "13.2",
+        "name": "Evaluationen",
+        "description": null,
+        "data": {
+            "parent": "13"
+        },
+        "is_active": true,
+        "position": 59
+    },
+    {
+        "catalog": "task_area",
+        "code": "13.3",
+        "name": "Bestellungen",
+        "description": null,
+        "data": {
+            "parent": "13"
+        },
+        "is_active": true,
+        "position": 60
+    },
+    {
+        "catalog": "task_area",
+        "code": "13.4",
+        "name": "Verträge",
+        "description": null,
+        "data": {
+            "parent": "13"
+        },
+        "is_active": true,
+        "position": 61
+    },
+    {
+        "catalog": "task_area",
+        "code": "14",
+        "name": "Kommunikation",
+        "description": "Öffentlichkeitsarbeit, Elternkommunikation, Medien",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 62
+    },
+    {
+        "catalog": "task_area",
+        "code": "14.1",
+        "name": "Öffentlichkeitsarbeit",
+        "description": null,
+        "data": {
+            "parent": "14"
+        },
+        "is_active": true,
+        "position": 63
+    },
+    {
+        "catalog": "task_area",
+        "code": "14.2",
+        "name": "Elternkommunikation",
+        "description": null,
+        "data": {
+            "parent": "14"
+        },
+        "is_active": true,
+        "position": 64
+    },
+    {
+        "catalog": "task_area",
+        "code": "14.3",
+        "name": "Medien",
+        "description": null,
+        "data": {
+            "parent": "14"
+        },
+        "is_active": true,
+        "position": 65
+    },
+    {
+        "catalog": "task_area",
+        "code": "15",
+        "name": "Recht und Compliance",
+        "description": "Rechtssammlung, Rechtsmittel, Reglemente, Weisungen",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 66
+    },
+    {
+        "catalog": "task_area",
+        "code": "15.1",
+        "name": "Rechtssammlung",
+        "description": null,
+        "data": {
+            "parent": "15"
+        },
+        "is_active": true,
+        "position": 67
+    },
+    {
+        "catalog": "task_area",
+        "code": "15.2",
+        "name": "Rechtsmittel",
+        "description": null,
+        "data": {
+            "parent": "15"
+        },
+        "is_active": true,
+        "position": 68
+    },
+    {
+        "catalog": "task_area",
+        "code": "15.3",
+        "name": "Reglemente",
+        "description": null,
+        "data": {
+            "parent": "15"
+        },
+        "is_active": true,
+        "position": 69
+    },
+    {
+        "catalog": "task_area",
+        "code": "15.4",
+        "name": "Weisungen",
+        "description": null,
+        "data": {
+            "parent": "15"
+        },
+        "is_active": true,
+        "position": 70
+    },
+    {
+        "catalog": "task_area",
+        "code": "16",
+        "name": "Qualitätsmanagement",
+        "description": "Evaluation, Qualitätsentwicklung, Audits",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 71
+    },
+    {
+        "catalog": "task_area",
+        "code": "16.1",
+        "name": "Evaluation",
+        "description": null,
+        "data": {
+            "parent": "16"
+        },
+        "is_active": true,
+        "position": 72
+    },
+    {
+        "catalog": "task_area",
+        "code": "16.2",
+        "name": "Qualitätsentwicklung",
+        "description": null,
+        "data": {
+            "parent": "16"
+        },
+        "is_active": true,
+        "position": 73
+    },
+    {
+        "catalog": "task_area",
+        "code": "16.3",
+        "name": "Audits",
+        "description": null,
+        "data": {
+            "parent": "16"
+        },
+        "is_active": true,
+        "position": 74
+    },
+    {
+        "catalog": "task_area",
+        "code": "17",
+        "name": "Projektmanagement",
+        "description": "Projektanträge, Projektfreigaben, Projektsteuerung",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 75
+    },
+    {
+        "catalog": "task_area",
+        "code": "17.1",
+        "name": "Projektanträge",
+        "description": null,
+        "data": {
+            "parent": "17"
+        },
+        "is_active": true,
+        "position": 76
+    },
+    {
+        "catalog": "task_area",
+        "code": "17.2",
+        "name": "Projektfreigaben",
+        "description": null,
+        "data": {
+            "parent": "17"
+        },
+        "is_active": true,
+        "position": 77
+    },
+    {
+        "catalog": "task_area",
+        "code": "17.3",
+        "name": "Projektsteuerung",
+        "description": null,
+        "data": {
+            "parent": "17"
+        },
+        "is_active": true,
+        "position": 78
+    },
+    {
+        "catalog": "task_area",
+        "code": "18",
+        "name": "Krisen- und Notfallmanagement",
+        "description": "Krisenstab, Alarmierung, Evakuation, Betriebskontinuität",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 79
+    },
+    {
+        "catalog": "task_area",
+        "code": "18.1",
+        "name": "Krisenstab",
+        "description": null,
+        "data": {
+            "parent": "18"
+        },
+        "is_active": true,
+        "position": 80
+    },
+    {
+        "catalog": "task_area",
+        "code": "18.2",
+        "name": "Alarmierung",
+        "description": null,
+        "data": {
+            "parent": "18"
+        },
+        "is_active": true,
+        "position": 81
+    },
+    {
+        "catalog": "task_area",
+        "code": "18.3",
+        "name": "Evakuation",
+        "description": null,
+        "data": {
+            "parent": "18"
+        },
+        "is_active": true,
+        "position": 82
+    },
+    {
+        "catalog": "task_area",
+        "code": "18.4",
+        "name": "Betriebskontinuität",
+        "description": null,
+        "data": {
+            "parent": "18"
+        },
+        "is_active": true,
+        "position": 83
+    },
+    {
+        "catalog": "task_area",
+        "code": "19",
+        "name": "Dokumentenmanagement",
+        "description": "Dokumentenlenkung, Freigaben, Archivierung",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 84
+    },
+    {
+        "catalog": "task_area",
+        "code": "19.1",
+        "name": "Dokumentenlenkung",
+        "description": null,
+        "data": {
+            "parent": "19"
+        },
+        "is_active": true,
+        "position": 85
+    },
+    {
+        "catalog": "task_area",
+        "code": "19.2",
+        "name": "Freigaben",
+        "description": null,
+        "data": {
+            "parent": "19"
+        },
+        "is_active": true,
+        "position": 86
+    },
+    {
+        "catalog": "task_area",
+        "code": "19.3",
+        "name": "Archivierung",
+        "description": null,
+        "data": {
+            "parent": "19"
+        },
+        "is_active": true,
+        "position": 87
+    },
+    {
+        "catalog": "task_area",
+        "code": "20",
+        "name": "Gesundheit und Arbeitssicherheit",
+        "description": "Gesundheitsschutz, Unfallprävention, Sicherheitskonzepte",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 88
+    },
+    {
+        "catalog": "task_area",
+        "code": "20.1",
+        "name": "Gesundheitsschutz",
+        "description": null,
+        "data": {
+            "parent": "20"
+        },
+        "is_active": true,
+        "position": 89
+    },
+    {
+        "catalog": "task_area",
+        "code": "20.2",
+        "name": "Unfallprävention",
+        "description": null,
+        "data": {
+            "parent": "20"
+        },
+        "is_active": true,
+        "position": 90
+    },
+    {
+        "catalog": "task_area",
+        "code": "20.3",
+        "name": "Sicherheitskonzepte",
+        "description": null,
+        "data": {
+            "parent": "20"
+        },
+        "is_active": true,
+        "position": 91
+    },
+    {
+        "catalog": "task_area",
+        "code": "21",
+        "name": "Kooperationen und Partnerschaften",
+        "description": "Andere Schulen, Gemeinden, Behörden, externe Stellen",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 92
+    },
+    {
+        "catalog": "task_area",
+        "code": "21.1",
+        "name": "Andere Schulen",
+        "description": null,
+        "data": {
+            "parent": "21"
+        },
+        "is_active": true,
+        "position": 93
+    },
+    {
+        "catalog": "task_area",
+        "code": "21.2",
+        "name": "Gemeinden",
+        "description": null,
+        "data": {
+            "parent": "21"
+        },
+        "is_active": true,
+        "position": 94
+    },
+    {
+        "catalog": "task_area",
+        "code": "21.3",
+        "name": "Behörden",
+        "description": null,
+        "data": {
+            "parent": "21"
+        },
+        "is_active": true,
+        "position": 95
+    },
+    {
+        "catalog": "task_area",
+        "code": "21.4",
+        "name": "externe Stellen",
+        "description": null,
+        "data": {
+            "parent": "21"
+        },
+        "is_active": true,
+        "position": 96
+    },
+    {
+        "catalog": "task_area",
+        "code": "22",
+        "name": "Nachhaltigkeit",
+        "description": "Energie, Umwelt, Ressourcenmanagement",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 97
+    },
+    {
+        "catalog": "task_area",
+        "code": "22.1",
+        "name": "Energie",
+        "description": null,
+        "data": {
+            "parent": "22"
+        },
+        "is_active": true,
+        "position": 98
+    },
+    {
+        "catalog": "task_area",
+        "code": "22.2",
+        "name": "Umwelt",
+        "description": null,
+        "data": {
+            "parent": "22"
+        },
+        "is_active": true,
+        "position": 99
+    },
+    {
+        "catalog": "task_area",
+        "code": "22.3",
+        "name": "Ressourcenmanagement",
+        "description": null,
+        "data": {
+            "parent": "22"
+        },
+        "is_active": true,
+        "position": 100
+    },
+    {
+        "catalog": "task_area",
+        "code": "23",
+        "name": "Controlling und Reporting",
+        "description": "Kennzahlen, Zielerreichung, internes Kontrollsystem",
+        "data": {
+            "parent": null
+        },
+        "is_active": true,
+        "position": 101
+    },
+    {
+        "catalog": "task_area",
+        "code": "23.1",
+        "name": "Kennzahlen",
+        "description": null,
+        "data": {
+            "parent": "23"
+        },
+        "is_active": true,
+        "position": 102
+    },
+    {
+        "catalog": "task_area",
+        "code": "23.2",
+        "name": "Zielerreichung",
+        "description": null,
+        "data": {
+            "parent": "23"
+        },
+        "is_active": true,
+        "position": 103
+    },
+    {
+        "catalog": "task_area",
+        "code": "23.3",
+        "name": "internes Kontrollsystem",
+        "description": null,
+        "data": {
+            "parent": "23"
+        },
+        "is_active": true,
+        "position": 104
+    }
+]
