@@ -29,7 +29,6 @@ Thumbs.db
 # Von Wayfinder erzeugt (npm run build)
 /resources/js/actions
 /resources/js/routes
-/resources/js/wayfinder
 /bootstrap/ssr
 
 # Lokale Datenbanken und Sicherungen nie einchecken (besonders schützenswerte Daten)

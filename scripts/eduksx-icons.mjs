@@ -15,10 +15,7 @@ const dateien = [
     ['png/192/eduksx-flow-tile-dark.png', 'public/apple-touch-icon.png'],
     ['png/192/eduksx-flow-tile-dark.png', 'public/icon-192.png'],
     ['png/512/eduksx-flow-tile-dark.png', 'public/icon-512.png'],
-    [
-        'png/512/eduksx-flow-maskable-dark.png',
-        'public/icon-maskable-512.png',
-    ],
+    ['png/512/eduksx-flow-maskable-dark.png', 'public/icon-maskable-512.png'],
 ];
 
 for (const [quelle, ziel] of dateien) {

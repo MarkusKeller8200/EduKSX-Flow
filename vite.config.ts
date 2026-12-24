@@ -1,12 +1,11 @@
 import inertia from '@inertiajs/vite';
-import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
-// Aufbau wie EduKSX-Glossary (KONZEPT-STACK ST1): Laravel + Inertia + React + Tailwind mit @eduksx/ui
+// Aufbau nach KONZEPT-STACK ST1: Laravel + Inertia + React + Tailwind mit @eduksx/ui
 export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
@@ -19,9 +18,6 @@ export default defineConfig({
             presets: [reactCompilerPreset()],
         }),
         tailwindcss(),
-        wayfinder({
-            formVariants: true,
-        }),
     ]),
     server: {
         watch: {
@@ -34,9 +30,6 @@ export default defineConfig({
             'node_modules/**',
             'public/**',
             'bootstrap/ssr/**',
-            'resources/js/actions/**',
-            'resources/js/routes/**',
-            'resources/js/wayfinder/**',
         ],
         options: {
             denyWarnings: true,
@@ -58,8 +51,6 @@ export default defineConfig({
             // Vom Blueprint erzeugt bzw. überschrieben (apply.py, release.py) – nicht umformatieren
             '*.md',
             'docs/**',
-            // Erzeugte Schriften für TCPDF 7 (tc-lib-pdf-font), unverändert übernehmen
-            'resources/fonts/**',
         ],
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],

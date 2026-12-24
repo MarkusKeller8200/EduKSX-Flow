@@ -61,6 +61,7 @@ final class TemplateContent
             'triggers.*.module_event' => ['required_if:triggers.*.type,module_event', 'string', 'max:100'],
             'triggers.*.series_key' => ['required_if:triggers.*.type,planner_date', 'string', 'max:60'],
             'triggers.*.template' => ['required_if:triggers.*.type,run_completed', 'string', 'max:60'],
+            'triggers.*.label' => ['nullable', 'string', 'max:200'],
             'triggers.*.offset_days' => ['required', ...$offset],
         ], [], ['reference_date_label' => 'Bezeichnung des Stichtags', 'fields.*.key' => 'Platzhalter', 'fields.*.label' => 'Bezeichnung', 'steps.*.title' => 'Bezeichnung des Schritts', 'steps.*.role' => 'verantwortliche Funktion', 'steps.*.offset_days' => 'Frist', 'steps.*.code' => 'Kürzel'])->validate();
         foreach ($data['steps'] as &$step) {

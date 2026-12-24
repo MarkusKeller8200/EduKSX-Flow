@@ -106,7 +106,7 @@ final class Engine
         $condition = $step->is_forced ? null : $step->condition;
         $branch = Expression::refersToStep($condition);
         if ($condition !== null && ! $branch && ! $state->expression()->matches($condition)) {
-            return $this->skip($step, 'Bedingung: '.Expression::describe($condition), false);
+            return $this->skip($step, 'Bedingung: '.Expression::describe($condition, labels: $state->fieldLabels()), false);
         }
         $predecessors = array_filter(array_map(fn (mixed $code): ?RunStep => $state->step(Expression::text($code)), $step->predecessors));
         if (! $step->is_forced && $predecessors !== [] && array_all($predecessors, fn (RunStep $p): bool => $p->status === 'skipped' && $p->is_branch_skipped)) {

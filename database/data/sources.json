@@ -1,536 +1,536 @@
 [
- {
-  "code": "GG",
-  "title": "Gemeindegesetz (GG), LS 131.1",
-  "url": "https://www.notes.zh.ch/appl/zhlex_r.nsf/WebView/4808386286967F00C1258DC400297A31/$File/131.1_20.4.15_132.pdf",
-  "codex": {
-   "number": "LS 131.1",
-   "title": "Gemeindegesetz (GG)",
-   "version": "Nachtrag 132",
-   "published_on": "2026-04-01",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-131_1-2015_04_20-2018_01_01-132.html",
-   "kind": "erlass",
-   "passages": [
     {
-     "passage": "Gesamter Erlass",
-     "relevance": "Organisation, Zuständigkeiten und Aufgaben der Schulgemeinden"
+        "code": "GG",
+        "title": "Gemeindegesetz (GG), LS 131.1",
+        "url": "https://www.notes.zh.ch/appl/zhlex_r.nsf/WebView/4808386286967F00C1258DC400297A31/$File/131.1_20.4.15_132.pdf",
+        "codex": {
+            "number": "LS 131.1",
+            "title": "Gemeindegesetz (GG)",
+            "version": "Nachtrag 132",
+            "published_on": "2026-04-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-131_1-2015_04_20-2018_01_01-132.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Organisation, Zuständigkeiten und Aufgaben der Schulgemeinden"
+                },
+                {
+                    "passage": "Finanzhaushaltsbestimmungen",
+                    "relevance": "Budgetierung, Rechnungslegung, finanzielle Zuständigkeiten und Kontrolle"
+                }
+            ]
+        }
     },
     {
-     "passage": "Finanzhaushaltsbestimmungen",
-     "relevance": "Budgetierung, Rechnungslegung, finanzielle Zuständigkeiten und Kontrolle"
-    }
-   ]
-  }
- },
- {
-  "code": "VGG",
-  "title": "Gemeindeverordnung (VGG), LS 131.11",
-  "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
-  "codex": {
-   "number": "LS 131.11",
-   "title": "Gemeindeverordnung (VGG)",
-   "version": "Nachtrag 134",
-   "published_on": "2026-08-01",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-131_11-2016_06_29-2018_01_01-134.html",
-   "kind": "erlass",
-   "passages": [
-    {
-     "passage": "Gesamter Erlass",
-     "relevance": "Vollzug des Gemeindegesetzes, Gemeindeverwaltung und Rechtssammlung"
+        "code": "VGG",
+        "title": "Gemeindeverordnung (VGG), LS 131.11",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
+        "codex": {
+            "number": "LS 131.11",
+            "title": "Gemeindeverordnung (VGG)",
+            "version": "Nachtrag 134",
+            "published_on": "2026-08-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-131_11-2016_06_29-2018_01_01-134.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Vollzug des Gemeindegesetzes, Gemeindeverwaltung und Rechtssammlung"
+                },
+                {
+                    "passage": "Finanzhaushaltsbestimmungen",
+                    "relevance": "Vollzugsregelungen zur Gemeinderechnung, Haushaltsführung und Finanzverwaltung"
+                }
+            ]
+        }
     },
     {
-     "passage": "Finanzhaushaltsbestimmungen",
-     "relevance": "Vollzugsregelungen zur Gemeinderechnung, Haushaltsführung und Finanzverwaltung"
-    }
-   ]
-  }
- },
- {
-  "code": "LPG",
-  "title": "Lehrpersonalgesetz (LPG), LS 412.31",
-  "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
-  "codex": {
-   "number": "LS 412.31",
-   "title": "Lehrpersonalgesetz (LPG)",
-   "version": "Nachtrag 118",
-   "published_on": "2022-10-01",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_31-1999_05_10-2000_10_01-118.html",
-   "kind": "erlass",
-   "passages": [
+        "code": "LPG",
+        "title": "Lehrpersonalgesetz (LPG), LS 412.31",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
+        "codex": {
+            "number": "LS 412.31",
+            "title": "Lehrpersonalgesetz (LPG)",
+            "version": "Nachtrag 118",
+            "published_on": "2022-10-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_31-1999_05_10-2000_10_01-118.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Anstellungsverhältnisse der kantonalen Lehrpersonen und Schulleitungen"
+                }
+            ]
+        }
+    },
     {
-     "passage": "Gesamter Erlass",
-     "relevance": "Anstellungsverhältnisse der kantonalen Lehrpersonen und Schulleitungen"
-    }
-   ]
-  }
- },
- {
-  "code": "LPVO",
-  "title": "Lehrpersonalverordnung (LPVO), LS 412.311",
-  "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
-  "codex": {
-   "number": "LS 412.311",
-   "title": "Lehrpersonalverordnung (LPVO)",
-   "version": "Nachtrag 132",
-   "published_on": "2026-01-26",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_311-2000_07_19-2000_10_01-132.html",
-   "kind": "erlass",
-   "passages": [
+        "code": "LPVO",
+        "title": "Lehrpersonalverordnung (LPVO), LS 412.311",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
+        "codex": {
+            "number": "LS 412.311",
+            "title": "Lehrpersonalverordnung (LPVO)",
+            "version": "Nachtrag 132",
+            "published_on": "2026-01-26",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_311-2000_07_19-2000_10_01-132.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Vollzug des Lehrpersonalgesetzes, Berufsauftrag, Arbeitszeit, Lohn und Personalführung"
+                }
+            ]
+        }
+    },
     {
-     "passage": "Gesamter Erlass",
-     "relevance": "Vollzug des Lehrpersonalgesetzes, Berufsauftrag, Arbeitszeit, Lohn und Personalführung"
-    }
-   ]
-  }
- },
- {
-  "code": "VVO",
-  "title": "Vollzugsverordnung zum Personalgesetz (VVO), LS 177.111",
-  "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
-  "codex": {
-   "number": "LS 177.111",
-   "title": "Vollzugsverordnung zum Personalgesetz (VVO)",
-   "version": "Nachtrag 132",
-   "published_on": "2026-01-26",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-177_111-1999_05_19-1999_07_01-132.html",
-   "kind": "erlass",
-   "passages": [
+        "code": "VVO",
+        "title": "Vollzugsverordnung zum Personalgesetz (VVO), LS 177.111",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
+        "codex": {
+            "number": "LS 177.111",
+            "title": "Vollzugsverordnung zum Personalgesetz (VVO)",
+            "version": "Nachtrag 132",
+            "published_on": "2026-01-26",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-177_111-1999_05_19-1999_07_01-132.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Ferien, Urlaub, Arbeitszeit, Spesen und weiterer Personalvollzug"
+                }
+            ]
+        }
+    },
     {
-     "passage": "Gesamter Erlass",
-     "relevance": "Ferien, Urlaub, Arbeitszeit, Spesen und weiterer Personalvollzug"
-    }
-   ]
-  }
- },
- {
-  "code": "PG",
-  "title": "Personalgesetz (PG), LS 177.10 – Handbuch Personalrecht",
-  "url": "https://www.zh.ch/de/arbeiten-beim-kanton/fuer-hr-profis/handbuch-personalrecht/definition/beendigung-arbeitsverhaeltnis/grundlagen-zur-kuendigung.html",
-  "codex": {
-   "number": "LS 177.10",
-   "title": "Personalgesetz (PG)",
-   "version": "Nachtrag 126",
-   "published_on": "2024-08-01",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-177_10-1998_09_27-1999_07_01-126.html",
-   "kind": "erlass",
-   "passages": [
+        "code": "PG",
+        "title": "Personalgesetz (PG), LS 177.10 – Handbuch Personalrecht",
+        "url": "https://www.zh.ch/de/arbeiten-beim-kanton/fuer-hr-profis/handbuch-personalrecht/definition/beendigung-arbeitsverhaeltnis/grundlagen-zur-kuendigung.html",
+        "codex": {
+            "number": "LS 177.10",
+            "title": "Personalgesetz (PG)",
+            "version": "Nachtrag 126",
+            "published_on": "2024-08-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-177_10-1998_09_27-1999_07_01-126.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "§ 46",
+                    "relevance": "Mitarbeitendenbeurteilung"
+                }
+            ]
+        }
+    },
     {
-     "passage": "§ 46",
-     "relevance": "Mitarbeitendenbeurteilung"
-    }
-   ]
-  }
- },
- {
-  "code": "VSG",
-  "title": "Volksschulgesetz (VSG), LS 412.100",
-  "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
-  "codex": {
-   "number": "LS 412.100",
-   "title": "Volksschulgesetz (VSG)",
-   "version": "Nachtrag 126",
-   "published_on": "2024-08-01",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_100-2005_02_07-2006_08_21-126.html",
-   "kind": "erlass",
-   "passages": [
+        "code": "VSG",
+        "title": "Volksschulgesetz (VSG), LS 412.100",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
+        "codex": {
+            "number": "LS 412.100",
+            "title": "Volksschulgesetz (VSG)",
+            "version": "Nachtrag 126",
+            "published_on": "2024-08-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_100-2005_02_07-2006_08_21-126.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Organisation, Auftrag, Schulpflicht, Schulbetrieb und Zuständigkeiten"
+                }
+            ]
+        }
+    },
     {
-     "passage": "Gesamter Erlass",
-     "relevance": "Organisation, Auftrag, Schulpflicht, Schulbetrieb und Zuständigkeiten"
-    }
-   ]
-  }
- },
- {
-  "code": "VSV",
-  "title": "Volksschulverordnung (VSV), LS 412.101",
-  "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
-  "codex": {
-   "number": "LS 412.101",
-   "title": "Volksschulverordnung (VSV)",
-   "version": "Nachtrag 134",
-   "published_on": "2026-08-01",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_101-2006_06_28-2006_08_21-134.html",
-   "kind": "erlass",
-   "passages": [
+        "code": "VSV",
+        "title": "Volksschulverordnung (VSV), LS 412.101",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung.html",
+        "codex": {
+            "number": "LS 412.101",
+            "title": "Volksschulverordnung (VSV)",
+            "version": "Nachtrag 134",
+            "published_on": "2026-08-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_101-2006_06_28-2006_08_21-134.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Vollzug des Volksschulgesetzes, Schulorganisation und Unterricht"
+                }
+            ]
+        }
+    },
     {
-     "passage": "Gesamter Erlass",
-     "relevance": "Vollzug des Volksschulgesetzes, Schulorganisation und Unterricht"
-    }
-   ]
-  }
- },
- {
-  "code": "GesG",
-  "title": "Gesundheitsgesetz (GesG), LS 810.1 – § 51 Schulzahnpflege",
-  "url": "https://www.zh.ch/de/gesundheit/gesundheitsberufe/fachspezifische-informationen/zahnmedizin/schulzahnmedizin.html",
-  "codex": {
-   "number": "LS 810.1",
-   "title": "Gesundheitsgesetz (GesG)",
-   "version": "Nachtrag 131",
-   "published_on": "2026-01-01",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-810_1-2007_04_02-2008_07_01-131.html",
-   "kind": "erlass",
-   "passages": [
+        "code": "GesG",
+        "title": "Gesundheitsgesetz (GesG), LS 810.1 – § 51 Schulzahnpflege",
+        "url": "https://www.zh.ch/de/gesundheit/gesundheitsberufe/fachspezifische-informationen/zahnmedizin/schulzahnmedizin.html",
+        "codex": {
+            "number": "LS 810.1",
+            "title": "Gesundheitsgesetz (GesG)",
+            "version": "Nachtrag 131",
+            "published_on": "2026-01-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-810_1-2007_04_02-2008_07_01-131.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "§§ 49–50",
+                    "relevance": "Gesundheitsförderung in Schulen; Prävention und ärztliche Überwachung während der Schulpflicht, Impfberatung"
+                }
+            ]
+        }
+    },
     {
-     "passage": "§§ 49–50",
-     "relevance": "Gesundheitsförderung in Schulen; Prävention und ärztliche Überwachung während der Schulpflicht, Impfberatung"
-    }
-   ]
-  }
- },
- {
-  "code": "VSVZ",
-  "title": "Verordnung über die Schul- und Volkszahnpflege (VSVZ), LS 818.22",
-  "url": "https://www.zh.ch/de/gesundheit/gesundheitsberufe/fachspezifische-informationen/zahnmedizin/schulzahnmedizin.html",
-  "codex": {
-   "number": "LS 818.22",
-   "title": "Verordnung über die Schul- und Volkszahnpflege (VSVZ)",
-   "version": "Nachtrag 075",
-   "published_on": "2012-01-01",
-   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-818_22-1965_11_15-1965_11_15-075.html",
-   "kind": "erlass",
-   "passages": [
+        "code": "VSVZ",
+        "title": "Verordnung über die Schul- und Volkszahnpflege (VSVZ), LS 818.22",
+        "url": "https://www.zh.ch/de/gesundheit/gesundheitsberufe/fachspezifische-informationen/zahnmedizin/schulzahnmedizin.html",
+        "codex": {
+            "number": "LS 818.22",
+            "title": "Verordnung über die Schul- und Volkszahnpflege (VSVZ)",
+            "version": "Nachtrag 075",
+            "published_on": "2012-01-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-818_22-1965_11_15-1965_11_15-075.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Schulzahnpflege durch die Gemeinden: Prophylaxe, jährliche Untersuchung"
+                }
+            ]
+        }
+    },
     {
-     "passage": "Gesamter Erlass",
-     "relevance": "Schulzahnpflege durch die Gemeinden: Prophylaxe, jährliche Untersuchung"
+        "code": "UVG",
+        "title": "Unfallversicherungsgesetz (UVG), SR 832.20 – SUVA: Unfall korrekt melden",
+        "url": "https://www.suva.ch/de-ch/unfall/schadenabwicklung/schadenmeldung/unfall-schaden-korrekt-melden",
+        "codex": {
+            "number": "SR 832.20",
+            "title": "Unfallversicherungsgesetz (UVG)",
+            "version": "Stand 01.01.2026",
+            "published_on": "2026-01-01",
+            "url": "https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de",
+            "kind": "erlass",
+            "passages": []
+        }
+    },
+    {
+        "code": "SUVA",
+        "title": "SUVA: Ordentlicher Unfall oder Bagatellunfall",
+        "url": "https://www.suva.ch/de-ch/ueber-uns/magazin-und-medien/magazin/ordentlicher-unfall-oder-bagatellunfall",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "Checkliste GV",
+        "title": "Gemeindeamt: Checkliste Gemeindeversammlung (Juni 2026)",
+        "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/wahlen-abstimmungen/gemeindeversammlung/Checkliste_Gemeindeversammlung.pdf",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "Leitfaden GV",
+        "title": "Gemeindeamt: Leitfaden Leitung der Gemeindeversammlung",
+        "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/wahlen-abstimmungen/gemeindeversammlung/Leitfaden_Leitung_Gemeindeversammlung.pdf",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "Merkblatt Budget",
+        "title": "Gemeindeamt: Häufig gestellte Fragen zum Budgetverfahren",
+        "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/gemeinden/gemeindeorganisation/merkblatt_haeufig-gestellte-fragen-budgetverfahren.pdf",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "Leitfaden RGPK",
+        "title": "Gemeindeamt: Leitfaden Rechnungs- und Geschäftsprüfungskommission",
+        "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/gemeinden/gemeindeorganisation/leitfaden_rgpk.pdf",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Abwesenheit",
+        "title": "Volksschulamt: Abwesenheit (Krankheit, Unfall)",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-abwesenheiten-und-urlaube/volksschule-abwesenheit.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Unfallmeldung",
+        "title": "Volksschulamt: Elektronische Unfallmeldung",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-projekt-aurora/elektronische-unfallmeldung.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Versicherung",
+        "title": "Volksschulamt: Versicherungen und Vorsorge",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-versicherung-und-vorsorge.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Vikariat",
+        "title": "Volksschulamt: Vikariat",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/vikariat.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Beendigung",
+        "title": "Volksschulamt: Beendigung des Arbeitsverhältnisses",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-arbeitsverhaeltnis-beenden.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Anpassung",
+        "title": "Volksschulamt: Anpassung des Arbeitsverhältnisses",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-arbeitsverhaeltnis_anpassen.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Beginn",
+        "title": "Volksschulamt: Beginn des Arbeitsverhältnisses",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-arbeitsverhaeltnis-beginnen.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Stellensituation",
+        "title": "Volksschulamt: Stellensituation, provisorische Zulassung",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-fuehrung/volksschule-stellensituation.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Stellen",
+        "title": "Volksschulamt: Bewilligung von Stellen (Stellenplan 1. März)",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-fuehrung/volksschule-klassen-stellen-planen/volksschule-stellen-bewilligen.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Case Management",
+        "title": "Volksschulamt: Schwierige Personalsituationen (Case Management)",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-fuehrung/volksschule-personal-fuehren/volksschule-schwierige-personalsituationen.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "VSA Schularzt",
+        "title": "Volksschulamt: Schulärztlicher Dienst",
+        "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-schulinfo-unterrichtsergaenzende-angebote/schulinfo-schulaerztlicher-dienst.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "Schülerprognose",
+        "title": "Bildungsplanung: Prognose Anzahl Schülerinnen und Schüler",
+        "url": "https://www.zh.ch/de/bildung/bildungssystem/zahlen-fakten/prognose-der-anzahl-schuelerinnen-und-schueler-in-der-regelschule.html",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "merkblatt",
+            "passages": []
+        }
+    },
+    {
+        "code": "Ferienplan",
+        "title": "Ferienplan 2026–2029 Sekundarschulgemeinde Bülach (Testdaten)",
+        "url": "https://www.buelach.ch/_docn/7118380/Ferienplan_2026_2029.pdf",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "intern",
+            "passages": []
+        }
+    },
+    {
+        "code": "FD",
+        "title": "Funktionendiagramm (Muster einer Primarschule im Kanton Zürich)",
+        "url": "",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "intern",
+            "passages": []
+        }
+    },
+    {
+        "code": "Prozessliste",
+        "title": "Prozessliste der Arbeitsgruppe (Onboarding, Offboarding, Mutationen)",
+        "url": "",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "intern",
+            "passages": []
+        }
+    },
+    {
+        "code": "Jahresplanung ICT",
+        "title": "Jahresplanung ICT-Prozesse inkl. DigiLex (Stand 27.05.2026)",
+        "url": "",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "intern",
+            "passages": []
+        }
+    },
+    {
+        "code": "Master-Checkliste",
+        "title": "Master-Checkliste ICT-Jahreszyklus",
+        "url": "",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "intern",
+            "passages": []
+        }
+    },
+    {
+        "code": "Jahreskalender ICT",
+        "title": "Jahreskalender Fachstelle ICT (Kalenderwochen)",
+        "url": "",
+        "codex": {
+            "number": null,
+            "title": null,
+            "version": null,
+            "published_on": null,
+            "url": null,
+            "kind": "intern",
+            "passages": []
+        }
     }
-   ]
-  }
- },
- {
-  "code": "UVG",
-  "title": "Unfallversicherungsgesetz (UVG), SR 832.20 – SUVA: Unfall korrekt melden",
-  "url": "https://www.suva.ch/de-ch/unfall/schadenabwicklung/schadenmeldung/unfall-schaden-korrekt-melden",
-  "codex": {
-   "number": "SR 832.20",
-   "title": "Unfallversicherungsgesetz (UVG)",
-   "version": "Stand 01.01.2026",
-   "published_on": "2026-01-01",
-   "url": "https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de",
-   "kind": "erlass",
-   "passages": []
-  }
- },
- {
-  "code": "SUVA",
-  "title": "SUVA: Ordentlicher Unfall oder Bagatellunfall",
-  "url": "https://www.suva.ch/de-ch/ueber-uns/magazin-und-medien/magazin/ordentlicher-unfall-oder-bagatellunfall",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "Checkliste GV",
-  "title": "Gemeindeamt: Checkliste Gemeindeversammlung (Juni 2026)",
-  "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/wahlen-abstimmungen/gemeindeversammlung/Checkliste_Gemeindeversammlung.pdf",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "Leitfaden GV",
-  "title": "Gemeindeamt: Leitfaden Leitung der Gemeindeversammlung",
-  "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/wahlen-abstimmungen/gemeindeversammlung/Leitfaden_Leitung_Gemeindeversammlung.pdf",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "Merkblatt Budget",
-  "title": "Gemeindeamt: Häufig gestellte Fragen zum Budgetverfahren",
-  "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/gemeinden/gemeindeorganisation/merkblatt_haeufig-gestellte-fragen-budgetverfahren.pdf",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "Leitfaden RGPK",
-  "title": "Gemeindeamt: Leitfaden Rechnungs- und Geschäftsprüfungskommission",
-  "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/gemeinden/gemeindeorganisation/leitfaden_rgpk.pdf",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Abwesenheit",
-  "title": "Volksschulamt: Abwesenheit (Krankheit, Unfall)",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-abwesenheiten-und-urlaube/volksschule-abwesenheit.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Unfallmeldung",
-  "title": "Volksschulamt: Elektronische Unfallmeldung",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-projekt-aurora/elektronische-unfallmeldung.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Versicherung",
-  "title": "Volksschulamt: Versicherungen und Vorsorge",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-versicherung-und-vorsorge.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Vikariat",
-  "title": "Volksschulamt: Vikariat",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/vikariat.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Beendigung",
-  "title": "Volksschulamt: Beendigung des Arbeitsverhältnisses",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-arbeitsverhaeltnis-beenden.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Anpassung",
-  "title": "Volksschulamt: Anpassung des Arbeitsverhältnisses",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-arbeitsverhaeltnis_anpassen.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Beginn",
-  "title": "Volksschulamt: Beginn des Arbeitsverhältnisses",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-anstellung-arbeit/volksschule-arbeitsverhaeltnis-beginnen.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Stellensituation",
-  "title": "Volksschulamt: Stellensituation, provisorische Zulassung",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-fuehrung/volksschule-stellensituation.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Stellen",
-  "title": "Volksschulamt: Bewilligung von Stellen (Stellenplan 1. März)",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-fuehrung/volksschule-klassen-stellen-planen/volksschule-stellen-bewilligen.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Case Management",
-  "title": "Volksschulamt: Schwierige Personalsituationen (Case Management)",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-fuehrung/volksschule-personal-fuehren/volksschule-schwierige-personalsituationen.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "VSA Schularzt",
-  "title": "Volksschulamt: Schulärztlicher Dienst",
-  "url": "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-schulinfo-unterrichtsergaenzende-angebote/schulinfo-schulaerztlicher-dienst.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "Schülerprognose",
-  "title": "Bildungsplanung: Prognose Anzahl Schülerinnen und Schüler",
-  "url": "https://www.zh.ch/de/bildung/bildungssystem/zahlen-fakten/prognose-der-anzahl-schuelerinnen-und-schueler-in-der-regelschule.html",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "merkblatt",
-   "passages": []
-  }
- },
- {
-  "code": "Ferienplan",
-  "title": "Ferienplan 2026–2029 Sekundarschulgemeinde Bülach (Testdaten)",
-  "url": "https://www.buelach.ch/_docn/7118380/Ferienplan_2026_2029.pdf",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "intern",
-   "passages": []
-  }
- },
- {
-  "code": "FD",
-  "title": "Funktionendiagramm (Muster einer Primarschule im Kanton Zürich)",
-  "url": "",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "intern",
-   "passages": []
-  }
- },
- {
-  "code": "Prozessliste",
-  "title": "Prozessliste der Arbeitsgruppe (Onboarding, Offboarding, Mutationen)",
-  "url": "",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "intern",
-   "passages": []
-  }
- },
- {
-  "code": "Jahresplanung ICT",
-  "title": "Jahresplanung ICT-Prozesse inkl. DigiLex (Stand 27.05.2026)",
-  "url": "",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "intern",
-   "passages": []
-  }
- },
- {
-  "code": "Master-Checkliste",
-  "title": "Master-Checkliste ICT-Jahreszyklus",
-  "url": "",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "intern",
-   "passages": []
-  }
- },
- {
-  "code": "Jahreskalender ICT",
-  "title": "Jahreskalender Fachstelle ICT (Kalenderwochen)",
-  "url": "",
-  "codex": {
-   "number": null,
-   "title": null,
-   "version": null,
-   "published_on": null,
-   "url": null,
-   "kind": "intern",
-   "passages": []
-  }
- }
 ]

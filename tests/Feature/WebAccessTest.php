@@ -120,6 +120,7 @@ final class WebAccessTest extends TestCase
     public function test_other_organisation_stays_invisible(): void
     {
         app(DemoData::class)->install();
+        $count = Run::query()->count();
         $other = '01937a00-0000-7000-8000-0000000000ff';
         Organization::run($other, function (): void {
             app(BaseData::class)->install();
@@ -130,6 +131,6 @@ final class WebAccessTest extends TestCase
         $this->signIn();
         $this->get("/ablaeufe/{$foreign}")->assertNotFound();
         $this->getJson("/api/v1/runs/{$foreign}")->assertNotFound();
-        $this->assertSame(6, Run::query()->count());
+        $this->assertSame($count, Run::query()->count());
     }
 }

@@ -1,0 +1,302 @@
+[
+    {
+        "id": "overview",
+        "path": "/",
+        "label": "Übersicht",
+        "group": "Übersicht",
+        "icon": "LayoutDashboard",
+        "ability": null
+    },
+    {
+        "id": "tasks",
+        "path": "/aufgaben",
+        "label": "Meine Aufgaben",
+        "group": "Abläufe",
+        "icon": "ListChecks",
+        "ability": null
+    },
+    {
+        "id": "runs",
+        "path": "/ablaeufe",
+        "label": "Laufende Abläufe",
+        "group": "Abläufe",
+        "icon": "Workflow",
+        "ability": null
+    },
+    {
+        "id": "run",
+        "path": "/ablaeufe/{run}",
+        "label": "Ablauf mit Ablaufbild, Schritten und Journal",
+        "group": "Abläufe",
+        "via": "Laufende Abläufe › Zeile"
+    },
+    {
+        "id": "start",
+        "path": "/ablaeufe/neu",
+        "label": "Ablauf starten",
+        "group": "Abläufe",
+        "icon": "Play",
+        "ability": "runs.start"
+    },
+    {
+        "id": "substitutions",
+        "path": "/stellvertretungen",
+        "label": "Stellvertretungen",
+        "group": "Abläufe",
+        "icon": "UserCheck",
+        "ability": null
+    },
+    {
+        "id": "templates",
+        "path": "/vorlagen",
+        "label": "Ablaufvorlagen",
+        "group": "Vorlagen",
+        "icon": "FileText",
+        "ability": null
+    },
+    {
+        "id": "template",
+        "path": "/vorlagen/{template}",
+        "label": "Vorlage mit Ablaufbild, Prozessblatt und Versionen",
+        "group": "Vorlagen",
+        "via": "Ablaufvorlagen › Zeile"
+    },
+    {
+        "id": "map",
+        "path": "/prozesse",
+        "label": "Prozesslandkarte",
+        "group": "Vorlagen",
+        "icon": "Map",
+        "ability": null
+    },
+    {
+        "id": "reviews",
+        "path": "/reviews",
+        "label": "Reviews",
+        "group": "Vorlagen",
+        "icon": "History",
+        "ability": null
+    },
+    {
+        "id": "library",
+        "path": "/bibliothek",
+        "label": "Bibliothek",
+        "group": "Vorlagen",
+        "icon": "Library",
+        "ability": null
+    },
+    {
+        "id": "sources",
+        "path": "/rechtsgrundlagen",
+        "label": "Rechtsgrundlagen",
+        "group": "Vorlagen",
+        "icon": "Scale",
+        "ability": null
+    },
+    {
+        "id": "triggers",
+        "path": "/ausloeser",
+        "label": "Auslöser",
+        "group": "Automatik",
+        "icon": "Zap",
+        "ability": "logs.read"
+    },
+    {
+        "id": "operations",
+        "path": "/vorgaenge",
+        "label": "Vorgangsregister",
+        "group": "Automatik",
+        "icon": "Plug",
+        "ability": null
+    },
+    {
+        "id": "calls",
+        "path": "/protokoll",
+        "label": "Aufrufprotokoll",
+        "group": "Automatik",
+        "icon": "ScrollText",
+        "ability": "logs.read"
+    },
+    {
+        "id": "responsibilities",
+        "path": "/funktionendiagramm",
+        "label": "Funktionendiagramm",
+        "group": "Organisation",
+        "icon": "Table2",
+        "ability": null
+    },
+    {
+        "id": "functions",
+        "path": "/einstellungen/funktionen",
+        "label": "Funktionen",
+        "group": "Organisation",
+        "icon": "Users",
+        "ability": null
+    },
+    {
+        "id": "competences",
+        "path": "/einstellungen/kompetenzen",
+        "label": "Kompetenzen",
+        "group": "Organisation",
+        "icon": "Award",
+        "ability": null
+    },
+    {
+        "id": "areas",
+        "path": "/einstellungen/aufgabenbereiche",
+        "label": "Aufgabenbereiche",
+        "group": "Organisation",
+        "icon": "Layers",
+        "ability": null
+    },
+    {
+        "id": "escalation",
+        "path": "/einstellungen/eskalation",
+        "label": "Eskalation",
+        "group": "Organisation",
+        "icon": "AlarmClock",
+        "ability": null
+    },
+    {
+        "id": "admin",
+        "path": "/admin",
+        "label": "Cockpit",
+        "group": "Administration",
+        "icon": "Shield",
+        "ability": "administration.access"
+    },
+    {
+        "id": "admin-users",
+        "path": "/admin/konten",
+        "label": "Konten",
+        "group": "Administration",
+        "icon": "Users",
+        "ability": "users.manage"
+    },
+    {
+        "id": "admin-access",
+        "path": "/admin/modulzugaenge",
+        "label": "Modulzugänge",
+        "group": "Administration",
+        "icon": "KeyRound",
+        "ability": "users.manage"
+    },
+    {
+        "id": "admin-settings",
+        "path": "/admin/einstellungen",
+        "label": "Einstellungen",
+        "group": "Administration",
+        "icon": "Settings",
+        "ability": "settings.write"
+    },
+    {
+        "id": "admin-disclosure",
+        "path": "/admin/auskunft",
+        "label": "Auskunft an Personen",
+        "group": "Administration",
+        "icon": "Search",
+        "ability": "persons.read_sensitive"
+    },
+    {
+        "id": "admin-log",
+        "path": "/admin/sicherheitsprotokoll",
+        "label": "Sicherheitsprotokoll",
+        "group": "Administration",
+        "icon": "ScrollText",
+        "ability": "administration.access"
+    },
+    {
+        "id": "admin-system",
+        "path": "/admin/system",
+        "label": "System und Sicherungen",
+        "group": "Administration",
+        "icon": "Server",
+        "ability": "administration.access"
+    },
+    { "id": "help", "path": "/hilfe", "label": "Hilfe", "group": "Info" },
+    {
+        "id": "versions",
+        "path": "/versionen",
+        "label": "Versionen",
+        "group": "Info"
+    },
+    {
+        "id": "privacy",
+        "path": "/datenschutz",
+        "label": "Datenschutz",
+        "group": "Info"
+    },
+    {
+        "id": "legal",
+        "path": "/rechtliches",
+        "label": "Rechtliches",
+        "group": "Info"
+    },
+    {
+        "id": "imprint",
+        "path": "/impressum",
+        "label": "Impressum",
+        "group": "Info"
+    },
+    {
+        "id": "ai",
+        "path": "/ki-hinweise",
+        "label": "KI-Hinweise",
+        "group": "Info"
+    },
+    {
+        "id": "developers",
+        "path": "/entwickler",
+        "label": "Entwickler",
+        "group": "Info"
+    },
+    { "id": "api", "path": "/api/docs", "label": "API", "group": "Info" },
+    {
+        "id": "openapi",
+        "path": "/openapi/flow-v1.json",
+        "label": "OpenAPI-Datei",
+        "group": "Info",
+        "via": "API › Datei öffnen"
+    },
+    {
+        "id": "sitemap",
+        "path": "/sitemap",
+        "label": "Sitemap",
+        "group": "Info"
+    },
+    {
+        "id": "login",
+        "path": "/anmelden",
+        "label": "Anmelden",
+        "group": "Anmeldung",
+        "via": "ohne Anmeldung automatisch"
+    },
+    {
+        "id": "login-code",
+        "path": "/anmelden/code",
+        "label": "Zweiter Faktor",
+        "group": "Anmeldung",
+        "via": "nach dem Passwort"
+    },
+    {
+        "id": "two-factor",
+        "path": "/anmelden/zwei-faktor",
+        "label": "Zweiten Faktor einrichten",
+        "group": "Anmeldung",
+        "via": "beim ersten Anmelden"
+    },
+    {
+        "id": "recovery",
+        "path": "/anmelden/wiederherstellungscodes",
+        "label": "Wiederherstellungscodes",
+        "group": "Anmeldung",
+        "via": "nach dem Einrichten"
+    },
+    {
+        "id": "step-up",
+        "path": "/bestaetigen",
+        "label": "Aktion bestätigen",
+        "group": "Anmeldung",
+        "via": "vor Änderungen in der Administration"
+    }
+]

@@ -22,6 +22,7 @@ class OperationCall extends LogModel
     protected function casts(): array
     {
         return [
+            ...parent::casts(),
             'parameters' => 'array',
             'response' => 'array',
         ];

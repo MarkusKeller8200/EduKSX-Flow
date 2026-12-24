@@ -1,0 +1,50 @@
+import type { FooterLink } from '@eduksx/ui';
+
+export type Rule =
+    | 'runs.start'
+    | 'templates.edit'
+    | 'templates.release'
+    | 'steering'
+    | 'responsibilities.edit'
+    | 'catalogs.edit'
+    | 'substitutions.edit'
+    | 'calls.confirm'
+    | 'triggers.fire'
+    | 'logs.read'
+    | 'administration.access'
+    | 'users.manage'
+    | 'settings.write'
+    | 'persons.read_sensitive';
+
+export type CodeName = { code: string; name: string };
+
+export type Auth = {
+    user: { name: string; role: string };
+    can: Record<Rule, boolean>;
+    function: CodeName | null;
+    functions: CodeName[];
+    notices: number;
+};
+
+export type SharedProps = {
+    name: string;
+    auth: Auth | null;
+    today: { date: string; simulated: boolean; can_simulate: boolean };
+    flash: { status: string | null };
+    footer: {
+        version: string;
+        stage: string;
+        build: string | null;
+        versionHref: string;
+        helpHref: string;
+        privacyHref: string;
+        legalHref: string;
+        sourceUrl: string;
+        issuesUrl: string | null;
+        links: FooterLink[];
+    };
+    appearance: { theme: string; themes: string[] };
+    organization: string;
+    errors: Record<string, string>;
+    [key: string]: unknown;
+};

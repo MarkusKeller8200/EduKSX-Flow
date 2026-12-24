@@ -1,552 +1,552 @@
 [
- {
-  "code": "STB",
-  "name": "Stimmberechtigte / Urne",
-  "description": "Entscheide an der Urne",
-  "function_group": "Politische und strategische Führung",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 1
- },
- {
-  "code": "GV",
-  "name": "Gemeindeversammlung (Stimmberechtigte)",
-  "description": "Budget, Jahresrechnung, Sachgeschäfte",
-  "function_group": "Politische und strategische Führung",
-  "superior_code": null,
-  "is_external": true,
-  "is_active": true,
-  "position": 2
- },
- {
-  "code": "GR",
-  "name": "Gemeinderat",
-  "description": "Exekutive der politischen Gemeinde",
-  "function_group": "Politische und strategische Führung",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 3
- },
- {
-  "code": "SPF",
-  "name": "Schulpflege",
-  "description": "Schulbehörde; strategische Führung der Schule",
-  "function_group": "Politische und strategische Führung",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 4
- },
- {
-  "code": "SPr",
-  "name": "Schulpräsidium",
-  "description": "Vorsitz der Schulbehörde",
-  "function_group": "Politische und strategische Führung",
-  "superior_code": "SPF",
-  "is_external": false,
-  "is_active": true,
-  "position": 5
- },
- {
-  "code": "RV",
-  "name": "Ressortvorstand",
-  "description": "Mitglied der Schulbehörde mit Ressort",
-  "function_group": "Politische und strategische Führung",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 6
- },
- {
-  "code": "RPK",
-  "name": "Rechnungsprüfungskommission",
-  "description": "Prüft Budget, Jahresrechnung und Anträge",
-  "function_group": "Politische und strategische Führung",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 7
- },
- {
-  "code": "KOM",
-  "name": "Kommission",
-  "description": "Weitere Kommission der Schulgemeinde",
-  "function_group": "Politische und strategische Führung",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 8
- },
- {
-  "code": "GL",
-  "name": "Geschäftsleitung",
-  "description": "Operative Gesamtleitung",
-  "function_group": "Operative Führung",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 9
- },
- {
-  "code": "RSL",
-  "name": "Rektorat / Gesamtschulleitung",
-  "description": "Leitung mehrerer Schuleinheiten",
-  "function_group": "Operative Führung",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 10
- },
- {
-  "code": "SL",
-  "name": "Schulleitung",
-  "description": "Leitung einer Schuleinheit",
-  "function_group": "Operative Führung",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 11
- },
- {
-  "code": "SSL",
-  "name": "Stellvertretende Schulleitung",
-  "description": "Vertretung der Schulleitung",
-  "function_group": "Operative Führung",
-  "superior_code": "SL",
-  "is_external": false,
-  "is_active": true,
-  "position": 12
- },
- {
-  "code": "BL",
-  "name": "Bereichsleitung",
-  "description": "Leitung eines Bereichs",
-  "function_group": "Operative Führung",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 13
- },
- {
-  "code": "FL",
-  "name": "Fachbereichsleitung",
-  "description": "Leitung eines Fachbereichs",
-  "function_group": "Operative Führung",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 14
- },
- {
-  "code": "TL",
-  "name": "Teamleitung",
-  "description": "Leitung eines Teams",
-  "function_group": "Operative Führung",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 15
- },
- {
-  "code": "PL",
-  "name": "Projektleitung",
-  "description": "Leitung eines Projekts",
-  "function_group": "Operative Führung",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 16
- },
- {
-  "code": "SV",
-  "name": "Schulverwaltung",
-  "description": "Administration der Schule",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 17
- },
- {
-  "code": "LSV",
-  "name": "Leitung Schulverwaltung",
-  "description": "Führung der Schulverwaltung",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 18
- },
- {
-  "code": "HR",
-  "name": "Personalwesen",
-  "description": "Personaladministration",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 19
- },
- {
-  "code": "FIN",
-  "name": "Finanzwesen",
-  "description": "Rechnungswesen und Finanzen",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 20
- },
- {
-  "code": "ICT",
-  "name": "ICT-Support (TICTS/PICTS)",
-  "description": "Fachstelle ICT",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "SV",
-  "is_external": false,
-  "is_active": true,
-  "position": 21
- },
- {
-  "code": "ISB",
-  "name": "Informationssicherheitsbeauftragte",
-  "description": "Informationssicherheit, ISMS",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 22
- },
- {
-  "code": "DSB",
-  "name": "Datenschutzbeauftragte",
-  "description": "Datenschutz",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "SPr",
-  "is_external": false,
-  "is_active": true,
-  "position": 23
- },
- {
-  "code": "QM",
-  "name": "Qualitätsmanagement",
-  "description": "Qualitätssicherung und -entwicklung",
-  "function_group": "Verwaltung und Support",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 24
- },
- {
-  "code": "KOMM",
-  "name": "Kommunikation",
-  "description": "Öffentlichkeitsarbeit",
-  "function_group": "Verwaltung und Support",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 25
- },
- {
-  "code": "RD",
-  "name": "Rechtsdienst",
-  "description": "Rechtliche Beratung",
-  "function_group": "Verwaltung und Support",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 26
- },
- {
-  "code": "IM",
-  "name": "Immobilienmanagement",
-  "description": "Strategie und Bewirtschaftung der Liegenschaften",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "RV",
-  "is_external": false,
-  "is_active": true,
-  "position": 27
- },
- {
-  "code": "FM",
-  "name": "Facility Management",
-  "description": "Betrieb der Gebäude",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "SV",
-  "is_external": false,
-  "is_active": true,
-  "position": 28
- },
- {
-  "code": "HD",
-  "name": "Hausdienst",
-  "description": "Hauswartung und Unterhalt",
-  "function_group": "Verwaltung und Support",
-  "superior_code": "SV",
-  "is_external": false,
-  "is_active": true,
-  "position": 29
- },
- {
-  "code": "SIBE",
-  "name": "Sicherheitsbeauftragte",
-  "description": "Sicherheit und Arbeitssicherheit",
-  "function_group": "Verwaltung und Support",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 30
- },
- {
-  "code": "AV",
-  "name": "Archivverantwortliche",
-  "description": "Archiv und Aktenführung",
-  "function_group": "Verwaltung und Support",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 31
- },
- {
-  "code": "BES",
-  "name": "Beschaffungswesen",
-  "description": "Einkauf und Submissionen",
-  "function_group": "Verwaltung und Support",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 32
- },
- {
-  "code": "LP",
-  "name": "Lehrperson",
-  "description": "Unterricht",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": "SL",
-  "is_external": true,
-  "is_active": true,
-  "position": 33
- },
- {
-  "code": "KLP",
-  "name": "Klassenlehrperson",
-  "description": "Führung einer Klasse",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": "SL",
-  "is_external": false,
-  "is_active": true,
-  "position": 34
- },
- {
-  "code": "FLP",
-  "name": "Fachlehrperson",
-  "description": "Fachunterricht",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": "SL",
-  "is_external": false,
-  "is_active": true,
-  "position": 35
- },
- {
-  "code": "SHP",
-  "name": "Schulische Heilpädagogik",
-  "description": "Integrative Förderung",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": "SL",
-  "is_external": false,
-  "is_active": true,
-  "position": 36
- },
- {
-  "code": "SSA",
-  "name": "Schulsozialarbeit",
-  "description": "Soziale Arbeit an der Schule",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": "SL",
-  "is_external": false,
-  "is_active": true,
-  "position": 37
- },
- {
-  "code": "SPD",
-  "name": "Schulpsychologischer Dienst",
-  "description": "Abklärung und Beratung",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 38
- },
- {
-  "code": "DaZ",
-  "name": "Deutsch als Zweitsprache",
-  "description": "DaZ-Unterricht",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 39
- },
- {
-  "code": "PICTS",
-  "name": "Pädagogischer ICT-Support",
-  "description": "Unterstützung im Unterricht mit ICT",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": "ICT",
-  "is_external": false,
-  "is_active": true,
-  "position": 40
- },
- {
-  "code": "TICTS",
-  "name": "Technischer ICT-Support",
-  "description": "Technische Unterstützung vor Ort",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": "ICT",
-  "is_external": false,
-  "is_active": true,
-  "position": 41
- },
- {
-  "code": "TA",
-  "name": "Therapieangebote",
-  "description": "Logopädie, Psychomotorik u. a.",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 42
- },
- {
-  "code": "SA",
-  "name": "Schulassistenz",
-  "description": "Unterstützung im Unterricht",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": "SL",
-  "is_external": false,
-  "is_active": true,
-  "position": 43
- },
- {
-  "code": "BB",
-  "name": "Berufsbildner",
-  "description": "Ausbildung von Lernenden",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 44
- },
- {
-  "code": "SK",
-  "name": "Schulkonferenz",
-  "description": "Konferenz aller Lehrpersonen",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 45
- },
- {
-  "code": "PK",
-  "name": "Pädagogische Konferenz",
-  "description": "Pädagogische Fragen",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 46
- },
- {
-  "code": "BT",
-  "name": "Betreuung / Tagesstrukturen",
-  "description": "Mittagstisch, Hort",
-  "function_group": "Pädagogischer Bereich",
-  "superior_code": "SL",
-  "is_external": false,
-  "is_active": true,
-  "position": 47
- },
- {
-  "code": "ELT",
-  "name": "Erziehungsberechtigte",
-  "description": "Eltern bzw. Sorgeberechtigte (im Vorschlag «EB»)",
-  "function_group": "Weitere Beteiligte",
-  "superior_code": null,
-  "is_external": true,
-  "is_active": true,
-  "position": 48
- },
- {
-  "code": "SuS",
-  "name": "Schülerinnen und Schüler",
-  "description": null,
-  "function_group": "Weitere Beteiligte",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 49
- },
- {
-  "code": "ER",
-  "name": "Elternrat",
-  "description": null,
-  "function_group": "Weitere Beteiligte",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 50
- },
- {
-  "code": "SR",
-  "name": "Schülerrat",
-  "description": null,
-  "function_group": "Weitere Beteiligte",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 51
- },
- {
-  "code": "MA",
-  "name": "Mitarbeitende Person",
-  "description": "Betroffene Person in Personalabläufen",
-  "function_group": "Weitere Beteiligte",
-  "superior_code": "SL",
-  "is_external": true,
-  "is_active": true,
-  "position": 52
- },
- {
-  "code": "EXT",
-  "name": "Externe Dienstleister",
-  "description": null,
-  "function_group": "Weitere Beteiligte",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 53
- },
- {
-  "code": "VSA",
-  "name": "Volksschulamt (extern)",
-  "description": "Kantonale Stelle",
-  "function_group": "Weitere Beteiligte",
-  "superior_code": null,
-  "is_external": true,
-  "is_active": true,
-  "position": 54
- },
- {
-  "code": "REV",
-  "name": "Externe Revisionsstelle",
-  "description": "Finanztechnische Prüfung",
-  "function_group": "Weitere Beteiligte",
-  "superior_code": null,
-  "is_external": false,
-  "is_active": true,
-  "position": 55
- }
+    {
+        "code": "STB",
+        "name": "Stimmberechtigte / Urne",
+        "description": "Entscheide an der Urne",
+        "function_group": "Politische und strategische Führung",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 1
+    },
+    {
+        "code": "GV",
+        "name": "Gemeindeversammlung (Stimmberechtigte)",
+        "description": "Budget, Jahresrechnung, Sachgeschäfte",
+        "function_group": "Politische und strategische Führung",
+        "superior_code": null,
+        "is_external": true,
+        "is_active": true,
+        "position": 2
+    },
+    {
+        "code": "GR",
+        "name": "Gemeinderat",
+        "description": "Exekutive der politischen Gemeinde",
+        "function_group": "Politische und strategische Führung",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 3
+    },
+    {
+        "code": "SPF",
+        "name": "Schulpflege",
+        "description": "Schulbehörde; strategische Führung der Schule",
+        "function_group": "Politische und strategische Führung",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 4
+    },
+    {
+        "code": "SPr",
+        "name": "Schulpräsidium",
+        "description": "Vorsitz der Schulbehörde",
+        "function_group": "Politische und strategische Führung",
+        "superior_code": "SPF",
+        "is_external": false,
+        "is_active": true,
+        "position": 5
+    },
+    {
+        "code": "RV",
+        "name": "Ressortvorstand",
+        "description": "Mitglied der Schulbehörde mit Ressort",
+        "function_group": "Politische und strategische Führung",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 6
+    },
+    {
+        "code": "RPK",
+        "name": "Rechnungsprüfungskommission",
+        "description": "Prüft Budget, Jahresrechnung und Anträge",
+        "function_group": "Politische und strategische Führung",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 7
+    },
+    {
+        "code": "KOM",
+        "name": "Kommission",
+        "description": "Weitere Kommission der Schulgemeinde",
+        "function_group": "Politische und strategische Führung",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 8
+    },
+    {
+        "code": "GL",
+        "name": "Geschäftsleitung",
+        "description": "Operative Gesamtleitung",
+        "function_group": "Operative Führung",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 9
+    },
+    {
+        "code": "RSL",
+        "name": "Rektorat / Gesamtschulleitung",
+        "description": "Leitung mehrerer Schuleinheiten",
+        "function_group": "Operative Führung",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 10
+    },
+    {
+        "code": "SL",
+        "name": "Schulleitung",
+        "description": "Leitung einer Schuleinheit",
+        "function_group": "Operative Führung",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 11
+    },
+    {
+        "code": "SSL",
+        "name": "Stellvertretende Schulleitung",
+        "description": "Vertretung der Schulleitung",
+        "function_group": "Operative Führung",
+        "superior_code": "SL",
+        "is_external": false,
+        "is_active": true,
+        "position": 12
+    },
+    {
+        "code": "BL",
+        "name": "Bereichsleitung",
+        "description": "Leitung eines Bereichs",
+        "function_group": "Operative Führung",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 13
+    },
+    {
+        "code": "FL",
+        "name": "Fachbereichsleitung",
+        "description": "Leitung eines Fachbereichs",
+        "function_group": "Operative Führung",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 14
+    },
+    {
+        "code": "TL",
+        "name": "Teamleitung",
+        "description": "Leitung eines Teams",
+        "function_group": "Operative Führung",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 15
+    },
+    {
+        "code": "PL",
+        "name": "Projektleitung",
+        "description": "Leitung eines Projekts",
+        "function_group": "Operative Führung",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 16
+    },
+    {
+        "code": "SV",
+        "name": "Schulverwaltung",
+        "description": "Administration der Schule",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 17
+    },
+    {
+        "code": "LSV",
+        "name": "Leitung Schulverwaltung",
+        "description": "Führung der Schulverwaltung",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 18
+    },
+    {
+        "code": "HR",
+        "name": "Personalwesen",
+        "description": "Personaladministration",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 19
+    },
+    {
+        "code": "FIN",
+        "name": "Finanzwesen",
+        "description": "Rechnungswesen und Finanzen",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 20
+    },
+    {
+        "code": "ICT",
+        "name": "ICT-Support (TICTS/PICTS)",
+        "description": "Fachstelle ICT",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "SV",
+        "is_external": false,
+        "is_active": true,
+        "position": 21
+    },
+    {
+        "code": "ISB",
+        "name": "Informationssicherheitsbeauftragte",
+        "description": "Informationssicherheit, ISMS",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 22
+    },
+    {
+        "code": "DSB",
+        "name": "Datenschutzbeauftragte",
+        "description": "Datenschutz",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "SPr",
+        "is_external": false,
+        "is_active": true,
+        "position": 23
+    },
+    {
+        "code": "QM",
+        "name": "Qualitätsmanagement",
+        "description": "Qualitätssicherung und -entwicklung",
+        "function_group": "Verwaltung und Support",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 24
+    },
+    {
+        "code": "KOMM",
+        "name": "Kommunikation",
+        "description": "Öffentlichkeitsarbeit",
+        "function_group": "Verwaltung und Support",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 25
+    },
+    {
+        "code": "RD",
+        "name": "Rechtsdienst",
+        "description": "Rechtliche Beratung",
+        "function_group": "Verwaltung und Support",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 26
+    },
+    {
+        "code": "IM",
+        "name": "Immobilienmanagement",
+        "description": "Strategie und Bewirtschaftung der Liegenschaften",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "RV",
+        "is_external": false,
+        "is_active": true,
+        "position": 27
+    },
+    {
+        "code": "FM",
+        "name": "Facility Management",
+        "description": "Betrieb der Gebäude",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "SV",
+        "is_external": false,
+        "is_active": true,
+        "position": 28
+    },
+    {
+        "code": "HD",
+        "name": "Hausdienst",
+        "description": "Hauswartung und Unterhalt",
+        "function_group": "Verwaltung und Support",
+        "superior_code": "SV",
+        "is_external": false,
+        "is_active": true,
+        "position": 29
+    },
+    {
+        "code": "SIBE",
+        "name": "Sicherheitsbeauftragte",
+        "description": "Sicherheit und Arbeitssicherheit",
+        "function_group": "Verwaltung und Support",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 30
+    },
+    {
+        "code": "AV",
+        "name": "Archivverantwortliche",
+        "description": "Archiv und Aktenführung",
+        "function_group": "Verwaltung und Support",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 31
+    },
+    {
+        "code": "BES",
+        "name": "Beschaffungswesen",
+        "description": "Einkauf und Submissionen",
+        "function_group": "Verwaltung und Support",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 32
+    },
+    {
+        "code": "LP",
+        "name": "Lehrperson",
+        "description": "Unterricht",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": "SL",
+        "is_external": true,
+        "is_active": true,
+        "position": 33
+    },
+    {
+        "code": "KLP",
+        "name": "Klassenlehrperson",
+        "description": "Führung einer Klasse",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": "SL",
+        "is_external": false,
+        "is_active": true,
+        "position": 34
+    },
+    {
+        "code": "FLP",
+        "name": "Fachlehrperson",
+        "description": "Fachunterricht",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": "SL",
+        "is_external": false,
+        "is_active": true,
+        "position": 35
+    },
+    {
+        "code": "SHP",
+        "name": "Schulische Heilpädagogik",
+        "description": "Integrative Förderung",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": "SL",
+        "is_external": false,
+        "is_active": true,
+        "position": 36
+    },
+    {
+        "code": "SSA",
+        "name": "Schulsozialarbeit",
+        "description": "Soziale Arbeit an der Schule",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": "SL",
+        "is_external": false,
+        "is_active": true,
+        "position": 37
+    },
+    {
+        "code": "SPD",
+        "name": "Schulpsychologischer Dienst",
+        "description": "Abklärung und Beratung",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 38
+    },
+    {
+        "code": "DaZ",
+        "name": "Deutsch als Zweitsprache",
+        "description": "DaZ-Unterricht",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 39
+    },
+    {
+        "code": "PICTS",
+        "name": "Pädagogischer ICT-Support",
+        "description": "Unterstützung im Unterricht mit ICT",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": "ICT",
+        "is_external": false,
+        "is_active": true,
+        "position": 40
+    },
+    {
+        "code": "TICTS",
+        "name": "Technischer ICT-Support",
+        "description": "Technische Unterstützung vor Ort",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": "ICT",
+        "is_external": false,
+        "is_active": true,
+        "position": 41
+    },
+    {
+        "code": "TA",
+        "name": "Therapieangebote",
+        "description": "Logopädie, Psychomotorik u. a.",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 42
+    },
+    {
+        "code": "SA",
+        "name": "Schulassistenz",
+        "description": "Unterstützung im Unterricht",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": "SL",
+        "is_external": false,
+        "is_active": true,
+        "position": 43
+    },
+    {
+        "code": "BB",
+        "name": "Berufsbildner",
+        "description": "Ausbildung von Lernenden",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 44
+    },
+    {
+        "code": "SK",
+        "name": "Schulkonferenz",
+        "description": "Konferenz aller Lehrpersonen",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 45
+    },
+    {
+        "code": "PK",
+        "name": "Pädagogische Konferenz",
+        "description": "Pädagogische Fragen",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 46
+    },
+    {
+        "code": "BT",
+        "name": "Betreuung / Tagesstrukturen",
+        "description": "Mittagstisch, Hort",
+        "function_group": "Pädagogischer Bereich",
+        "superior_code": "SL",
+        "is_external": false,
+        "is_active": true,
+        "position": 47
+    },
+    {
+        "code": "ELT",
+        "name": "Erziehungsberechtigte",
+        "description": "Eltern bzw. Sorgeberechtigte (im Vorschlag «EB»)",
+        "function_group": "Weitere Beteiligte",
+        "superior_code": null,
+        "is_external": true,
+        "is_active": true,
+        "position": 48
+    },
+    {
+        "code": "SuS",
+        "name": "Schülerinnen und Schüler",
+        "description": null,
+        "function_group": "Weitere Beteiligte",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 49
+    },
+    {
+        "code": "ER",
+        "name": "Elternrat",
+        "description": null,
+        "function_group": "Weitere Beteiligte",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 50
+    },
+    {
+        "code": "SR",
+        "name": "Schülerrat",
+        "description": null,
+        "function_group": "Weitere Beteiligte",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 51
+    },
+    {
+        "code": "MA",
+        "name": "Mitarbeitende Person",
+        "description": "Betroffene Person in Personalabläufen",
+        "function_group": "Weitere Beteiligte",
+        "superior_code": "SL",
+        "is_external": true,
+        "is_active": true,
+        "position": 52
+    },
+    {
+        "code": "EXT",
+        "name": "Externe Dienstleister",
+        "description": null,
+        "function_group": "Weitere Beteiligte",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 53
+    },
+    {
+        "code": "VSA",
+        "name": "Volksschulamt (extern)",
+        "description": "Kantonale Stelle",
+        "function_group": "Weitere Beteiligte",
+        "superior_code": null,
+        "is_external": true,
+        "is_active": true,
+        "position": 54
+    },
+    {
+        "code": "REV",
+        "name": "Externe Revisionsstelle",
+        "description": "Finanztechnische Prüfung",
+        "function_group": "Weitere Beteiligte",
+        "superior_code": null,
+        "is_external": false,
+        "is_active": true,
+        "position": 55
+    }
 ]

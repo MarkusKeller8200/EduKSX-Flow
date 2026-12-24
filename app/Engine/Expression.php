@@ -90,8 +90,9 @@ final class Expression
      *
      * @param  array<array-key, mixed>|null  $condition
      * @param  array<string, string>  $titles  Titel je Schrittkürzel
+     * @param  array<string, string>  $labels  Bezeichnung je Startangabe
      */
-    public static function describe(?array $condition, array $titles = []): string
+    public static function describe(?array $condition, array $titles = [], array $labels = []): string
     {
         $field = self::text($condition['field'] ?? '');
         if ($field === '') {
@@ -104,7 +105,8 @@ final class Expression
             $field = isset($titles[$step]) ? "{$label} «{$titles[$step]}»" : $field;
             $value = ['approved' => 'genehmigt', 'rejected' => 'abgelehnt'][$value] ?? $value;
         }
-        $op = ['in' => 'ist eines von', '!=' => '≠'][self::text($condition['op'] ?? '=')] ?? self::text($condition['op'] ?? '=');
+        $field = $labels[$field] ?? $field;
+        $op = ['=' => 'ist', 'in' => 'ist eines von', '!=' => 'ist nicht', '<' => 'kleiner als', '>' => 'grösser als'][self::text($condition['op'] ?? '=')] ?? self::text($condition['op'] ?? '=');
 
         return "{$field} {$op} {$value}";
     }

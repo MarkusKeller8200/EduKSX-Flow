@@ -4,6 +4,7 @@ namespace App\Engine;
 
 use App\Models\Run;
 use App\Models\RunStep;
+use App\Models\TemplateVersion;
 use App\Support\Dates;
 use Illuminate\Support\Collection;
 
@@ -13,6 +14,9 @@ final class RunState
     public const DONE = ['done', 'skipped'];
 
     public const CLOSED = ['done', 'skipped', 'cancelled'];
+
+    /** @var array<string, string>|null */
+    private ?array $labels = null;
 
     /** @param  Collection<string, RunStep>  $steps  nach Reihenfolge, Schlüssel = Kürzel */
     public function __construct(public readonly Run $run, public Collection $steps) {}
@@ -58,6 +62,12 @@ final class RunState
     public function titles(): array
     {
         return $this->steps->map(fn (RunStep $s): string => $s->title)->all();
+    }
+
+    /** @return array<string, string> Bezeichnung je Startangabe aus der Fassung des Ablaufs */
+    public function fieldLabels(): array
+    {
+        return $this->labels ??= array_column(TemplateVersion::query()->where('template_id', $this->run->template_id)->where('version_number', $this->run->template_version)->first()->content['fields'] ?? [], 'label', 'key');
     }
 
     public function isActive(): bool

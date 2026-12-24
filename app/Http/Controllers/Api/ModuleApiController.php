@@ -61,8 +61,8 @@ class ModuleApiController extends Controller
 
     public function callback(Request $request, OperationReplies $replies): Response
     {
-        $data = $request->validate(['call_id' => ['required', 'uuid'], 'values' => ['required_without:error', 'array', 'max:30'], 'values.*' => ['nullable', 'string', 'max:500'], 'error' => ['nullable', 'string', 'max:200']]);
-        ($data['error'] ?? null) !== null ? $replies->fail($data['call_id'], $data['error']) : $replies->succeed($data['call_id'], array_filter($data['values'], is_string(...)));
+        $data = $request->validate(['call_id' => ['required', 'uuid'], 'values' => ['nullable', 'array', 'max:30'], 'values.*' => ['nullable', 'string', 'max:500'], 'error' => ['nullable', 'string', 'max:200']]);
+        ($data['error'] ?? null) !== null ? $replies->fail($data['call_id'], $data['error']) : $replies->succeed($data['call_id'], array_filter($data['values'] ?? [], is_string(...)));
 
         return new Response('', 204, ETag::privateHeaders());
     }

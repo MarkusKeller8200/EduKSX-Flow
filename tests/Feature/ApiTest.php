@@ -63,6 +63,7 @@ final class ApiTest extends TestCase
         $run = $this->runWithCall('archive.file.open');
         $call = OperationCall::query()->where('run_id', $run->id)->where('status', 'accepted')->firstOrFail();
         Http::fake(['archiv.example/*' => Http::sequence()->push('', 503)->push('', 204)]);
+        OutgoingEvent::query()->where('type', 'flow.step.escalated')->delete();
         $this->assertSame(0, app(Delivery::class)->run());
         $this->travel(2)->minutes();
         $this->assertSame(1, app(Delivery::class)->run());
@@ -131,12 +132,13 @@ final class ApiTest extends TestCase
     public function test_retention_removes_old_runs_with_their_history(): void
     {
         app(DemoData::class)->install();
+        $count = Run::query()->count();
         $run = Run::query()->firstOrFail();
         $run->update(['status' => 'completed', 'completed_on' => now()->subDays(731)->toDateString()]);
         $this->assertSame(1, app(Retention::class)->run(true)['Abläufe']);
-        $this->assertSame(6, Run::query()->count());
+        $this->assertSame($count, Run::query()->count());
         app(Retention::class)->run();
-        $this->assertSame(5, Run::query()->count());
+        $this->assertSame($count - 1, Run::query()->count());
         $this->assertSame(0, RunStep::query()->where('run_id', $run->id)->count() + Notice::query()->where('run_id', $run->id)->count() + DB::table(DataChanges::table())->where('subject_id', $run->id)->count());
     }
 

@@ -15,6 +15,7 @@ use App\Models\ModuleOperation;
 use App\Models\ResponsibilityTask;
 use App\Models\Template;
 use App\Models\TemplateReview;
+use App\Models\TemplateVersion;
 use App\Presentation\TemplateView;
 use App\Templates\Steering;
 use App\Templates\TemplateDiff;
@@ -39,7 +40,7 @@ class TemplateController extends Controller
         ]);
     }
 
-    public function show(Template $template, Directory $directory): Response
+    public function show(Request $request, Template $template, Directory $directory): Response
     {
         $modules = FlowModule::query()->orderBy('name')->get();
         $versions = $this->view->versions($template);
@@ -48,7 +49,7 @@ class TemplateController extends Controller
             'template' => $this->view->detail($template),
             'versions' => $versions,
             'local_changes' => $template->origin_base === null ? null : TemplateDiff::steps($template->origin_base['steps'] ?? [], $template->content['steps'] ?? []),
-            'base_steps' => $template->origin_base['steps'] ?? null,
+            'comparison' => $this->comparison($template, $request),
             'reviews' => TemplateReview::query()->where('template_id', $template->id)->orderByDesc('reviewed_on')->get(['id', 'reviewed_on', 'outcome', 'remark', 'occasion'])->toArray(),
             'options' => [
                 'functions' => $this->view->functions(),
@@ -60,6 +61,30 @@ class TemplateController extends Controller
                 'categories' => Steering::CATEGORIES, 'protection' => Steering::PROTECTION,
             ],
         ]);
+    }
+
+    /**
+     * Unterschiede zwischen zwei Fassungen; Vorgabe: letzte freigegebene Fassung bzw. die davor gegen den aktuellen Stand.
+     *
+     * @return array<string, mixed>
+     */
+    private function comparison(Template $template, Request $request): array
+    {
+        $stored = TemplateVersion::query()->where('template_id', $template->id)->orderByDesc('version_number')->get()->keyBy(fn (TemplateVersion $v): string => (string) $v->version_number);
+        $choices = ['aktuell' => "Aktueller Stand (Version {$template->version_number}".($template->status === 'draft' ? ', Entwurf)' : ')')]
+            + $stored->map(fn (TemplateVersion $v): string => "Version {$v->version_number}")->all()
+            + ($template->origin_base === null ? [] : ['standard' => "EduKSX-Standard {$template->origin_version} (Basis)"]);
+        $steps = fn (string $key): array => match ($key) {
+            'aktuell' => $template->content['steps'] ?? [],
+            'standard' => $template->origin_base['steps'] ?? [],
+            default => $stored[$key]->content['steps'] ?? [],
+        };
+        $pick = fn (string $name, string $default): string => isset($choices[$request->string($name)->toString()]) ? $request->string($name)->toString() : $default;
+        $older = $stored->keys()->first(fn (int|string $v): bool => (int) $v < $template->version_number);
+        $from = $pick('von', $older === null ? 'aktuell' : (string) $older);
+        $to = $pick('nach', 'aktuell');
+
+        return ['from' => $from, 'to' => $to, 'choices' => array_map(fn (int|string $k, string $label): array => ['value' => (string) $k, 'label' => $label], array_keys($choices), $choices), 'diff' => TemplateDiff::steps($steps($from), $steps($to))];
     }
 
     public function store(Request $request): RedirectResponse

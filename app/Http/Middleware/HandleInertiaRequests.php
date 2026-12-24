@@ -42,7 +42,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => $user instanceof User ? fn (): array => $this->auth($user) : null,
-            'today' => fn (): array => ['date' => Today::date(), 'simulated' => Today::isSimulated()],
+            'today' => fn (): array => ['date' => Today::date(), 'simulated' => Today::isSimulated(), 'can_simulate' => $user instanceof User && Today::simulationEnabled()],
             'flash' => ['status' => $request->hasSession() ? $request->session()->get('status') : null],
             'footer' => fn (): array => self::footer(),
             'appearance' => fn (): array => Appearance::current(),

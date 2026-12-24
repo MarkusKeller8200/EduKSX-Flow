@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\FlowSettings;
 use App\Support\Organization;
-use App\Support\Today;
 use EduKSX\Core\Data\Actor;
 use EduKSX\Core\Security\SecurityLog;
 use EduKSX\Core\Settings\Settings;
@@ -56,9 +56,13 @@ class SettingsController extends Controller
         return back()->with('status', $changed === [] ? 'Keine Änderung.' : 'Die Einstellungen sind gespeichert.');
     }
 
-    /** @return list<string> */
+    /**
+     * Einstellungen von Flow; die technischen Werte des Core setzt der Betrieb.
+     *
+     * @return list<string>
+     */
     private function keys(Settings $settings): array
     {
-        return array_values(array_filter(array_keys($settings->definitions()), fn (string $key): bool => $key !== Today::SETTING));
+        return array_values(array_intersect([...FlowSettings::OPERATOR, FlowSettings::RETENTION, FlowSettings::LOG_RETENTION, FlowSettings::PLANNER_AUTOSTART, FlowSettings::SEARCH_INDEX, ...FlowSettings::LINKS], array_keys($settings->definitions())));
     }
 }

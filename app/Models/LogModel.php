@@ -23,6 +23,12 @@ abstract class LogModel extends Model
 
     protected $guarded = [];
 
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return ['occurred_at' => 'datetime'];
+    }
+
     protected static function booted(): void
     {
         static::creating(function (LogModel $model): void {

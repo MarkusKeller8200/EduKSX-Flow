@@ -56,7 +56,7 @@ final class TemplateView
     public function versions(Template $template): array
     {
         return array_values(TemplateVersion::query()->where('template_id', $template->id)->orderByDesc('version_number')->get()->map(fn (TemplateVersion $v): array => [
-            'version' => $v->version_number, 'title' => $v->title, 'released_on' => $v->released_at->toDateString(), 'released_by' => $this->person($v->released_by_id), 'reason' => $v->change_reason, 'steps' => $v->content['steps'] ?? [],
+            'version' => $v->version_number, 'title' => $v->title, 'released_on' => $v->released_at->toDateString(), 'released_by' => $this->person($v->released_by_id), 'reason' => $v->change_reason, 'steps' => count($v->content['steps'] ?? []),
         ])->all());
     }
 
@@ -67,7 +67,7 @@ final class TemplateView
 
         return match ($trigger['type'] ?? '') {
             'module_event' => 'Ereignis: '.($this->titles('events')[$trigger['module_event'] ?? ''] ?? Expression::text($trigger['module_event'] ?? '')),
-            'planner_date' => 'Termin aus EduKSX-Planner: '.($this->titles('series')[$trigger['series_key'] ?? ''] ?? 'Serie '.Expression::text($trigger['series_key'] ?? '')),
+            'planner_date' => 'Termin aus EduKSX-Planner: '.($this->titles('series')[$trigger['series_key'] ?? ''] ?? Expression::text($trigger['label'] ?? $trigger['series_key'] ?? '')),
             'run_completed' => 'Abschluss von «'.($this->titles('templates')[$trigger['template'] ?? ''] ?? Expression::text($trigger['template'] ?? '')).'»',
             default => 'unbekannter Auslöser',
         }.($offset === 0 ? '' : ', Stichtag '.Dates::offset($offset));

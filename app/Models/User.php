@@ -27,7 +27,7 @@ use Illuminate\Support\Carbon;
  * @property list<string>|null $two_factor_recovery_codes
  * @property Carbon|null $two_factor_confirmed_at
  * @property int|null $two_factor_last_step
- * @property Carbon|null $last_login_on
+ * @property string|null $last_login_on
  * @property Carbon|null $disabled_at
  * @property int $lock_version
  */
@@ -56,7 +56,6 @@ class User extends Authenticatable
             'two_factor_recovery_codes' => 'encrypted:array',
             'two_factor_confirmed_at' => 'datetime',
             'two_factor_last_step' => 'integer',
-            'last_login_on' => 'date',
             'disabled_at' => 'datetime',
         ];
     }
