@@ -36,6 +36,7 @@ type Entry = {
     function_group: string | null;
     superior_code: string | null;
     is_external: boolean | null;
+    mailbox: string | null;
     deadline_type: DeadlineType | null;
     level: number | null;
     offset_days: number | null;
@@ -135,6 +136,7 @@ export default function Catalogs({
             initial: initialOf(catalog, entry),
             payload: (values) => ({
                 ...values,
+                ...(values.is_external === true ? { mailbox: '' } : {}),
                 lock_version: entry?.lock_version,
             }),
         });
@@ -263,6 +265,11 @@ function cellsOf(
                     {e.description}
                 </span>
             ) : null}
+            {e.mailbox ? (
+                <span className="block text-sm text-muted-foreground">
+                    {e.mailbox}
+                </span>
+            ) : null}
         </>
     );
 
@@ -330,6 +337,13 @@ function fieldsOf(catalog: Catalog, functions: FunctionName[]): FormField[] {
                       type: 'checkbox',
                       hint: 'Hat kein Konto in Flow.',
                   },
+                  {
+                      name: 'mailbox',
+                      label: 'Funktionspostfach',
+                      type: 'email',
+                      hint: 'Keine persönliche Adresse. Erhält Hinweise auf neue Mitteilungen, ohne Namen.',
+                      when: (v) => v.is_external !== true,
+                  },
               ] satisfies FormField[])
             : []),
     ];
@@ -358,6 +372,7 @@ function initialOf(catalog: Catalog, e: Entry | null): Values {
                   function_group: e?.function_group ?? '',
                   superior_code: e?.superior_code ?? '',
                   is_external: e?.is_external ?? false,
+                  mailbox: e?.mailbox ?? '',
               }
             : {}),
     };

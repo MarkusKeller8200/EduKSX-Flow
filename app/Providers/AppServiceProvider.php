@@ -25,6 +25,8 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // Mailserver nur über die Umgebung (MAIL_*): Zugangsdaten stehen nie in der Datenbank
+        config(['eduksx.mail.environment' => true]);
         // je Anfrage bzw. Auftrag frisch, damit geänderte Stammdaten sofort gelten
         $this->app->scoped(Directory::class);
         $this->app->scoped(TemplateCatalog::class);

@@ -13,6 +13,8 @@ final class FlowSettings
 
     public const PLANNER_AUTOSTART = 'triggers.planner';
 
+    public const NOTICE_MAIL = 'notices.mail';
+
     public const SEARCH_INDEX = 'search_index.enabled';
 
     public const OPERATOR = ['operator.name', 'operator.address', 'operator.postal', 'operator.email', 'operator.website', 'operator.privacy_contact', 'operator.privacy_url'];
@@ -33,6 +35,7 @@ final class FlowSettings
         $settings->define('operator.privacy_url', $url('Datenschutzerklärung der Organisation', 'Betreiber', 'Ergänzt die Angaben zur Software unter «Datenschutz».'));
 
         $settings->define(self::PLANNER_AUTOSTART, ['type' => 'bool', 'label' => 'Abläufe durch Termine aus EduKSX-Planner automatisch starten', 'default' => true, 'group' => 'Automatik', 'hint' => 'Aus: Verknüpfte Abläufe starten nur von Hand.']);
+        $settings->define(self::NOTICE_MAIL, ['type' => 'bool', 'label' => 'Funktionspostfächer per E-Mail auf neue Mitteilungen hinweisen', 'default' => false, 'group' => 'Automatik', 'hint' => 'Höchstens eine E-Mail je Werktag und Funktion, ohne Namen. Braucht einen Mailserver und ein Postfach unter «Funktionen».']);
         $settings->define(self::RETENTION, ['type' => 'int', 'label' => 'Abgeschlossene Abläufe löschen nach (Tagen)', 'default' => 730, 'min' => 30, 'max' => 3650, 'group' => 'Aufbewahrung', 'hint' => 'Vorgabe 2 Jahre. Massgebend sind die Aufbewahrungsvorschriften der Organisation; Akten gehören in die Geschäftsverwaltung, nicht in Flow.']);
         $settings->define(self::LOG_RETENTION, ['type' => 'int', 'label' => 'Mitteilungen, Auslöseprotokoll und gesperrte Konten löschen nach (Tagen)', 'default' => 365, 'min' => 30, 'max' => 3650, 'group' => 'Aufbewahrung', 'hint' => '']);
 

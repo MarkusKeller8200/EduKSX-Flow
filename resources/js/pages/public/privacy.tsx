@@ -67,8 +67,10 @@ export default function Privacy({ operator, retention }: PublicProps) {
             <InfoSection title="Weitergabe">
                 <p>
                     Flow gibt Angaben nur an die Module weiter, die ein Schritt
-                    aufruft, und nur die dafür nötigen. Es gibt keine Auswertung
-                    durch Dritte, keine Werbung und keine KI-Dienste.
+                    aufruft, und nur die dafür nötigen. Hinweise per E-Mail
+                    gehen, falls eingeschaltet, nur an Funktionspostfächer und
+                    nennen keine Namen. Es gibt keine Auswertung durch Dritte,
+                    keine Werbung und keine KI-Dienste.
                 </p>
             </InfoSection>
             <InfoSection title="Aufbewahrung">

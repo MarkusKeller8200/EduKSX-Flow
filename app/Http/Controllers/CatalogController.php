@@ -38,7 +38,7 @@ class CatalogController extends Controller
 
         return Inertia::render('catalogs', [
             'catalog' => $catalog, 'title' => self::CATALOGS[$catalog],
-            'entries' => $this->query($catalog)->get()->map(fn (FlowModel $e): array => [...$e->only(['id', 'code', 'name', 'description', 'tooltip', 'color', 'is_active', 'position', 'lock_version', 'function_group', 'superior_code', 'is_external', 'deadline_type', 'level', 'offset_days', 'recipient', 'recipient_function', 'text']), 'used' => in_array((string) $e->getAttribute('code'), $used, true)]),
+            'entries' => $this->query($catalog)->get()->map(fn (FlowModel $e): array => [...$e->only(['id', 'code', 'name', 'description', 'tooltip', 'color', 'is_active', 'position', 'lock_version', 'function_group', 'superior_code', 'is_external', 'mailbox', 'deadline_type', 'level', 'offset_days', 'recipient', 'recipient_function', 'text']), 'used' => in_array((string) $e->getAttribute('code'), $used, true)]),
             'functions' => $this->directory->functions()->map(fn (FlowFunction $f): array => ['code' => $f->code, 'name' => $f->name, 'group' => $f->function_group])->values(),
         ]);
     }
@@ -136,7 +136,7 @@ class CatalogController extends Controller
             ...($entry === null ? ['code' => ['required', 'string', 'max:20', 'regex:/^[A-Za-z0-9ÄÖÜäöü._-]+$/u', $unique]] : []),
             'tooltip' => ['nullable', 'string', 'max:200'], 'color' => ['nullable', Rule::in(self::COLORS)], 'is_active' => ['required', 'boolean'],
             ...match ($catalog) {
-                'funktionen' => ['name' => ['required', 'string', 'max:120'], 'description' => ['nullable', 'string', 'max:500'], 'function_group' => ['required', 'string', 'max:80'], 'superior_code' => ['nullable', $function, Rule::notIn([$entry?->getAttribute('code')])], 'is_external' => ['required', 'boolean']],
+                'funktionen' => ['name' => ['required', 'string', 'max:120'], 'description' => ['nullable', 'string', 'max:500'], 'function_group' => ['required', 'string', 'max:80'], 'superior_code' => ['nullable', $function, Rule::notIn([$entry?->getAttribute('code')])], 'is_external' => ['required', 'boolean'], 'mailbox' => ['nullable', 'email', 'max:254', 'prohibited_if:is_external,true,1']],
                 'eskalation' => ['deadline_type' => ['required', 'in:statutory,internal,recommendation'], 'level' => ['required', 'integer', 'between:1,9'], 'offset_days' => ['required', 'integer', 'between:-90,90'], 'recipient' => ['required', 'in:responsible,superior,management,function'], 'recipient_function' => ['nullable', 'required_if:recipient,function', $function], 'text' => ['required', 'string', 'max:200']],
                 default => ['name' => ['required', 'string', 'max:120'], 'description' => ['nullable', 'string', 'max:500']],
             },
