@@ -27,6 +27,7 @@ final class Dictionary
                 'password' => ['Passwort als Hash', DataClass::Secret],
                 'role' => ['Rolle in der Software', DataClass::Internal],
                 'functions' => ['Organisatorische Funktionen', DataClass::Personal, 'Bestimmen die Zuständigkeit in Abläufen'],
+                'sites' => ['Schulhäuser (Kürzel)', DataClass::Personal, 'Leer: alle. Begrenzen, welche Abläufe das Konto sieht'],
                 'two_factor_secret' => ['Schlüssel des zweiten Faktors, verschlüsselt', DataClass::Secret],
                 'two_factor_recovery_codes' => ['Wiederherstellungscodes als Hash, verschlüsselt', DataClass::Secret],
                 'two_factor_confirmed_at' => ['Zweiter Faktor bestätigt am', DataClass::Internal],
@@ -53,7 +54,7 @@ final class Dictionary
         ],
         'catalog_entries' => [
             'kind' => TableKind::Organization,
-            'about' => ['Katalogeinträge', 'Kompetenzen, Zeitpunkte, Intervalle, Perioden und Aufgabenbereiche', 'Auswahllisten der Einstellungen'],
+            'about' => ['Katalogeinträge', 'Kompetenzen, Aufgabenbereiche und Schulhäuser', 'Auswahllisten der Einstellungen'],
             'columns' => [
                 'tooltip' => ['Kurzhinweis', DataClass::Internal],
                 'color' => ['Farbe (Farbton der Oberfläche)', DataClass::Internal],
@@ -205,6 +206,7 @@ final class Dictionary
             'kind' => TableKind::Organization,
             'about' => ['Abläufe', 'Laufende und abgeschlossene Abläufe', 'Steuerung und Nachweis'],
             'columns' => [
+                'site_code' => ['Schulhaus (Kürzel)', DataClass::Internal, 'Leer: ganze Schule'],
                 'number' => ['Nummer', DataClass::Internal],
                 'template_id' => ['Vorlage', DataClass::Internal],
                 'template_code' => ['Vorlage (Kürzel)', DataClass::Internal],

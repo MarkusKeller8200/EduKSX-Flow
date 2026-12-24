@@ -59,6 +59,9 @@ export default function TaskTable({
                             <span className="block text-sm">
                                 <TextLink href={`/ablaeufe/${task.run.id}`}>
                                     {task.run.subject} · {task.run.title}
+                                    {task.run.site_name
+                                        ? ` · ${task.run.site_name}`
+                                        : ''}
                                 </TextLink>
                             </span>
                             <span className="mt-1 flex flex-wrap gap-1">

@@ -155,7 +155,7 @@
                     "Abläufe"
                 ],
                 "summary": "Abläufe auflisten",
-                "description": "Nur Abläufe, an denen die aktive Funktion beteiligt ist; Schulverwaltung und Schulleitung sehen alle.",
+                "description": "Nur Abläufe, an denen die aktive Funktion beteiligt ist; Schulverwaltung und Schulleitung sehen alle. Konten mit zugeteilten Schulhäusern sehen nur diese und Abläufe der ganzen Schule.",
                 "security": [
                     {
                         "session": []
@@ -249,6 +249,13 @@
                                     },
                                     "confirm_duplicate": {
                                         "type": "boolean"
+                                    },
+                                    "site": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "description": "Kürzel des Schulhauses; leer = ganze Schule. Pflicht für Konten mit mehreren zugeteilten Schulhäusern."
                                     }
                                 }
                             }
@@ -956,6 +963,124 @@
                                         "type": "object",
                                         "additionalProperties": true,
                                         "description": "Startwerte nach Vorlage"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Run"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "headers": {
+                            "ETag": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "description": "Bearbeitungsstand, für If-Match"
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/E409"
+                    },
+                    "412": {
+                        "$ref": "#/components/responses/E412"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "428": {
+                        "$ref": "#/components/responses/E428"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/runs/{run}/site": {
+            "post": {
+                "operationId": "changeRunSite",
+                "tags": [
+                    "Eingriffe"
+                ],
+                "summary": "Schulhaus ändern",
+                "description": "Schulhaus eines laufenden Ablaufs ändern, samt Unterprozessen. Verlangt eine Begründung.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "runs.write",
+                "parameters": [
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "01a2a56d-cc6d-7f53-b3b2-68c4768d4c07"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ETag des gelesenen Stands",
+                        "example": "\"3\""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500,
+                                        "description": "Begründung, steht im Journal"
+                                    },
+                                    "site": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "description": "Kürzel; leer = ganze Schule"
                                     }
                                 }
                             }
@@ -3090,7 +3215,8 @@
                     "started_on",
                     "steps_done",
                     "steps_total",
-                    "overdue"
+                    "overdue",
+                    "site"
                 ],
                 "properties": {
                     "id": {
@@ -3124,6 +3250,20 @@
                             "completed",
                             "cancelled"
                         ]
+                    },
+                    "site": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Kürzel des Schulhauses; null = ganze Schule"
+                    },
+                    "site_name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "null, solange die Organisation keine Schulhäuser führt"
                     },
                     "reference_label": {
                         "type": "string"
@@ -3362,6 +3502,12 @@
                                     },
                                     "subject": {
                                         "type": "string"
+                                    },
+                                    "site_name": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
                                     }
                                 }
                             }
@@ -3763,7 +3909,8 @@
                     "due_on",
                     "deadline_type",
                     "function",
-                    "status"
+                    "status",
+                    "site"
                 ],
                 "properties": {
                     "id": {
@@ -3776,6 +3923,13 @@
                     },
                     "run_number": {
                         "type": "string"
+                    },
+                    "site": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Kürzel des Schulhauses; null = ganze Schule"
                     },
                     "template_title": {
                         "type": "string"

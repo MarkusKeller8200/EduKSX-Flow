@@ -31,7 +31,7 @@ final class PersonExport
 
         return [
             'name' => $name, 'created_at' => now()->toIso8601String(), 'runs' => $runs,
-            'accounts' => array_values(User::query()->where('organization_id', Organization::id())->get()->filter(fn (User $u): bool => $this->contains($u->name, $name))->map(fn (User $u): array => ['name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'functions' => $u->functions, 'last_login_on' => $u->last_login_on, 'passkeys' => Passkeys::count($u->id)])->all()),
+            'accounts' => array_values(User::query()->where('organization_id', Organization::id())->get()->filter(fn (User $u): bool => $this->contains($u->name, $name))->map(fn (User $u): array => ['name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'functions' => $u->functions, 'sites' => $u->sites, 'last_login_on' => $u->last_login_on, 'passkeys' => Passkeys::count($u->id)])->all()),
         ];
     }
 
@@ -56,7 +56,7 @@ final class PersonExport
         $id = $state->run->id;
 
         return [
-            ...$state->run->only(['number', 'title', 'reference_date_label', 'reference_on', 'status', 'started_on', 'completed_on', 'cancelled_on', 'cancel_reason', 'context']),
+            ...$state->run->only(['number', 'title', 'reference_date_label', 'reference_on', 'site_code', 'status', 'started_on', 'completed_on', 'cancelled_on', 'cancel_reason', 'context']),
             'steps' => array_values($state->steps->map(fn (RunStep $s): array => $s->only(['title', 'role_code', 'status', 'parameters', 'result', 'remark', 'done_on', 'done_by']))->all()),
             'journal' => JournalEntry::query()->where('run_id', $id)->orderBy('id')->get(['day', 'actor_label', 'text', 'reason'])->toArray(),
             'calls' => OperationCall::query()->where('run_id', $id)->orderBy('id')->get(['day', 'title', 'operation_key', 'parameters', 'status', 'response'])->toArray(),

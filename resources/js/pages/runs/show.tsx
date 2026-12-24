@@ -35,10 +35,12 @@ import StepActions from '@/components/step-actions';
 import TextLink from '@/components/text-link';
 import AppLayout from '@/layouts/app-layout';
 import { day, offset } from '@/lib/format';
+import { siteField } from '@/lib/site-field';
 import { startField } from '@/lib/start-field';
 import type {
     FlowFunction,
     RunSummary,
+    SiteChoice,
     Step,
     TemplateField,
 } from '@/types/flow';
@@ -79,6 +81,7 @@ export default function ShowRun({
     calls,
     functions,
     addable,
+    sites,
 }: {
     run: Run;
     steps: Step[];
@@ -86,6 +89,7 @@ export default function ShowRun({
     calls: Call[];
     functions: FlowFunction[];
     addable: { value: string; label: string }[];
+    sites: SiteChoice;
 }) {
     const [form, setForm] = useState<FormSpec | null>(null);
     const titles = new Map(steps.map((s) => [s.code, s.title]));
@@ -194,6 +198,22 @@ export default function ShowRun({
                         >
                             Stichtag verschieben
                         </Button>
+                        {sites.options.length > 0 ? (
+                            <Button
+                                variant="outline"
+                                onClick={() =>
+                                    act(
+                                        'site',
+                                        'Schulhaus ändern',
+                                        'Ändern',
+                                        [siteField(sites)],
+                                        { initial: { site: run.site ?? '' } },
+                                    )
+                                }
+                            >
+                                Schulhaus ändern
+                            </Button>
+                        ) : null}
                         <Button
                             variant="outline"
                             onClick={() =>
@@ -288,6 +308,14 @@ export default function ShowRun({
                                         .map((c) => functionName(c, functions))
                                         .join(', '),
                                 },
+                                ...(run.site_name
+                                    ? [
+                                          {
+                                              label: 'Schulhaus',
+                                              value: run.site_name,
+                                          },
+                                      ]
+                                    : []),
                                 ...(run.trigger
                                     ? [
                                           {

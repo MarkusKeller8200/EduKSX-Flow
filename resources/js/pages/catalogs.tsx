@@ -44,13 +44,20 @@ type Entry = {
     text: string | null;
 };
 type FunctionName = { code: string; name: string; group: string };
-type Catalog = 'kompetenzen' | 'funktionen' | 'aufgabenbereiche' | 'eskalation';
+type Catalog =
+    | 'kompetenzen'
+    | 'funktionen'
+    | 'aufgabenbereiche'
+    | 'schulhaeuser'
+    | 'eskalation';
 
 const DESCRIPTIONS: Record<Catalog, string> = {
     kompetenzen: 'Kürzel, die im Funktionendiagramm gelten.',
     funktionen:
         'Funktionen der Organisation. Abläufe sprechen immer Funktionen an, nie einzelne Personen.',
     aufgabenbereiche: 'Gliederung der Aufgaben im Funktionendiagramm.',
+    schulhaeuser:
+        'Standorte der Schule. Konten mit Schulhaus sehen nur dessen Abläufe und jene der ganzen Schule. Die Zuteilung steht unter «Konten».',
     eskalation:
         'Wer wann einen Hinweis erhält, wenn eine Frist naht oder verstreicht. Je Fristart gelten eigene Stufen.',
 };

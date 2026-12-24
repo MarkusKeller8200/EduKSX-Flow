@@ -122,10 +122,22 @@ verlangt eine Begründung und steht im **Journal** des Ablaufs.
 
 ### 3.7 Einstellungen und Funktionendiagramm
 
-Kataloge für Kompetenzen, Funktionen, Aufgabenbereiche und Eskalation, je mit Kürzel, Bezeichnung, Beschreibung, Tooltip, Farbe und
+Kataloge für Kompetenzen, Funktionen, Aufgabenbereiche, Schulhäuser und Eskalation, je mit Kürzel, Bezeichnung, Beschreibung, Tooltip, Farbe und
 «Aktiv». Verwendete Einträge lassen sich nur deaktivieren. Zeitpunkte, Intervalle und Perioden gehören mit dem Kalender zu
 `planner`. Das Funktionendiagramm trägt je Zuweisung Merkmale (Betragsgrenze, Instanz, Vier-Augen, delegierbar …), die Flow bei
 Genehmigungen nutzt.
+
+**Schulhäuser** sind ein weiterer Katalog, solange EduKSX-Organization sie nicht führt (E26):
+
+- Ein Ablauf gehört zu einem Schulhaus oder zur ganzen Schule. Unterprozesse und Folgeabläufe übernehmen das Schulhaus.
+- Ein Konto ist keinem, einem oder mehreren Schulhäusern zugeteilt. Ohne Zuteilung gilt es für alle. Mit Zuteilung sieht und
+  bearbeitet es nur Abläufe seiner Schulhäuser und jene der ganzen Schule, auch bei Mitteilungen, Protokollen und in der API.
+- Die Zuteilung kommt zur Funktion hinzu und ersetzt sie nicht. Vorlagen und Funktionen gelten für die ganze Schule.
+- Wer zugeteilt ist, startet Abläufe nur für seine Schulhäuser.
+- Prozessverantwortliche ändern das Schulhaus eines laufenden Ablaufs mit Begründung.
+- Ein Modul-Ereignis nennt das Schulhaus im Feld `schulhaus` mit dem Kürzel. Fehlt es oder ist es unbekannt, gilt der Ablauf
+  für die ganze Schule.
+- Ohne erfasste Schulhäuser ändert sich an der Oberfläche nichts.
 
 ### 3.8 Rechtsgrundlagen aus EduKSX-Codex
 
@@ -171,6 +183,7 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | E23 | Merkblätter von Behörden | in Codex, Klasse C (Codex-Entscheid 22.11.2026) | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E24 | Gemeindeeigene Erlasse | über die kommunale Sammlung in Codex | BESCHLOSSEN 10.12.2026 | Erledigt 🟢 |
 | E25 | Ort des Jahreskalenders | in `planner`: Termine, Ferien, Zeitregeln und Ansichten. Flow nutzt sie als Auslöser und Frist und zeigt sie an | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
+| E26 | Schulhäuser | in Flow, bis EduKSX-Organization sie führt; Zuteilung je Konto, Schulhaus je Ablauf | BESCHLOSSEN 24.12.2026 | Im Test |
 
 ## 5. Abgleich mit EduKSX-Architektur
 
@@ -223,6 +236,7 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | FLW-F-40 | Abgleich mit EduKSX-Codex: neue Fassung eines verwendeten Erlasses macht den Review der betroffenen Vorlagen fällig (nicht doppelt); Prüfauftrag an die Prozessverantwortlichen. | SOLL | Abgleich mit EduKSX-Codex | Im Test |
 | FLW-F-31 | Einstellungen: Kataloge Kompetenzen, Funktionen (gruppiert), Aufgabenbereiche und Eskalation mit Kürzel, Bezeichnung, Beschreibung, Tooltip, Farbe, Aktiv; verwendete Einträge nur deaktivieren. Funktionendiagramm später in EduKSX-Organization (E15). | SOLL | Einstellungen | Im Test |
 | FLW-F-30 | Auslöseprotokoll mit Quelle, Vorlage, Ergebnis (gestartet, doppelt, ohne Ablauf). | SOLL | Auslöser | Im Test |
+| FLW-F-42 | Schulhäuser: Katalog, Zuteilung der Konten, Schulhaus je Ablauf; zugeteilte Konten sehen und bearbeiten nur Abläufe ihrer Schulhäuser und der ganzen Schule. | SOLL | Schulhäuser | Im Test |
 | FLW-F-41 | Fristen offener Schritte an `planner` liefern, damit sie im Kalender erscheinen (nur für berechtigte Rollen). | SOLL | Kalender (E25) | Im Test |
 
 ### 6.2 Nicht fachlich
@@ -372,7 +386,8 @@ Gemeinsame Prüfpunkte aller Module:
 | Vikariate und Schulsozialarbeit als eigene Vorlagen? Vikariate bestehen (kantonal, kommunal). Schulsozialarbeit nur als Funktion beim Ein- und Austritt von Personal, keine Fälle von Lernenden | BESCHLOSSEN 24.12.2026 | Im Test |
 | Teilaufgaben eines Termins als eigene Ablaufschritte führen? Nein, sie bleiben in EduKSX-Planner; braucht es Zuständigkeit und Fristen, startet der Termin eine Vorlage | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | Gehört das Aufrufprotokoll zum Personaldossier (digitale Aktenführung ab 2029)? | ZU PRÜFEN | Offen |
-| Organisationseinheiten und Funktionspostfächer | OFFEN | Offen |
+| Braucht Flow Organisationseinheiten? Ja, Schulhäuser (3.7, E26) | BESCHLOSSEN 24.12.2026 | Im Test |
+| Funktionspostfächer für Mitteilungen per E-Mail | OFFEN | Offen |
 | Kennzahlen (Stufe 4) erst mit Personalvertretung und Datenschutz | OFFEN | Offen |
 
 ## 10. Quellen
@@ -395,6 +410,7 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 ## 11. Verlauf
 
 - 2026-12-24: Fünf Fragen aus Abschnitt 9 per Kachel entschieden; «Schulsozialarbeit» als Funktion umgesetzt (Im Test).
+- 2026-12-24: Schulhäuser per Kachel beschlossen und umgesetzt (3.7, E26, Im Test).
 - 2026-12-24: E4, E9 und E10 per Kachel entschieden; Schrittart «Formular» und «Angaben berichtigen» umgesetzt (Im Test).
 - 2026-12-24: Anmeldung mit Passkey umgesetzt (AN13, noch ohne Pflicht), Nachweise zu den Prüfpunkten in Abschnitt 8. Dabei
   behoben: Schreibsperre bei gleichzeitigen Läufen, ein fehlerhafter Ablauf hielt alle auf, Konten liessen sich nicht löschen,

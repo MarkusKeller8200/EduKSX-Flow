@@ -32,6 +32,13 @@ export type FlowFunction = {
     color: ValueColor | null;
 };
 
+/** Schulhäuser, die das Konto einem Ablauf geben kann */
+export type SiteChoice = {
+    options: { code: string; name: string }[];
+    required: boolean;
+    default: string;
+};
+
 export type RunSummary = {
     id: string;
     number: string;
@@ -40,6 +47,9 @@ export type RunSummary = {
     template: string;
     subject: string;
     status: RunStatus;
+    site: string | null;
+    /** null, solange die Organisation keine Schulhäuser führt */
+    site_name: string | null;
     reference_label: string;
     reference_on: string;
     started_on: string;
@@ -127,7 +137,13 @@ export type Step = {
 };
 
 export type Task = Step & {
-    run: { id: string; number: string; title: string; subject: string };
+    run: {
+        id: string;
+        number: string;
+        title: string;
+        subject: string;
+        site_name: string | null;
+    };
 };
 
 export type TemplateField = {

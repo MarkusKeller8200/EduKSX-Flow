@@ -23,6 +23,7 @@ Startet der neue Stand nicht, läuft danach wieder der vorherige.
 
 Ohne Script, zum Beispiel unter Linux: `cd docker && docker compose up -d --build`, danach
 `docker exec -it -u www-data eduksx-flow php artisan flow:konto-anlegen name@schule.example --rolle=admin --funktionen=SV,SL,ICT`.
+Mit `--schulhaeuser=NORD` gilt das Konto nur für dieses Schulhaus.
 
 ## Einstellungen in `docker/.env`
 

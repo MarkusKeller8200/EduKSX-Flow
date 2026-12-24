@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { buttonClasses, SearchField } from '@eduksx/ui';
+import { buttonClasses, NativeSelect, SearchField } from '@eduksx/ui';
 import { useState } from 'react';
 import { Nothing } from '@/components/data-list';
 import RunTable from '@/components/run-table';
@@ -18,8 +18,14 @@ export default function Runs({
 }) {
     const { auth } = usePage<SharedProps>().props;
     const [query, setQuery] = useState('');
-    const shown = runs.filter((r) =>
-        matches(query, r.subject, r.title, r.number),
+    const [site, setSite] = useState('');
+    const sites = [...new Set(runs.map((r) => r.site_name ?? ''))]
+        .filter((name) => name !== '')
+        .sort((a, b) => a.localeCompare(b, 'de-CH'));
+    const shown = runs.filter(
+        (r) =>
+            matches(query, r.subject, r.title, r.number) &&
+            (site === '' || r.site_name === site),
     );
 
     return (
@@ -50,20 +56,37 @@ export default function Runs({
                         },
                     ]}
                 />
-                <SearchField
-                    aria-label="Abläufe filtern"
-                    placeholder="Bezeichnung oder Nummer"
-                    value={query}
-                    onValueChange={setQuery}
-                />
+                <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+                    {sites.length > 1 ? (
+                        <div className="shrink-0">
+                            <NativeSelect
+                                aria-label="Schulhaus"
+                                className="w-auto"
+                                value={site}
+                                onChange={(e) => setSite(e.target.value)}
+                            >
+                                <option value="">Alle Schulhäuser</option>
+                                {sites.map((name) => (
+                                    <option key={name}>{name}</option>
+                                ))}
+                            </NativeSelect>
+                        </div>
+                    ) : null}
+                    <SearchField
+                        aria-label="Abläufe filtern"
+                        placeholder="Bezeichnung oder Nummer"
+                        value={query}
+                        onValueChange={setQuery}
+                    />
+                </div>
             </div>
             {shown.length > 0 ? (
                 <RunTable runs={shown} />
             ) : (
                 <Nothing
                     title={
-                        query
-                            ? 'Kein Ablauf passt zur Eingabe'
+                        query || site
+                            ? 'Kein Ablauf passt zur Auswahl'
                             : ended
                               ? 'Noch kein Ablauf beendet'
                               : 'Es läuft kein Ablauf'

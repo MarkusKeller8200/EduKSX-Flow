@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Access\Permissions;
+use App\Access\Sites;
 use App\Actions\RunCommands;
 use App\Engine\Interventions;
 use App\Engine\RunPreview;
@@ -28,7 +29,7 @@ use Inertia\Response;
 
 class RunController extends Controller
 {
-    public function __construct(private readonly RunQuery $query, private readonly RunView $view, private readonly TemplateCatalog $catalog, private readonly RunCommands $commands, private readonly Permissions $permissions) {}
+    public function __construct(private readonly RunQuery $query, private readonly RunView $view, private readonly TemplateCatalog $catalog, private readonly RunCommands $commands, private readonly Permissions $permissions, private readonly Sites $sites) {}
 
     public function index(Request $request): Response
     {
@@ -55,6 +56,7 @@ class RunController extends Controller
                 'parent' => $parent === null ? null : ['id' => $parent->id, 'number' => $parent->number, 'title' => $parent->title],
                 'can_intervene' => $state->isActive() && $this->permissions->mayIntervene($model),
             ],
+            'sites' => $this->sites->choice(),
             'steps' => array_values($state->steps->map(fn (RunStep $s): array => $this->view->step($state, $s))->all()),
             'journal' => JournalEntry::query()->where('run_id', $model->id)->orderByDesc('id')->get(['id', 'day', 'actor_label', 'entry_type', 'text', 'reason'])->toArray(),
             'calls' => OperationCall::query()->where('run_id', $model->id)->orderByDesc('id')->get(['id', 'day', 'title', 'operation_key', 'parameters', 'status', 'response'])->toArray(),
@@ -74,7 +76,7 @@ class RunController extends Controller
             'templates' => array_values($this->catalog->released()->map(fn (ReleasedTemplate $t): array => ['code' => $t->code, 'title' => $t->title, 'group' => $t->group, 'description' => $t->description, 'steps' => count($t->steps())])->all()),
             'template' => $template === null ? null : [
                 'code' => $template->code, 'title' => $template->title, 'version' => $template->version, 'description' => $template->description, 'fields' => $template->fields(),
-                'defaults' => [...$template->defaults(), ...($planner === null ? [] : ['person' => $planner->title.' '.Dates::display($planner->occurs_on), 'stichtag' => $planner->occurs_on])],
+                'sites' => $this->sites->choice(), 'defaults' => [...$template->defaults(), ...($planner === null ? [] : ['person' => $planner->title.' '.Dates::display($planner->occurs_on), 'stichtag' => $planner->occurs_on])],
                 'dates' => $this->linkedDates($template),
             ],
         ]);
@@ -93,7 +95,7 @@ class RunController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $template = $this->released($request->string('template')->toString());
-        $run = $this->commands->start($template, StartInput::validate($template, $request->array('context')), $request->boolean('confirm_duplicate'));
+        $run = $this->commands->start($template, StartInput::validate($template, $request->array('context')), $request->boolean('confirm_duplicate'), $request->input('site'));
 
         return redirect()->route('runs.show', $run->id)->with('status', "Ablauf {$run->number} gestartet.");
     }
@@ -103,7 +105,7 @@ class RunController extends Controller
         $this->commands->run($this->query->find($run)->run, $action, $request->all());
 
         return back()->with('status', match ($action) {
-            'pause' => 'Der Ablauf ist pausiert.', 'resume' => 'Der Ablauf läuft weiter.', 'cancel' => 'Der Ablauf ist abgebrochen.', 'reference-date' => 'Der Stichtag ist verschoben, die Fristen sind neu berechnet.', 'context' => 'Die Angaben sind berichtigt. Sie gelten für die offenen Schritte.', default => 'Der Schritt ist eingefügt.',
+            'pause' => 'Der Ablauf ist pausiert.', 'resume' => 'Der Ablauf läuft weiter.', 'cancel' => 'Der Ablauf ist abgebrochen.', 'reference-date' => 'Der Stichtag ist verschoben, die Fristen sind neu berechnet.', 'context' => 'Die Angaben sind berichtigt. Sie gelten für die offenen Schritte.', 'site' => 'Das Schulhaus ist geändert.', default => 'Der Schritt ist eingefügt.',
         });
     }
 

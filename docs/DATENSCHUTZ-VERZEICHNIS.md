@@ -39,6 +39,7 @@ Verweise öffnen fremde Seiten erst auf Klick.
 
 - Anmeldung mit Passkey oder mit Passwort und zweitem Faktor für alle; heikle Aktionen verlangen eine erneute Bestätigung.
 - Rechte je Rolle und je Funktion; Aufgaben und Abläufe sieht nur, wer beteiligt ist, dazu Schulverwaltung und Schulleitung.
+  Einem Schulhaus zugeteilte Konten sehen nur dessen Abläufe und jene der ganzen Schule.
 - Trennung der Organisationen in jeder Abfrage, mit Test über zwei Organisationen.
 - Protokolle ohne Feldwerte: Das Zugriffsprotokoll enthält weder Abfragen noch Referrer, Datenbankfehler keine Werte.
 - Auskunft an eine Person nur mit Recht, Bestätigung und Geschäftsnummer; protokolliert wird die Zahl der Treffer, nicht der Name.

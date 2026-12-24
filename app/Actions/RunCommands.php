@@ -4,6 +4,7 @@ namespace App\Actions;
 
 use App\Access\ActiveFunction;
 use App\Access\Permissions;
+use App\Access\Sites;
 use App\Engine\ActingAs;
 use App\Engine\Directory;
 use App\Engine\Engine;
@@ -26,7 +27,7 @@ use Illuminate\Validation\ValidationException;
 /** Befehle an Abläufe und Schritte, gemeinsam für Oberfläche und API: Berechtigung, Angaben prüfen, Motor laufen lassen. */
 final class RunCommands
 {
-    public const RUN_ACTIONS = ['pause', 'resume', 'cancel', 'reference-date', 'context', 'steps'];
+    public const RUN_ACTIONS = ['pause', 'resume', 'cancel', 'reference-date', 'context', 'site', 'steps'];
 
     public const STEP_ACTIONS = ['completion', 'trigger', 'confirmation', 'retry', 'delegation', 'revoke-delegation', 'skip', 'role', 'reopen'];
 
@@ -37,20 +38,22 @@ final class RunCommands
         private readonly Permissions $permissions,
         private readonly ActiveFunction $function,
         private readonly Directory $directory,
+        private readonly Sites $sites,
     ) {}
 
     /** @param  array<string, mixed>  $context */
-    public function start(ReleasedTemplate $template, array $context, bool $evenIfDuplicate = false): Run
+    public function start(ReleasedTemplate $template, array $context, bool $evenIfDuplicate = false, mixed $site = null): Run
     {
         $this->permissions->authorize('runs.start');
+        $site = $this->sites->check($site);
 
-        return $this->engine->apply(function () use ($template, $context, $evenIfDuplicate): Run {
+        return $this->engine->apply(function () use ($template, $context, $evenIfDuplicate, $site): Run {
             $key = RunStarter::startKey($template->code, $context);
             $existing = $this->starter->existing($key);
             if ($existing !== null && ! $evenIfDuplicate) {
                 throw new EngineError("Für diese Bezeichnung und diesen Stichtag gibt es schon den Ablauf {$existing->number}. Bitte bestätigen, wenn Sie trotzdem einen weiteren starten wollen.");
             }
-            $run = $this->starter->create($template, $context)->run;
+            $run = $this->starter->create($template, $context, ['site_code' => $site])->run;
             $this->starter->remember($key, $run);
             $this->starter->journal($run, $this->function->actingAs());
 
@@ -79,12 +82,14 @@ final class RunCommands
         $reason = $data['reason'];
         $by = $this->function->actingAs();
         $context = $action === 'context' ? (array) $input['context'] : [];
+        $site = $action === 'site' ? $this->sites->check($input['site'] ?? null) : null;
         $this->change($run, fn (RunState $state): mixed => match ($action) {
             'pause' => $this->interventions->pause($state, $reason, $by),
             'resume' => $this->interventions->resume($state, $reason, $by),
             'cancel' => $this->interventions->cancel($state, $reason, $by),
             'reference-date' => $this->interventions->moveReferenceDate($state, $data['reference_on'], $reason, $by),
             'context' => $this->correct($state, $context, $reason, $by),
+            'site' => $this->interventions->changeSite($state, $site, $reason, $by),
             'steps' => $this->interventions->addStep($state, ['title' => $data['title'], 'type' => $data['type'], 'role' => $data['role'], 'due_on' => $data['due_on'], 'after' => ($data['after'] ?? '') === '' ? null : $data['after']], $reason, $by),
             default => throw new EngineError('Diesen Eingriff gibt es nicht.'),
         });

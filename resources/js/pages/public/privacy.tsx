@@ -35,8 +35,8 @@ export default function Privacy({ operator, retention }: PublicProps) {
                         Entscheide, Bemerkungen und wer was wann erledigt hat.
                     </li>
                     <li>
-                        <strong>Konten:</strong> Name, E-Mail, Rolle, Funktionen
-                        und Tag der letzten Anmeldung.
+                        <strong>Konten:</strong> Name, E-Mail, Rolle,
+                        Funktionen, Schulhäuser und Tag der letzten Anmeldung.
                     </li>
                     <li>
                         <strong>Passkeys:</strong> Bezeichnung, öffentlicher
@@ -58,8 +58,10 @@ export default function Privacy({ operator, retention }: PublicProps) {
             <InfoSection title="Wer sieht was">
                 <p>
                     Jede Funktion sieht nur Abläufe, an denen sie beteiligt ist.
-                    Prozessverantwortliche sehen ihre Abläufe ganz. Die
-                    Administration sieht Zahlen, keine Inhalte.
+                    Ist ein Konto Schulhäusern zugeteilt, sieht es nur deren
+                    Abläufe und jene der ganzen Schule. Prozessverantwortliche
+                    sehen ihre Abläufe ganz. Die Administration sieht Zahlen,
+                    keine Inhalte.
                 </p>
             </InfoSection>
             <InfoSection title="Weitergabe">

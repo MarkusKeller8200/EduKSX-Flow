@@ -20,25 +20,29 @@ final class Accounts
 {
     /**
      * @param  list<string>  $functions
+     * @param  list<string>  $sites  Schulhäuser; leer = alle
      * @return array{user: User, password: string}
      */
-    public function create(string $name, string $email, string $role, array $functions): array
+    public function create(string $name, string $email, string $role, array $functions, array $sites = []): array
     {
         $password = $this->password();
-        $user = User::query()->create(['organization_id' => Organization::id(), 'name' => $name, 'email' => Str::lower(trim($email)), 'password' => $password, 'role' => $role, 'functions' => $functions]);
+        $user = User::query()->create(['organization_id' => Organization::id(), 'name' => $name, 'email' => Str::lower(trim($email)), 'password' => $password, 'role' => $role, 'functions' => $functions, 'sites' => self::orAll($sites)]);
         $this->log('account.created', $user, ['role' => $role]);
 
         return ['user' => $user, 'password' => $password];
     }
 
-    /** @param  list<string>  $functions */
-    public function update(User $user, string $name, string $role, array $functions): void
+    /**
+     * @param  list<string>  $functions
+     * @param  list<string>  $sites  Schulhäuser; leer = alle
+     */
+    public function update(User $user, string $name, string $role, array $functions, array $sites): void
     {
         if ($user->role === 'admin' && $role !== 'admin') {
             $this->keepAdministrator($user);
         }
         $previous = $user->role;
-        $user->fill(['name' => $name, 'role' => $role, 'functions' => $functions])->save();
+        $user->fill(['name' => $name, 'role' => $role, 'functions' => $functions, 'sites' => self::orAll($sites)])->save();
         $this->log('roles.changed', $user, ['from' => $previous, 'to' => $role]);
     }
 
@@ -92,6 +96,15 @@ final class Accounts
             SecurityLog::forget($user->id);
         });
         SecurityLog::step('account.deleted', null, 'ok', $user->organization_id, [], null, Auth::id() === null ? null : new Actor('user', (string) Auth::id()));
+    }
+
+    /**
+     * @param  list<string>  $sites
+     * @return list<string>|null
+     */
+    private static function orAll(array $sites): ?array
+    {
+        return $sites === [] ? null : $sites;
     }
 
     private function keepAdministrator(User $user): void

@@ -27,8 +27,9 @@ import TextLink from '@/components/text-link';
 import AppLayout from '@/layouts/app-layout';
 import { day } from '@/lib/format';
 import { postJson } from '@/lib/post-json';
+import { siteField } from '@/lib/site-field';
 import { startField } from '@/lib/start-field';
-import type { DeadlineType, TemplateField } from '@/types/flow';
+import type { DeadlineType, SiteChoice, TemplateField } from '@/types/flow';
 
 type Choice = {
     code: string;
@@ -43,6 +44,7 @@ type Selected = {
     version: number;
     description: string | null;
     fields: TemplateField[];
+    sites: SiteChoice;
     defaults: Record<string, Value>;
     dates: { id: string; title: string; occurs_on: string }[];
 };
@@ -137,10 +139,12 @@ function StartForm({ template }: { template: Selected }) {
     const form = useForm<{
         template: string;
         context: Record<string, Value>;
+        site: string;
         confirm_duplicate: boolean;
     }>({
         template: template.code,
         context: template.defaults,
+        site: template.sites.default,
         confirm_duplicate: false,
     });
     const errors = form.errors as Record<string, string | undefined>;
@@ -195,6 +199,17 @@ function StartForm({ template }: { template: Selected }) {
                                     }
                                 />
                             ))}
+                            {template.sites.options.length > 0 ||
+                            template.sites.required ? (
+                                <FormControl
+                                    field={siteField(template.sites)}
+                                    value={form.data.site}
+                                    error={errors.site}
+                                    onChange={(value) =>
+                                        form.setData('site', String(value))
+                                    }
+                                />
+                            ) : null}
                         </div>
                         {template.dates.length > 0 ? (
                             <p className="text-sm text-muted-foreground">

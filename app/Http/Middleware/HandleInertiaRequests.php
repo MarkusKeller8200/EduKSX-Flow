@@ -5,8 +5,8 @@ namespace App\Http\Middleware;
 use App\Access\ActiveFunction;
 use App\Access\Permissions;
 use App\Engine\Directory;
-use App\Models\Notice;
 use App\Models\User;
+use App\Presentation\RunQuery;
 use App\Support\Appearance;
 use App\Support\AppVersion;
 use App\Support\Today;
@@ -66,7 +66,7 @@ class HandleInertiaRequests extends Middleware
             'function' => $code === null ? null : ['code' => $code, 'name' => $directory->name($code)],
             'passkeys' => Passkeys::count($user->id),
             'functions' => array_map(fn (string $c): array => ['code' => $c, 'name' => $directory->name($c)], $function->available()),
-            'notices' => $code === null ? 0 : Notice::query()->where('function_code', $code)->where('day', '>=', now()->subDays(7)->toDateString())->count(),
+            'notices' => $code === null ? 0 : app(RunQuery::class)->notices($code)->where('day', '>=', now()->subDays(7)->toDateString())->count(),
         ];
     }
 

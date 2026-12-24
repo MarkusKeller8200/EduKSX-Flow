@@ -150,6 +150,14 @@
         "ability": null
     },
     {
+        "id": "sites",
+        "path": "/einstellungen/schulhaeuser",
+        "label": "Schulhäuser",
+        "group": "Organisation",
+        "icon": "School",
+        "ability": null
+    },
+    {
         "id": "escalation",
         "path": "/einstellungen/eskalation",
         "label": "Eskalation",

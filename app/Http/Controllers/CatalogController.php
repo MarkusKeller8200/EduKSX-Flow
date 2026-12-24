@@ -9,6 +9,7 @@ use App\Models\EscalationRule;
 use App\Models\FlowFunction;
 use App\Models\FlowModel;
 use App\Models\ResponsibilityTask;
+use App\Models\Run;
 use App\Models\RunStep;
 use App\Models\Substitution;
 use App\Models\Template;
@@ -24,7 +25,7 @@ use Inertia\Response;
 /** Kataloge der Einstellungen (FLW-F-31): verwendete Einträge lassen sich nur deaktivieren, das Kürzel bleibt fest. */
 class CatalogController extends Controller
 {
-    public const CATALOGS = ['kompetenzen' => 'Kompetenzen', 'funktionen' => 'Funktionen', 'aufgabenbereiche' => 'Aufgabenbereiche', 'eskalation' => 'Eskalation'];
+    public const CATALOGS = ['kompetenzen' => 'Kompetenzen', 'funktionen' => 'Funktionen', 'aufgabenbereiche' => 'Aufgabenbereiche', 'schulhaeuser' => 'Schulhäuser', 'eskalation' => 'Eskalation'];
 
     /** Farbtöne der Oberfläche (VALUE_COLORS in @eduksx/ui) */
     public const COLORS = ['brand', 'slate', 'sky', 'cyan', 'teal', 'emerald', 'amber', 'orange', 'rose', 'violet', 'indigo'];
@@ -89,7 +90,7 @@ class CatalogController extends Controller
 
     private function key(string $catalog): string
     {
-        return ['kompetenzen' => 'competence', 'aufgabenbereiche' => 'task_area'][$catalog];
+        return ['kompetenzen' => 'competence', 'aufgabenbereiche' => 'task_area', 'schulhaeuser' => 'site'][$catalog];
     }
 
     /** @return list<string> Kürzel, auf die etwas verweist */
@@ -103,6 +104,9 @@ class CatalogController extends Controller
             preg_match_all('/[A-Z]+/', $tasks->flatMap(fn (ResponsibilityTask $t): array => array_column($t->assignments, 'competence'))->implode(' '), $matches);
 
             return array_values(array_unique($matches[0]));
+        }
+        if ($catalog === 'schulhaeuser') {
+            return array_values(array_unique([...Run::query()->whereNotNull('site_code')->distinct()->pluck('site_code')->all(), ...User::query()->get()->flatMap(fn (User $u): array => $u->sites ?? [])->all()]));
         }
         if ($catalog === 'eskalation') {
             return [];
