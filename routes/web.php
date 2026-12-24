@@ -80,6 +80,7 @@ Route::middleware(['auth', 'two-factor'])->group(function (): void {
         Route::get('/ablaeufe/neu/{code?}', [RunController::class, 'create'])->name('runs.create');
         Route::post('/ablaeufe/neu/{code}/vorschau', [RunController::class, 'preview'])->middleware('throttle:120,1')->name('runs.preview');
         Route::post('/ablaeufe', [RunController::class, 'store'])->name('runs.store');
+        Route::post('/ablaeufe/sammelstart', [RunController::class, 'storeMany'])->name('runs.store-many');
         Route::post('/ablaeufe/{run}/{action}', [RunController::class, 'intervene'])->whereUuid('run')->whereIn('action', RunCommands::RUN_ACTIONS)->name('runs.intervene');
         Route::post('/ablaeufe/{run}/schritte/{step}/{action}', [RunController::class, 'step'])->whereUuid('run')->whereIn('action', RunCommands::STEP_ACTIONS)->name('runs.step');
         Route::post('/testtag', [SessionController::class, 'day'])->name('test-day');

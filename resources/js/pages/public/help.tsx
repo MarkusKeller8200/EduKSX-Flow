@@ -48,6 +48,11 @@ export default function Help() {
                         wann sie fällig werden, dann starten.
                     </li>
                 </ol>
+                <p>
+                    Dieselbe Vorlage für mehrere Personen: «Weiteren Ablauf
+                    hinzufügen». Jeder Eintrag wird ein eigener Ablauf. Fehlt
+                    irgendwo eine Angabe, startet noch keiner.
+                </p>
                 <Picture
                     name="starten"
                     alt="Formular «Ablauf starten» mit Vorschau der Schritte"

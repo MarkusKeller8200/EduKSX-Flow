@@ -10,6 +10,7 @@ import {
     Checkbox,
     Combobox,
     Field,
+    NativeSelect,
     Table,
     TableBody,
     TableCell,
@@ -18,7 +19,7 @@ import {
     TableRow,
 } from '@eduksx/ui';
 import type { BadgeVariant } from '@eduksx/ui';
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { DueOn } from '@/components/badges';
 import { Section } from '@/components/data-list';
 import { FormControl } from '@/components/form-dialog';
@@ -47,6 +48,7 @@ type Selected = {
     sites: SiteChoice;
     defaults: Record<string, Value>;
     dates: { id: string; title: string; occurs_on: string }[];
+    max_entries: number;
 };
 type Preview = {
     steps: {
@@ -135,38 +137,79 @@ function TemplateGroups({ templates }: { templates: Choice[] }) {
     ));
 }
 
+type Entry = {
+    id: number;
+    context: Record<string, Value>;
+    confirm_duplicate: boolean;
+};
+
 function StartForm({ template }: { template: Selected }) {
-    const form = useForm<{
-        template: string;
-        context: Record<string, Value>;
-        site: string;
-        confirm_duplicate: boolean;
-    }>({
-        template: template.code,
-        context: template.defaults,
+    const form = useForm<{ entries: Entry[]; site: string }>({
+        entries: [
+            { id: 1, context: template.defaults, confirm_duplicate: false },
+        ],
         site: template.sites.default,
-        confirm_duplicate: false,
     });
     const errors = form.errors as Record<string, string | undefined>;
-    const { context } = form.data;
-    const [preview, setPreview] = useState<Preview | null>(null);
-
-    // Vorschau kurz nach der letzten Eingabe; eine ältere Antwort überschreibt keine neuere
-    useEffect(() => {
-        let current = true;
-        const timer = setTimeout(() => {
-            void postJson<Preview>(`/ablaeufe/neu/${template.code}/vorschau`, {
-                context,
-            }).then((result) => {
-                if (current && result.ok) setPreview(result.data);
-            });
-        }, 300);
-
-        return () => {
-            current = false;
-            clearTimeout(timer);
-        };
-    }, [template.code, context]);
+    const { entries } = form.data;
+    const several = entries.length > 1;
+    const [previews, setPreviews] = useState<Record<number, Preview>>({});
+    const [shownId, setShownId] = useState(1);
+    const shown = entries.find((e) => e.id === shownId) ?? entries[0];
+    const nameOf = (entry: Entry) =>
+        String(entry.context.person || '') ||
+        `Eintrag ${entries.indexOf(entry) + 1}`;
+    const change = (id: number, part: Partial<Entry>) =>
+        form.setData(
+            'entries',
+            entries.map((e) => (e.id === id ? { ...e, ...part } : e)),
+        );
+    // Reihenfolge und Fehler gehören zusammen: nach dem Entfernen stimmen die Nummern der Fehler nicht mehr
+    const remove = (id: number) => {
+        form.clearErrors();
+        form.setData(
+            'entries',
+            entries.filter((e) => e.id !== id),
+        );
+    };
+    // Die übrigen Angaben sind bei mehreren Personen meist gleich
+    const add = () => {
+        const last = entries[entries.length - 1];
+        const id = Math.max(...entries.map((e) => e.id)) + 1;
+        form.setData('entries', [
+            ...entries,
+            {
+                id,
+                context: { ...last.context, person: '' },
+                confirm_duplicate: false,
+            },
+        ]);
+        setShownId(id);
+    };
+    const submit = () => {
+        form.transform((data) =>
+            several
+                ? {
+                      template: template.code,
+                      site: data.site,
+                      entries: data.entries.map(
+                          ({ context, confirm_duplicate }) => ({
+                              context,
+                              confirm_duplicate,
+                          }),
+                      ),
+                  }
+                : {
+                      template: template.code,
+                      site: data.site,
+                      context: data.entries[0].context,
+                      confirm_duplicate: data.entries[0].confirm_duplicate,
+                  },
+        );
+        form.post(several ? '/ablaeufe/sammelstart' : '/ablaeufe', {
+            preserveScroll: true,
+        });
+    };
 
     return (
         <>
@@ -181,26 +224,60 @@ function StartForm({ template }: { template: Selected }) {
                         className="flex flex-col gap-4"
                         onSubmit={(e) => {
                             e.preventDefault();
-                            form.post('/ablaeufe', { preserveScroll: true });
+                            submit();
                         }}
                     >
-                        <div className="grid gap-4 sm:grid-cols-2">
-                            {template.fields.map((f) => (
-                                <FormControl
-                                    key={f.key}
-                                    field={startField(f)}
-                                    value={context[f.key]}
-                                    error={errors[f.key]}
-                                    onChange={(value) =>
-                                        form.setData('context', {
-                                            ...context,
-                                            [f.key]: value,
-                                        })
-                                    }
-                                />
-                            ))}
-                            {template.sites.options.length > 0 ||
-                            template.sites.required ? (
+                        {errors.entries ? (
+                            <Alert variant="destructive" announce>
+                                {errors.entries}
+                            </Alert>
+                        ) : null}
+                        {entries.map((entry, index) => (
+                            <EntryFields
+                                key={entry.id}
+                                template={template}
+                                entry={entry}
+                                title={
+                                    several ? `Eintrag ${index + 1}` : undefined
+                                }
+                                preview={previews[entry.id]}
+                                errorOf={(key) =>
+                                    errors[
+                                        several
+                                            ? `entries.${index}.${key}`
+                                            : key
+                                    ]
+                                }
+                                onPreview={(preview) =>
+                                    setPreviews((all) => ({
+                                        ...all,
+                                        [entry.id]: preview,
+                                    }))
+                                }
+                                onChange={(part) => {
+                                    change(entry.id, part);
+                                    setShownId(entry.id);
+                                }}
+                                onRemove={
+                                    several ? () => remove(entry.id) : undefined
+                                }
+                            />
+                        ))}
+                        {entries.length < template.max_entries ? (
+                            <div>
+                                <Button variant="outline" onClick={add}>
+                                    Weiteren Ablauf hinzufügen
+                                </Button>
+                                <p className="mt-1 text-sm text-muted-foreground">
+                                    Startet dieselbe Vorlage für mehrere
+                                    Personen oder Geschäfte. Die übrigen Angaben
+                                    werden übernommen.
+                                </p>
+                            </div>
+                        ) : null}
+                        {template.sites.options.length > 0 ||
+                        template.sites.required ? (
+                            <div className="grid gap-4 sm:grid-cols-2">
                                 <FormControl
                                     field={siteField(template.sites)}
                                     value={form.data.site}
@@ -209,8 +286,8 @@ function StartForm({ template }: { template: Selected }) {
                                         form.setData('site', String(value))
                                     }
                                 />
-                            ) : null}
-                        </div>
+                            </div>
+                        ) : null}
                         {template.dates.length > 0 ? (
                             <p className="text-sm text-muted-foreground">
                                 Termine aus EduKSX-Planner:{' '}
@@ -226,48 +303,19 @@ function StartForm({ template }: { template: Selected }) {
                                 ))}
                             </p>
                         ) : null}
-                        {preview?.late ? (
-                            <Alert variant="warning">
-                                Einzelne Fristen liegen schon in der
-                                Vergangenheit. Diese Schritte sind ab Start
-                                überfällig.
-                            </Alert>
-                        ) : null}
-                        {preview?.duplicate ? (
-                            <Alert
-                                variant="warning"
-                                title="Diesen Ablauf gibt es schon"
-                            >
-                                Gleiche Bezeichnung und gleicher Stichtag wie{' '}
-                                <TextLink
-                                    href={`/ablaeufe/${preview.duplicate.id}`}
-                                >
-                                    {preview.duplicate.number}
-                                </TextLink>
-                                .
-                                <Checkbox
-                                    className="mt-2"
-                                    label="Trotzdem einen weiteren starten"
-                                    checked={form.data.confirm_duplicate}
-                                    onChange={(e) =>
-                                        form.setData(
-                                            'confirm_duplicate',
-                                            e.target.checked,
-                                        )
-                                    }
-                                />
-                            </Alert>
-                        ) : null}
                         <div className="flex flex-wrap gap-2">
                             <Button
                                 type="submit"
                                 loading={form.processing}
-                                disabled={
-                                    preview?.duplicate != null &&
-                                    !form.data.confirm_duplicate
-                                }
+                                disabled={entries.some(
+                                    (e) =>
+                                        previews[e.id]?.duplicate != null &&
+                                        !e.confirm_duplicate,
+                                )}
                             >
-                                Ablauf starten
+                                {several
+                                    ? `${entries.length} Abläufe starten`
+                                    : 'Ablauf starten'}
                             </Button>
                             <Link
                                 href="/ablaeufe/neu"
@@ -281,12 +329,142 @@ function StartForm({ template }: { template: Selected }) {
                     </form>
                 </CardContent>
             </Card>
-            {preview ? (
+            {previews[shown.id] ? (
                 <Section title="Vorschau">
-                    <PreviewTable steps={preview.steps} />
+                    {several ? (
+                        <Field label="Vorschau für" className="max-w-xl">
+                            <NativeSelect
+                                value={String(shown.id)}
+                                onChange={(e) =>
+                                    setShownId(Number(e.target.value))
+                                }
+                            >
+                                {entries.map((e) => (
+                                    <option key={e.id} value={String(e.id)}>
+                                        {nameOf(e)}
+                                    </option>
+                                ))}
+                            </NativeSelect>
+                        </Field>
+                    ) : null}
+                    <PreviewTable steps={previews[shown.id].steps} />
                 </Section>
             ) : null}
         </>
+    );
+}
+
+/** Angaben zu einem Ablauf mit den Hinweisen aus seiner Vorschau. */
+function EntryFields({
+    template,
+    entry,
+    title,
+    preview,
+    errorOf,
+    onPreview,
+    onChange,
+    onRemove,
+}: {
+    template: Selected;
+    entry: Entry;
+    title?: string;
+    preview: Preview | undefined;
+    errorOf: (key: string) => string | undefined;
+    onPreview: (preview: Preview) => void;
+    onChange: (part: Partial<Entry>) => void;
+    onRemove?: () => void;
+}) {
+    const { context } = entry;
+    const received = useEffectEvent(onPreview);
+    const box = useRef<HTMLFieldSetElement>(null);
+
+    // Ein neuer Eintrag beginnt beim Namen
+    useEffect(() => {
+        if (entry.id > 1) box.current?.querySelector('input')?.focus();
+    }, [entry.id]);
+
+    // Vorschau kurz nach der letzten Eingabe; eine ältere Antwort überschreibt keine neuere
+    useEffect(() => {
+        let current = true;
+        const timer = setTimeout(() => {
+            void postJson<Preview>(`/ablaeufe/neu/${template.code}/vorschau`, {
+                context,
+            }).then((result) => {
+                if (current && result.ok && result.data) received(result.data);
+            });
+        }, 300);
+
+        return () => {
+            current = false;
+            clearTimeout(timer);
+        };
+    }, [template.code, context]);
+
+    const content = (
+        <>
+            <div className="grid items-start gap-4 sm:grid-cols-2">
+                {template.fields.map((f) => (
+                    <FormControl
+                        key={f.key}
+                        field={startField(f)}
+                        value={context[f.key]}
+                        error={errorOf(f.key)}
+                        onChange={(value) =>
+                            onChange({
+                                context: { ...context, [f.key]: value },
+                                // eine Bestätigung gilt nur für die Angaben, zu denen sie gegeben wurde
+                                confirm_duplicate: false,
+                            })
+                        }
+                    />
+                ))}
+            </div>
+            {preview?.late ? (
+                <Alert variant="warning">
+                    Einzelne Fristen liegen schon in der Vergangenheit. Diese
+                    Schritte sind ab Start überfällig.
+                </Alert>
+            ) : null}
+            {preview?.duplicate ? (
+                <Alert variant="warning" title="Diesen Ablauf gibt es schon">
+                    Gleiche Bezeichnung und gleicher Stichtag wie{' '}
+                    <TextLink href={`/ablaeufe/${preview.duplicate.id}`}>
+                        {preview.duplicate.number}
+                    </TextLink>
+                    .
+                    <Checkbox
+                        className="mt-2"
+                        label="Trotzdem einen weiteren starten"
+                        checked={entry.confirm_duplicate}
+                        onChange={(e) =>
+                            onChange({ confirm_duplicate: e.target.checked })
+                        }
+                    />
+                </Alert>
+            ) : null}
+        </>
+    );
+
+    return title ? (
+        <fieldset
+            ref={box}
+            className="flex flex-col gap-4 rounded-lg border border-border p-4"
+        >
+            <legend className="px-1 font-medium">{title}</legend>
+            {content}
+            <div>
+                <Button
+                    size="sm"
+                    variant="outline"
+                    aria-label={`${title} entfernen`}
+                    onClick={onRemove}
+                >
+                    Entfernen
+                </Button>
+            </div>
+        </fieldset>
+    ) : (
+        content
     );
 }
 

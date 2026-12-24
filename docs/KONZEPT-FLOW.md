@@ -74,6 +74,10 @@ Eine Vorlage kann Auslöser haben; ausgelöst werden nur **freigegebene** Vorlag
 Modul-Ereignisse werden auf der Seite «Auslöser» simuliert. **Doppelte Starts** (gleiche Vorlage, gleiche
 Bezeichnung, gleicher Stichtag) werden nicht gestartet, sondern im Auslöseprotokoll vermerkt.
 
+**Sammelstart** (E11): Von Hand startet dieselbe Vorlage für bis zu 30 Personen oder Geschäfte auf einmal. Jeder Eintrag hat
+eigene Angaben und wird ein eigener Ablauf; das Schulhaus gilt für alle. Fehlt eine Angabe oder gibt es einen Ablauf schon,
+startet keiner. Einen vorhandenen Ablauf bestätigt man je Eintrag. Die API startet weiterhin einzeln.
+
 ### 3.3 Fristen und Eskalation
 
 - Jede Frist ist **gesetzlich**, **intern** (Vorgabe) oder **Empfehlung**. Gesetzliche Fristen brauchen eine Quelle mit
@@ -132,6 +136,16 @@ Kataloge für Kompetenzen, Funktionen, Aufgabenbereiche, Schulhäuser und Eskala
 `planner`. Das Funktionendiagramm trägt je Zuweisung Merkmale (Betragsgrenze, Instanz, Vier-Augen, delegierbar …), die Flow bei
 Genehmigungen nutzt.
 
+**Auffälligkeiten** im Funktionendiagramm (E18) stehen als Hinweis bei der Aufgabe und sperren nichts. Es zählen nur aktive
+Funktionen und Zuweisungen, deren Befristung nicht abgelaufen ist:
+
+| Hinweis | Wann |
+|---|---|
+| Fehlender Entscheid | niemand hat `E` oder `G`, oder alle, die entscheiden, haben eine Betragsgrenze |
+| Fehlende Ausführung | niemand hat `V`, `A` oder `T` |
+| Konflikt | mehrere Funktionen entscheiden auf gleicher Instanz, ohne Betragsgrenze, Bedingung, Geltungsbereich, Gremium oder Klammer |
+| Funktionstrennung | eine Funktion vereint Entscheid, Ausführung oder Kontrolle, keine andere entscheidet oder kontrolliert (`E`, `G`, `F`, `Z`, `C`, `P`), und das Vier-Augen-Prinzip fehlt |
+
 **Schulhäuser** sind ein weiterer Katalog, solange EduKSX-Organization sie nicht führt (E26):
 
 - Ein Ablauf gehört zu einem Schulhaus oder zur ganzen Schule. Unterprozesse und Folgeabläufe übernehmen das Schulhaus.
@@ -173,14 +187,14 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | E8 | Version eines Unterprozesses | beim Start des Unterprozesses | EMPFOHLEN | Offen |
 | E9 | Kontext im laufenden Ablauf ändern | ja, mit Begründung, für offene Schritte | BESCHLOSSEN 24.12.2026 | Im Test |
 | E10 | Laufende Abläufe auf neue Version umstellen | nein, sie laufen nach ihrer Fassung fertig | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
-| E11 | Sammelstart für mehrere Personen | später | EMPFOHLEN | Offen |
+| E11 | Sammelstart für mehrere Personen | ja: ein Ablauf je Eintrag, alle oder keiner (3.2) | BESCHLOSSEN 24.12.2026 | Im Test |
 | E12 | Einstufung gesetzlicher Fristen | in der Vorlage, fachlich zu prüfen | ZU PRÜFEN | Offen |
 | E13 | Benachrichtigungen (E-Mail, Teams) | Hinweise ohne Namen an Funktionspostfächer in Flow (3.3), ausgeschaltet als Vorgabe; alles Weitere, auch Teams, als EduKSX-weiter Dienst | BESCHLOSSEN 24.12.2026 | Im Test |
 | E14 | Kompetenzmerkmale | Eigenschaft der Zuweisung im Funktionendiagramm | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E15 | Ort des Funktionendiagramms | eigenes Modul EduKSX-Organization (Funktionendiagramm, Organigramm, Stellenbeschreibungen); bis dahin in Flow. Name und Eintrag im Modulregister ZU PRÜFEN | BESCHLOSSEN 24.11.2026 | Offen |
 | E16 | Aufgabenbereiche | Aufgaben behalten ihre Nummer, gruppiert nach 23 Hauptbereichen; Zuordnung ZU PRÜFEN | BESCHLOSSEN 24.11.2026 | Offen |
 | E17 | Zeitpunkte und Intervalle steuern die Zeitregeln | ja; geht mit dem Kalender zu `planner` | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
-| E18 | Plausibilität des Funktionendiagramms (fehlender Entscheid, Konflikt, Funktionstrennung) | später | EMPFOHLEN | Offen |
+| E18 | Plausibilität des Funktionendiagramms (fehlender Entscheid, fehlende Ausführung, Konflikt, Funktionstrennung) | ja, als Hinweise, die nichts sperren (3.7) | BESCHLOSSEN 24.12.2026 | Im Test |
 | E19 | Periode und Intervall | getrennt mit Verknüpfung; geht mit dem Kalender zu `planner` | BESCHLOSSEN 10.12.2026 | Erledigt 🟢 |
 | E20 | Wer führt Erlasse und Fassungen? | Codex; Flow speichert Verweis, Stelle und geprüfte Fassung | BESCHLOSSEN 10.12.2026 | Erledigt 🟢 |
 | E21 | Wann wird ein Review fällig? | nur wenn der zitierte Paragraf geändert hat; ohne Stellenangabe bei jeder Fassung (ZU PRÜFEN) | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
@@ -243,6 +257,8 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | FLW-F-30 | Auslöseprotokoll mit Quelle, Vorlage, Ergebnis (gestartet, doppelt, ohne Ablauf). | SOLL | Auslöser | Im Test |
 | FLW-F-43 | Hinweise an Funktionspostfächer: höchstens eine E-Mail je Werktag und Funktion, nur Anzahl und Link; Vorgabe ausgeschaltet. | SOLL | Funktionen, Einstellungen | Im Test |
 | FLW-F-42 | Schulhäuser: Katalog, Zuteilung der Konten, Schulhaus je Ablauf; zugeteilte Konten sehen und bearbeiten nur Abläufe ihrer Schulhäuser und der ganzen Schule. | SOLL | Schulhäuser | Im Test |
+| FLW-F-44 | Sammelstart: eine Vorlage für bis zu 30 Einträge starten, ein Ablauf je Eintrag, alle oder keiner. | SOLL | Ablauf starten (E11) | Im Test |
+| FLW-F-45 | Funktionendiagramm: Hinweise bei fehlendem Entscheid, fehlender Ausführung, Konflikt und Funktionstrennung, mit Filter. | SOLL | Funktionendiagramm (E18) | Im Test |
 | FLW-F-41 | Fristen offener Schritte an `planner` liefern, damit sie im Kalender erscheinen (nur für berechtigte Rollen). | SOLL | Kalender (E25) | Im Test |
 
 ### 6.2 Nicht fachlich
@@ -415,6 +431,7 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 11. Verlauf
 
+- 2026-12-24: Sammelstart (E11) und Auffälligkeiten im Funktionendiagramm (E18) per Kachel beschlossen und umgesetzt (Im Test).
 - 2026-12-24: Fünf Fragen aus Abschnitt 9 per Kachel entschieden; «Schulsozialarbeit» als Funktion umgesetzt (Im Test).
 - 2026-12-24: Hinweise an Funktionspostfächer per Kachel beschlossen und umgesetzt (3.3, E13, Im Test).
 - 2026-12-24: Schulhäuser per Kachel beschlossen und umgesetzt (3.7, E26, Im Test).
