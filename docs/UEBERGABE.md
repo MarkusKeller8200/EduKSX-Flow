@@ -12,7 +12,7 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 
 **Stand Code und CI**
 
-- Das Modul kommt mit dem Pull Request vom Zweig `claude/project-thread-33tv1w` nach `main`.
+- Das Modul liegt seit 2026-12-24 auf `main` (Pull Request 23). Die Einstellungen des Repositorys sind gesetzt.
 - Noch kein Release. Das nächste nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check` (unter einer Minute). PostgreSQL, Image und Barrierefreiheit prüft `ci.yml`.
 
@@ -20,9 +20,8 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
-| #5 bis #22 | 0.1.0 bis 0.5.0 | `_2 in Arbeit`, nach dem Merge `_3 Beta-Test` | Funktionen des Moduls, Testliste je Issue |
+| #5 bis #22 | 0.1.0 bis 0.5.0 | `_3 Beta-Test` | Funktionen des Moduls, Testliste je Issue |
 | #3 | 0.1.0 – Grundgerüst | `triage` | Datenschutz-Folgenabschätzung prüfen lassen |
-| #4 | – | `triage` | Einstellungen des Repositorys, braucht `BLUEPRINT_ADMIN_TOKEN` |
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
