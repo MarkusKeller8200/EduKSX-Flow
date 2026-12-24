@@ -1,4 +1,4 @@
-import type { FooterLink } from '@eduksx/ui';
+import type { FooterLink, ModuleLink } from '@eduksx/ui';
 
 export type Rule =
     | 'runs.start'
@@ -45,6 +45,7 @@ export type SharedProps = {
     };
     appearance: { theme: string; themes: string[] };
     organization: string;
+    modules: ModuleLink[];
     errors: Record<string, string>;
     [key: string]: unknown;
 };

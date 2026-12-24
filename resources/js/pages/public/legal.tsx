@@ -52,6 +52,14 @@ export default function Legal({ repository, components }: PublicProps) {
                     </TextLink>
                 </p>
             </InfoSection>
+            <InfoSection id="daten" title="Daten">
+                <p>
+                    Flow gibt keine Daten zur Weiternutzung frei. Abläufe,
+                    Aufgaben und Protokolle gehören der Organisation, die diese
+                    Installation betreibt. Die mitgelieferten Vorlagen stehen
+                    unter der Lizenz der Software.
+                </p>
+            </InfoSection>
             <InfoSection title="Verwendete Software">
                 <Table scrollLabel="Verwendete Software">
                     <TableHeader>

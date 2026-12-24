@@ -64,7 +64,7 @@ async function check(name, scheme) {
 
 await page.goto(`${base}/anmelden`);
 await check('Anmelden', 'hell');
-await page.fill('input[type=email]', email);
+await page.fill('input[autocomplete=username]', email);
 await page.fill('input[type=password]', password);
 await page.click('button[type=submit]');
 await page.waitForURL('**/zwei-faktor');

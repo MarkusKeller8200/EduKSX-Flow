@@ -18,4 +18,6 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - API `flow` v1 mit OpenAPI, Vorgangsregister und Ereignissen an andere Module (#19)
 - Anmeldung mit lokalem Konto und zweitem Faktor, Administration, Auskunft an Personen, Löschung nach Frist (#6, #21)
 - Öffentliche Seiten mit Hilfe, Sitemap (#20)
+- Kopfzeile mit Vollbild, Ausrichtung der Seite und Wechsel zu anderen Modulen, Anmeldung mit den Bausteinen aus
+  `@eduksx/ui`, Hinweis zu den Daten unter «Rechtliches» (#5, #20)
 - Docker-Image «eduksx-flow» und Script `scripts\flow-aktualisieren.cmd` für Merge, Checkout und Ausrollen (#22)

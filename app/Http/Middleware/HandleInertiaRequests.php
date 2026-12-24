@@ -11,6 +11,7 @@ use App\Support\Appearance;
 use App\Support\AppVersion;
 use App\Support\Today;
 use Closure;
+use EduKSX\Core\Platform\ModuleList;
 use EduKSX\Core\Settings\Settings;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -46,6 +47,7 @@ class HandleInertiaRequests extends Middleware
             'flash' => ['status' => $request->hasSession() ? $request->session()->get('status') : null],
             'footer' => fn (): array => self::footer(),
             'appearance' => fn (): array => Appearance::current(),
+            'modules' => fn (): array => $user instanceof User ? array_map(fn (array $m): array => ['key' => $m['module'], ...array_diff_key($m, ['module' => true])], ModuleList::build()) : [],
             'organization' => fn (): string => $user instanceof User ? app(Settings::class)->string('operator.name') : '',
         ];
     }
@@ -78,6 +80,7 @@ class HandleInertiaRequests extends Middleware
             ['label' => 'Entwickler', 'href' => '/entwickler'],
             ['label' => 'API', 'href' => '/api/docs'],
             ['label' => 'Sitemap', 'href' => '/sitemap'],
+            ['label' => 'Keine offenen Daten', 'href' => '/rechtliches#daten'],
         ];
         foreach (['links.pages' => 'GitHub Pages', 'links.donate' => 'Spenden'] as $key => $label) {
             $href = $settings->string($key);
