@@ -55,6 +55,14 @@ function Get-Ausgabe([string]$Programm, [string[]]$Angaben) {
     return (@($text) -join "`n").Trim()
 }
 
+# Befehl der Anwendung im Container: Ausgabe zeigen, Protokollmeldungen weglassen
+function Invoke-Artisan([string[]]$Angaben) {
+    $alt = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { & docker exec -u www-data $Name php artisan @Angaben 2>$null | Out-Host } finally { $ErrorActionPreference = $alt }
+    return $LASTEXITCODE -eq 0
+}
+
 function Test-Programm([string]$Programm) { return $null -ne (Get-Command $Programm -ErrorAction SilentlyContinue) }
 
 function Read-Ja([string]$Frage) { return (Read-Host "$Frage [j/N]") -match '^\s*(j|ja)\s*$' }
@@ -167,6 +175,7 @@ function Update-Klon {
         Invoke-Programm 'git' @('checkout', '--quiet', '-b', $Zweig, '--track', "origin/$Zweig") "Der Zweig $Zweig lässt sich nicht auschecken."
     }
     Write-Host (Get-Ausgabe 'git' @('log', '-1', '--format=%h %s'))
+    if (-not (Test-Path 'docker/compose.yaml')) { throw "Auf $Zweig liegt noch kein Docker-Aufbau. Zuerst den Pull Request mit dem Modul mergen." }
 }
 
 function Test-PortFrei([int]$Port) {
@@ -223,11 +232,10 @@ function Initialize-Konto {
     $mail = (Read-Host 'E-Mail (leer = später)').Trim()
     if ($mail) {
         $anzeige = (Read-Host 'Name').Trim()
-        & docker exec -u www-data $Name php artisan flow:konto-anlegen $mail "--name=$anzeige" --rolle=admin --funktionen=SV,SL,ICT | Out-Host
-        if ($LASTEXITCODE -ne 0) { Write-Host 'Das Konto ist nicht angelegt. Das Script nochmals starten.' -ForegroundColor Yellow }
+        if (-not (Invoke-Artisan @('flow:konto-anlegen', $mail, "--name=$anzeige", '--rolle=admin', '--funktionen=SV,SL,ICT'))) { Write-Host 'Das Konto ist nicht angelegt. Das Script nochmals starten.' -ForegroundColor Yellow }
     }
     if (Read-Ja 'Beispielabläufe mit erfundenen Angaben anlegen?') {
-        & docker exec -u www-data $Name php artisan flow:demo | Out-Host
+        [void](Invoke-Artisan @('flow:demo'))
     }
 }
 
