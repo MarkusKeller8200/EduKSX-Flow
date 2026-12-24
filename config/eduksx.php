@@ -93,6 +93,16 @@ return [
     ],
 
     /*
+    | Prüfungen der Seite «System». Ohne «mail»: Flow versendet keine E-Mails (KONZEPT-FLOW, E13).
+    */
+    'system' => [
+        'checks' => ['app_key', 'debug', 'url', 'secure_cookies', 'database', 'storage', 'queue', 'health', 'backup', 'erasure', 'ident_reconciliation', 'platform_audit'],
+        'environment' => [],
+        'update_check' => (bool) env('EDUKSX_UPDATE_CHECK', false),
+        'update_repo' => env('EDUKSX_UPDATE_REPO'),
+    ],
+
+    /*
     | Suchmaschinen: nur öffentliche Seiten, nur in Produktion und nur, wenn die Administration es einschaltet.
     */
     'search_index' => [
