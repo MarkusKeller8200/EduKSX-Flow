@@ -48,17 +48,78 @@ final class RunCommands
         $site = $this->sites->check($site);
 
         return $this->engine->apply(function () use ($template, $context, $evenIfDuplicate, $site): Run {
-            $key = RunStarter::startKey($template->code, $context);
-            $existing = $this->starter->existing($key);
+            $existing = $this->starter->existing(RunStarter::startKey($template->code, $context));
             if ($existing !== null && ! $evenIfDuplicate) {
                 throw new EngineError("Für diese Bezeichnung und diesen Stichtag gibt es schon den Ablauf {$existing->number}. Bitte bestätigen, wenn Sie trotzdem einen weiteren starten wollen.");
             }
-            $run = $this->starter->create($template, $context, ['site_code' => $site])->run;
-            $this->starter->remember($key, $run);
-            $this->starter->journal($run, $this->function->actingAs());
 
-            return $run;
+            return $this->launch($template, $context, $site);
         });
+    }
+
+    /**
+     * Sammelstart (FLW-F-44): ein Ablauf je Eintrag, alle oder keiner. Fehler stehen beim Eintrag («entries.2.pensum»).
+     *
+     * @param  list<array{context: array<array-key, mixed>, confirm_duplicate: bool}>  $entries
+     * @return list<Run>
+     */
+    public function startMany(ReleasedTemplate $template, array $entries, mixed $site = null): array
+    {
+        $this->permissions->authorize('runs.start');
+        $site = $this->sites->check($site);
+        $contexts = $this->contexts($template, $entries);
+
+        return $this->engine->apply(function () use ($template, $entries, $contexts, $site): array {
+            $errors = [];
+            foreach ($contexts as $i => $context) {
+                $existing = $entries[$i]['confirm_duplicate'] ? null : $this->starter->existing(RunStarter::startKey($template->code, $context));
+                if ($existing !== null) {
+                    $errors["entries.{$i}.person"] = "Diesen Ablauf gibt es schon ({$existing->number}). Bitte bestätigen oder den Eintrag entfernen.";
+                }
+            }
+            if ($errors !== []) {
+                throw ValidationException::withMessages($errors);
+            }
+
+            return array_map(fn (array $context): Run => $this->launch($template, $context, $site), $contexts);
+        });
+    }
+
+    /**
+     * Angaben aller Einträge prüfen, damit alle Fehler auf einmal sichtbar sind.
+     *
+     * @param  list<array{context: array<array-key, mixed>, confirm_duplicate: bool}>  $entries
+     * @return list<array<string, mixed>>
+     */
+    private function contexts(ReleasedTemplate $template, array $entries): array
+    {
+        $contexts = $errors = $seen = [];
+        foreach ($entries as $i => $entry) {
+            try {
+                $contexts[] = $context = StartInput::validate($template, $entry['context']);
+                $key = RunStarter::startKey($template->code, $context);
+                if (isset($seen[$key])) {
+                    $errors["entries.{$i}.person"] = 'Dieser Eintrag steht schon weiter oben, mit gleichem Stichtag.';
+                }
+                $seen[$key] = true;
+            } catch (ValidationException $e) {
+                foreach ($e->errors() as $field => $messages) {
+                    $errors["entries.{$i}.{$field}"] = $messages;
+                }
+            }
+        }
+
+        return $errors === [] ? $contexts : throw ValidationException::withMessages($errors);
+    }
+
+    /** @param  array<string, mixed>  $context */
+    private function launch(ReleasedTemplate $template, array $context, ?string $site): Run
+    {
+        $run = $this->starter->create($template, $context, ['site_code' => $site])->run;
+        $this->starter->remember(RunStarter::startKey($template->code, $context), $run);
+        $this->starter->journal($run, $this->function->actingAs());
+
+        return $run;
     }
 
     /** @param  array<array-key, mixed>  $input */

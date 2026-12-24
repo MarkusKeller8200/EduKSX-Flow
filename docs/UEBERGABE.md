@@ -58,6 +58,7 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 - Entscheide zu Abschnitt 9; «Schulsozialarbeit» als Funktion (#35).
 - Schulhäuser: Konten und Abläufe zuordnen (#37).
 - Hinweise an Funktionspostfächer, ausgeschaltet bis ein Mailserver eingetragen ist (#39).
+- Sammelstart (E11, #41) und Auffälligkeiten im Funktionendiagramm (E18, #42).
 - Offen: Rest aus [KONZEPT-FLOW](KONZEPT-FLOW.md) Abschnitt 9; Prüfpunkte, die auf EduKSX-Planner,
   andere Module oder Fachpersonen warten (Abschnitt 8).
 - EduKSX-Core schreibt Passkey-Ereignisse ohne Organisation ins Sicherheitsprotokoll. Flow zeigt sie darum in einer eigenen
@@ -81,4 +82,5 @@ gehören zusätzlich in AGENTS.md.
   EduKSX-Planner.
 - Entscheid 2026-12-24: Flow führt Schulhäuser, bis EduKSX-Organization sie übernimmt (E26).
 - Entscheid 2026-12-24: E-Mail an Funktionspostfächer in Flow vorbereiten, ohne Namen (E13).
+- Entscheid 2026-12-24: Sammelstart (E11) und Prüfung des Funktionendiagramms als Hinweis (E18) umsetzen.
 - Entscheid 2026-12-24: Der Jahreskalender gehört zu EduKSX-Planner, nicht in Flow (E25).

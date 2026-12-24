@@ -29,6 +29,9 @@ use Inertia\Response;
 
 class RunController extends Controller
 {
+    /** Obergrenze je Sammelstart, damit der Motor andere Abläufe nicht lange aufhält */
+    private const MAX_ENTRIES = 30;
+
     public function __construct(private readonly RunQuery $query, private readonly RunView $view, private readonly TemplateCatalog $catalog, private readonly RunCommands $commands, private readonly Permissions $permissions, private readonly Sites $sites) {}
 
     public function index(Request $request): Response
@@ -77,7 +80,7 @@ class RunController extends Controller
             'template' => $template === null ? null : [
                 'code' => $template->code, 'title' => $template->title, 'version' => $template->version, 'description' => $template->description, 'fields' => $template->fields(),
                 'sites' => $this->sites->choice(), 'defaults' => [...$template->defaults(), ...($planner === null ? [] : ['person' => $planner->title.' '.Dates::display($planner->occurs_on), 'stichtag' => $planner->occurs_on])],
-                'dates' => $this->linkedDates($template),
+                'dates' => $this->linkedDates($template), 'max_entries' => self::MAX_ENTRIES,
             ],
         ]);
     }
@@ -98,6 +101,17 @@ class RunController extends Controller
         $run = $this->commands->start($template, StartInput::validate($template, $request->array('context')), $request->boolean('confirm_duplicate'), $request->input('site'));
 
         return redirect()->route('runs.show', $run->id)->with('status', "Ablauf {$run->number} gestartet.");
+    }
+
+    /** Sammelstart (FLW-F-44) */
+    public function storeMany(Request $request): RedirectResponse
+    {
+        $template = $this->released($request->string('template')->toString());
+        $request->validate(['entries' => ['required', 'list', 'max:'.self::MAX_ENTRIES], 'entries.*.context' => ['required', 'array']], ['entries.max' => 'Höchstens '.self::MAX_ENTRIES.' Abläufe auf einmal starten.']);
+        $entries = array_map(fn (array $entry): array => ['context' => $entry['context'], 'confirm_duplicate' => filter_var($entry['confirm_duplicate'] ?? false, FILTER_VALIDATE_BOOL)], array_values($request->array('entries')));
+        $numbers = array_column($this->commands->startMany($template, $entries, $request->input('site')), 'number');
+
+        return redirect()->route('runs.index')->with('status', count($numbers) === 1 ? "Ablauf {$numbers[0]} gestartet." : count($numbers)." Abläufe gestartet: {$numbers[0]} bis ".end($numbers).'.');
     }
 
     public function intervene(Request $request, string $run, string $action): RedirectResponse

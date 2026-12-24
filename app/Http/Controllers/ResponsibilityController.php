@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Access\Permissions;
 use App\Engine\Directory;
+use App\Engine\ResponsibilityChecker;
 use App\Models\CatalogEntry;
 use App\Models\ResponsibilityTask;
 use App\Models\Template;
@@ -15,17 +16,17 @@ use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** Funktionendiagramm (FLW-F-14): Kompetenz je Aufgabe und Funktion. */
+/** Funktionendiagramm (FLW-F-14, 45): Kompetenz je Aufgabe und Funktion, mit Hinweisen auf Auffälligkeiten. */
 class ResponsibilityController extends Controller
 {
     public function __construct(private readonly Permissions $permissions, private readonly Directory $directory) {}
 
-    public function index(TemplateView $view): Response
+    public function index(TemplateView $view, ResponsibilityChecker $checker): Response
     {
         $uses = $this->uses();
 
         return Inertia::render('responsibilities', [
-            'tasks' => ResponsibilityTask::query()->orderBy('number')->get()->map(fn (ResponsibilityTask $t): array => ['id' => $t->id, 'number' => $t->number, 'title' => $t->title, 'task_area' => $t->task_area, 'assignments' => (object) $t->assignments, 'lock_version' => $t->lock_version, 'uses' => $uses[$t->number] ?? []]),
+            'tasks' => ResponsibilityTask::query()->orderBy('number')->get()->map(fn (ResponsibilityTask $t): array => ['id' => $t->id, 'number' => $t->number, 'title' => $t->title, 'task_area' => $t->task_area, 'assignments' => (object) $t->assignments, 'lock_version' => $t->lock_version, 'uses' => $uses[$t->number] ?? [], 'findings' => $checker->check($t)]),
             'functions' => $view->functions(),
             'competences' => CatalogEntry::query()->where('catalog', 'competence')->orderBy('position')->get(['code', 'name', 'description', 'tooltip', 'color', 'is_active'])->toArray(),
             'areas' => CatalogEntry::query()->where('catalog', 'task_area')->orderBy('position')->get(['code', 'name'])->toArray(),

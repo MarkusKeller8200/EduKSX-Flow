@@ -105,7 +105,8 @@ final class Competence
         return is_array($assignment) ? $assignment : [];
     }
 
-    private static function level(mixed $competence): int
+    /** Instanz des Entscheids: «E2» = 2, ohne Zahl 1. */
+    public static function level(mixed $competence): int
     {
         return preg_match('/[EG](\d)/', Expression::text($competence), $m) === 1 ? (int) $m[1] : 1;
     }
