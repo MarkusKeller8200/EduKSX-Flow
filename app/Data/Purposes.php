@@ -17,7 +17,7 @@ final class Purposes
                 'subjects' => 'Mitarbeitende, Lernende, Geschäftspartner, soweit ein Ablauf sie betrifft; bearbeitende Personen',
                 'recipients' => 'Beteiligte Funktionen der Organisation; angebundene Module, soweit ein Schritt sie aufruft',
                 'retention' => 'Abgeschlossene und abgebrochene Abläufe nach Einstellung, Vorgabe 2 Jahre (flow:aufraeumen, täglich)',
-                'tables' => ['runs', 'run_steps', 'run_journal_entries', 'operation_calls', 'trigger_keys'],
+                'tables' => ['runs', 'run_steps', 'run_journal_entries', 'operation_calls', 'trigger_keys', 'outgoing_events'],
                 'operations' => ['runs.start', 'runs.confirm', 'runs.intervene', 'persons.export'],
             ],
             'notices' => [
@@ -47,7 +47,7 @@ final class Purposes
                 'subjects' => 'Mitarbeitende mit Konto',
                 'recipients' => 'Administration der Organisation',
                 'retention' => 'Konto bis zum Austritt; Sicherheitsprotokoll 1 Jahr',
-                'tables' => ['users'],
+                'tables' => ['users', 'service_accounts', 'service_account_tokens', 'service_account_audit'],
                 'operations' => ['users.manage', 'auth.login'],
             ],
         ]);

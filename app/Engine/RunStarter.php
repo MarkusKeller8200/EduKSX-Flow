@@ -81,6 +81,12 @@ final class RunStarter
         return "start|{$templateCode}|".hash('sha256', Expression::text($context['person'] ?? '')).'|'.Expression::text($context['stichtag'] ?? '');
     }
 
+    /** Start von Hand im Journal festhalten. */
+    public function journal(Run $run, ActingAs $by): void
+    {
+        $this->recorder->journal($run, 'start', "Von Hand gestartet (Version {$run->template_version}).", null, $by);
+    }
+
     public function remember(string $key, Run $run): void
     {
         DB::table((new TriggerKey)->getTable())->updateOrInsert(['organization_id' => Organization::id(), 'trigger_key' => $key], ['run_id' => $run->id]);

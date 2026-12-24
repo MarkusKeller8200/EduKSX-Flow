@@ -17,6 +17,15 @@ return [
     */
     'simulation' => (bool) env('FLOW_SIMULATION', env('APP_ENV') !== 'production'),
 
+    /*
+    | Ereignisse an andere Module: Empfänger als «modul=https://…/api/v1/platform-events», mit Komma getrennt, und der
+    | gemeinsame Schlüssel zum Signieren (mindestens 32 Zeichen). Leer = es geht nichts hinaus.
+    */
+    'events' => [
+        'targets' => env('FLOW_EVENT_TARGETS', ''),
+        'key' => env('FLOW_EVENT_KEY', ''),
+    ],
+
     'step_up_minutes' => 10,
 
     'footer' => [

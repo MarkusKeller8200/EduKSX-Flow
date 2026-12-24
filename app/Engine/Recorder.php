@@ -36,9 +36,9 @@ final class Recorder
     }
 
     /** @param  array<string, mixed>|null  $response */
-    public function call(Run $run, RunStep $step, string $status, ?array $response): void
+    public function call(Run $run, RunStep $step, string $status, ?array $response): OperationCall
     {
-        OperationCall::query()->create(['run_id' => $run->id, 'step_code' => $step->code, 'title' => $step->title, 'operation_key' => (string) $step->operation_key, 'parameters' => $step->parameters ?? [], 'status' => $status, 'response' => $response, 'day' => Today::date()]);
+        return OperationCall::query()->create(['run_id' => $run->id, 'step_code' => $step->code, 'title' => $step->title, 'operation_key' => (string) $step->operation_key, 'parameters' => $step->parameters ?? [], 'status' => $status, 'response' => $response, 'day' => Today::date()]);
     }
 
     public function trigger(string $source, ?string $templateCode, ?Run $run, string $outcome, string $text): void

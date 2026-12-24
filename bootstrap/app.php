@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Errors\NotFoundPage;
+use App\Http\Errors\ErrorPage;
+use App\Http\Errors\RefusedAction;
 use App\Http\Middleware\EnsureRecentTwoFactor;
 use App\Http\Middleware\EnsureTwoFactorConfirmed;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -31,7 +32,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontFlash(['code', 'password', 'context', 'reason', 'remark']);
         $exceptions->shouldRenderJsonWhen(fn (Request $request): bool => $request->is('api/*') || $request->expectsJson());
+        RefusedAction::register($exceptions);
         Problem::register($exceptions);
         $exceptions->report(DatabaseErrors::report(...));
-        $exceptions->respond(NotFoundPage::respond(...));
+        $exceptions->respond(ErrorPage::respond(...));
     })->create();

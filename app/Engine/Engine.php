@@ -4,6 +4,7 @@ namespace App\Engine;
 
 use App\Models\Run;
 use App\Models\RunStep;
+use App\Outbox\Outbox;
 use App\Support\Dates;
 use App\Support\Organization;
 use App\Support\Today;
@@ -32,6 +33,7 @@ final class Engine
         private readonly Competence $competence,
         private readonly OperationGateway $gateway,
         private readonly TemplateCatalog $catalog,
+        private readonly Outbox $outbox,
     ) {}
 
     /**
@@ -247,7 +249,8 @@ final class Engine
         $result = $this->gateway->call($state->run, $step, $operation);
         if ($result === null) {
             $step->status = 'running';
-            $this->recorder->call($state->run, $step, 'accepted', null);
+            $call = $this->recorder->call($state->run, $step, 'accepted', null);
+            $this->outbox->put('flow.operation.invoked', ['call_id' => $call->event_id, 'operation' => $operation->operation_key], $module?->module_key);
 
             return;
         }
@@ -270,6 +273,13 @@ final class Engine
         $step->result = $this->gateway->callback($state->run, $step, $operation, array_intersect_key($values, array_flip(array_map(Expression::text(...), $operation->results))));
         $this->recorder->call($state->run, $step, 'callback', $step->result);
         $this->complete($state, $step, $by->label);
+    }
+
+    /** Das andere Modul lehnt den Aufruf ab oder ist nicht erreichbar. */
+    public function reject(RunState $state, RunStep $step, string $message): void
+    {
+        $this->fail($state, $step, $message);
+        $this->recorder->notify(['ICT'], $state->run, "Aufruf «{$step->title}» für {$state->subject()} fehlgeschlagen.");
     }
 
     /** Fehlgeschlagenen Schritt erneut versuchen. */
@@ -473,6 +483,7 @@ final class Engine
                 default => (string) $rule->recipient_function,
             };
             $this->recorder->notify([$recipient], $state->run, "{$rule->text}: «{$step->title}» ({$state->subject()}, Frist ".Dates::display($state->dueOn($step)).", zuständig {$this->directory->name($step->role_code)}).");
+            $this->outbox->put('flow.step.escalated', ['run_id' => $state->run->id, 'step' => $step->code, 'level' => $rule->level]);
             if ($rule->level >= 3) {
                 $this->recorder->journal($state->run, 'escalation', "Stufe {$rule->level}, {$rule->text}: «{$step->title}» an {$this->directory->name($recipient)}.");
             }
@@ -485,6 +496,7 @@ final class Engine
         $run->status = 'completed';
         $run->completed_on = Today::date();
         $this->recorder->journal($run, 'completion', 'Ablauf abgeschlossen.');
+        $this->outbox->put('flow.run.completed', ['run_id' => $run->id, 'template' => $run->template_code]);
         $this->recorder->notify(RunStarter::INFORMED, $run, "Ablauf «{$run->title}» für {$state->subject()} abgeschlossen.");
         foreach ($this->catalog->withTrigger('run_completed') as [$template, $trigger]) {
             if (($trigger['template'] ?? null) !== $run->template_code) {

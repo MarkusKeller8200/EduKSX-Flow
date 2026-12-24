@@ -25,6 +25,8 @@
         <env name="EDUKSX_AUTH_LOCAL" value="true"/>
         <env name="FLOW_GATEWAY" value="simulated"/>
         <env name="FLOW_SIMULATION" value="true"/>
+        <env name="EDUKSX_EVENTS_KEYS" value="nur-fuer-tests-ein-schluessel-mit-genug-zeichen"/>
+        <env name="EDUKSX_EVENTS_SOURCES" value="https://ident.eduksx.example"/>
         <env name="EDUKSX_ORGANIZATION_ID" value="01937a00-0000-7000-8000-000000000001"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>

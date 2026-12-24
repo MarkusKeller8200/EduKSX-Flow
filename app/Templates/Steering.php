@@ -10,6 +10,7 @@ use App\Models\SourceChange;
 use App\Models\Template;
 use App\Models\TemplateReview;
 use App\Models\TemplateVersion;
+use App\Outbox\Outbox;
 use App\Support\BaseData;
 use App\Support\Dates;
 use App\Support\Today;
@@ -33,7 +34,7 @@ final class Steering
     /** So viele Tage vor dem Termin gilt ein Review als «bald fällig». */
     public const REVIEW_SOON_DAYS = 30;
 
-    public function __construct(private readonly TemplateChecker $checker, private readonly TemplateCatalog $catalog, private readonly Recorder $recorder) {}
+    public function __construct(private readonly TemplateChecker $checker, private readonly TemplateCatalog $catalog, private readonly Recorder $recorder, private readonly Outbox $outbox) {}
 
     public function create(string $title, string $group): Template
     {
@@ -195,6 +196,7 @@ final class Steering
                 $affected[] = $template->title;
                 $template->review_due_reason = $reason;
                 $template->save();
+                $this->outbox->put('flow.template.review_due', ['template' => $template->code, 'source' => $code]);
                 $this->recorder->notify(array_map(Expression::text(...), $template->content['process_owners'] ?? []), null, "{$reason}: Bitte «{$template->title}» prüfen.");
             }
 

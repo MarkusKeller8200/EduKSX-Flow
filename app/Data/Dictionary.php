@@ -340,6 +340,21 @@ final class Dictionary
                 'day' => ['Tag', DataClass::Internal],
             ],
         ],
+        'outgoing_events' => [
+            'kind' => TableKind::Helper,
+            'about' => ['Postausgang', 'Ereignisse an andere Module, nur Kennungen', 'Zustellung mit Wiederholung'],
+            'columns' => [
+                'event_id' => ['Kennung des Ereignisses', DataClass::Internal, 'Empfänger erkennen daran Wiederholungen'],
+                'target_module' => ['Empfänger', DataClass::Internal],
+                'type' => ['Art', DataClass::Internal],
+                'payload' => ['Angaben', DataClass::Internal, 'Nur Kennungen, keine Personendaten'],
+                'status' => ['Stand', DataClass::Internal],
+                'attempts' => ['Versuche', DataClass::Internal],
+                'next_attempt_at' => ['Nächster Versuch', DataClass::Internal],
+                'delivered_at' => ['Zugestellt am', DataClass::Internal],
+                'last_error' => ['Letzter Fehler', DataClass::Internal, 'Ohne Inhalte der Antwort'],
+            ],
+        ],
         'trigger_keys' => [
             'kind' => TableKind::Helper,
             'about' => ['Schlüssel gegen doppelten Start', 'Ein Eintrag je Auslöser und Ablauf', 'Schutz vor doppeltem Start'],

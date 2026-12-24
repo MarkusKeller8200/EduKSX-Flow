@@ -9,12 +9,15 @@ use App\Engine\Directory;
 use App\Engine\ManualGateway;
 use App\Engine\OperationGateway;
 use App\Engine\SimulatedGateway;
+use App\Listeners\ReceiveModuleEvent;
 use App\Models\User;
 use App\Support\FlowSettings;
 use App\Templates\TemplateCatalog;
 use EduKSX\Core\Access\Abilities;
+use EduKSX\Core\Events\PlatformEventReceived;
 use EduKSX\Core\Settings\Settings;
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
 
@@ -36,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Event::listen(PlatformEventReceived::class, ReceiveModuleEvent::class);
         Dictionary::register();
         Purposes::register();
         Abilities::registerGates(fn (mixed $user): array => $user instanceof User ? $user->roleNames() : []);

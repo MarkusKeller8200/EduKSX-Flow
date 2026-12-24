@@ -11,8 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 /**
- * Freundliche Seite «Seite nicht gefunden»: Statt der nackten Laravel-Seite zeigt ein 404 der Webseiten die
- * Inertia-Seite `fehler` mit Link und Weiterleitung zur Startseite. Der Statuscode bleibt 404.
+ * Freundliche Fehlerseite: Statt der nackten Laravel-Seite zeigen 403 und 404 der Webseiten die Inertia-Seite `fehler`
+ * mit Link zur Startseite. Der Statuscode bleibt.
  *
  * Nur mit Sitzung, also innerhalb der web-Gruppe (Route::fallback für unbekannte Adressen, abort(404) in Routen und
  * Middleware): Ohne Sitzung fehlen Anmeldestand und gemeinsame Angaben. Nur GET/HEAD: Ein Formular (Inertia-POST usw.) auf einen inzwischen gelöschten Datensatz soll nicht
@@ -20,11 +20,11 @@ use Throwable;
  * application/problem+json (Problem aus eduksx/core). Die Seite nennt die aufgerufene Adresse nicht im Text (kann
  * Codes oder Token enthalten).
  */
-final class NotFoundPage
+final class ErrorPage
 {
     public static function respond(Response $response, Throwable $e, Request $request): Response
     {
-        if ($response->getStatusCode() !== 404
+        if (! in_array($response->getStatusCode(), [403, 404], true)
             || ! $request->isMethod('GET') && ! $request->isMethod('HEAD')
             || ! $request->hasSession()
             || $request->is('api', 'api/*')
@@ -34,12 +34,12 @@ final class NotFoundPage
 
         try {
             return (new ExceptionResponse($e, $request, $response, app(Router::class), app(Kernel::class)))
-                ->render('fehler', ['status' => 404])
+                ->render('fehler', ['status' => $response->getStatusCode()])
                 ->usingMiddleware(HandleInertiaRequests::class)
                 ->withSharedData()
                 ->toResponse($request);
         } catch (Throwable) {
-            // Fehler beim Aufbau der Seite: lieber die schlichte 404-Seite als ein 500
+            // Fehler beim Aufbau der Seite: lieber die schlichte Seite als ein 500
             return $response;
         }
     }

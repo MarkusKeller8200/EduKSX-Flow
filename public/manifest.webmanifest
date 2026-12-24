@@ -1,7 +1,7 @@
 {
-    "name": "EduKSX-Registry",
-    "short_name": "Registry",
-    "description": "Übertritt, Schullaufbahn und Statistik der Lernenden",
+    "name": "EduKSX-Flow",
+    "short_name": "Flow",
+    "description": "Verwaltungsabläufe der Schule steuern und nachweisen",
     "lang": "de-CH",
     "start_url": "/",
     "scope": "/",
