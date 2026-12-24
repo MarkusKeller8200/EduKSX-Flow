@@ -50,7 +50,8 @@ class RunController extends Controller
         return Inertia::render('runs/show', [
             'run' => [
                 ...$this->view->summary($state), 'cancel_reason' => $model->cancel_reason, 'process_owners' => $model->process_owners,
-                'context' => $this->view->context($model, $template?->fields() ?? []),
+                'context' => $this->view->context($model, $state->fields()),
+                'fields' => $state->isActive() && $this->permissions->mayIntervene($model) ? $state->fields() : [], 'values' => $model->context,
                 'parent' => $parent === null ? null : ['id' => $parent->id, 'number' => $parent->number, 'title' => $parent->title],
                 'can_intervene' => $state->isActive() && $this->permissions->mayIntervene($model),
             ],
@@ -102,7 +103,7 @@ class RunController extends Controller
         $this->commands->run($this->query->find($run)->run, $action, $request->all());
 
         return back()->with('status', match ($action) {
-            'pause' => 'Der Ablauf ist pausiert.', 'resume' => 'Der Ablauf läuft weiter.', 'cancel' => 'Der Ablauf ist abgebrochen.', 'reference-date' => 'Der Stichtag ist verschoben, die Fristen sind neu berechnet.', default => 'Der Schritt ist eingefügt.',
+            'pause' => 'Der Ablauf ist pausiert.', 'resume' => 'Der Ablauf läuft weiter.', 'cancel' => 'Der Ablauf ist abgebrochen.', 'reference-date' => 'Der Stichtag ist verschoben, die Fristen sind neu berechnet.', 'context' => 'Die Angaben sind berichtigt. Sie gelten für die offenen Schritte.', default => 'Der Schritt ist eingefügt.',
         });
     }
 

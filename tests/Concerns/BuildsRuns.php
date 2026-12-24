@@ -27,10 +27,11 @@ trait BuildsRuns
     /**
      * @param  list<array<string, mixed>>  $steps
      * @param  list<array<string, mixed>>  $triggers
+     * @param  list<array<string, mixed>>  $fields  weitere Startfelder nebst Name und Stichtag
      */
-    private function template(string $code, array $steps, array $triggers = []): void
+    private function template(string $code, array $steps, array $triggers = [], array $fields = []): void
     {
-        $content = ['reference_date_label' => 'Stichtag', 'fields' => [['key' => 'person', 'label' => 'Name', 'type' => 'text', 'options' => [], 'required' => true]], 'steps' => $steps, 'triggers' => $triggers, 'process_owners' => []];
+        $content = ['reference_date_label' => 'Stichtag', 'fields' => [['key' => 'person', 'label' => 'Name', 'type' => 'text', 'options' => [], 'required' => true], ['key' => 'stichtag', 'label' => 'Stichtag', 'type' => 'date', 'options' => [], 'required' => true], ...$fields], 'steps' => $steps, 'triggers' => $triggers, 'process_owners' => []];
         $template = Template::query()->create(['code' => $code, 'version_number' => 1, 'title' => "Vorlage {$code}", 'template_group' => 'Test', 'status' => 'released', 'process_category' => 'support', 'protection_need' => 'normal', 'origin' => 'own', 'content' => $content]);
         TemplateVersion::query()->create(['template_id' => $template->id, 'version_number' => 1, 'title' => $template->title, 'released_at' => now(), 'change_reason' => 'Test', 'content' => $content]);
         app(TemplateCatalog::class)->flush();

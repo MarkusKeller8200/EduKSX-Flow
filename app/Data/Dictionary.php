@@ -240,6 +240,7 @@ final class Dictionary
                 'step_type' => ['Aufgabentyp', DataClass::Internal],
                 'deadline_type' => ['Fristart', DataClass::Internal],
                 'options' => ['Auswahl der Entscheidung', DataClass::Internal],
+                'form_fields' => ['Felder des Formulars', DataClass::Internal, 'Aus der Vorlage; die Eingaben stehen im Ergebnis'],
                 'operation_key' => ['Vorgang des Moduls', DataClass::Internal],
                 'parameter_template' => ['Angaben an das Modul, mit Platzhaltern', DataClass::Internal],
                 'parameters' => ['Angaben an das Modul, aufgelöst', DataClass::Personal],

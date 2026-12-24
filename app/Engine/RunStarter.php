@@ -62,7 +62,7 @@ final class RunStarter
         return [
             'code' => $step['code'], 'title' => $step['title'], 'role_code' => $step['role'], 'offset_days' => (int) $step['offset_days'],
             'predecessors' => $step['predecessors'] ?? [], 'informed' => $step['informed'] ?? [], 'step_type' => $step['type'], 'deadline_type' => $step['deadline_type'] ?? 'internal',
-            'options' => $step['options'] ?? [], 'operation_key' => $step['operation'] ?? null, 'parameter_template' => $step['parameters'] ?? [], 'is_automatic' => (bool) ($step['automatic'] ?? false),
+            'options' => $step['options'] ?? [], 'form_fields' => ($step['form_fields'] ?? []) === [] ? null : $step['form_fields'], 'operation_key' => $step['operation'] ?? null, 'parameter_template' => $step['parameters'] ?? [], 'is_automatic' => (bool) ($step['automatic'] ?? false),
             'condition' => $step['condition'] ?? null, 'responsibility_number' => $step['responsibility_number'] ?? null, 'source_text' => (string) ($step['source'] ?? ''),
             'sub_template_code' => $step['sub_template'] ?? null, 'sub_offset_days' => (int) ($step['sub_offset_days'] ?? 0),
             'approval_roles' => $step['approval_roles'] ?? [], 'approval_quorum' => $step['approval_quorum'] ?? null,

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import FormDialog, { functionOptions, REASON } from '@/components/form-dialog';
 import type { FormField, FormSpec } from '@/components/form-dialog';
 import { day } from '@/lib/format';
+import { startField } from '@/lib/start-field';
 import type { FlowFunction, Step } from '@/types/flow';
 
 /** Was die aktive Funktion bei diesem Schritt tun kann. Ob es erlaubt ist, entscheidet der Server (`can`). */
@@ -286,6 +287,15 @@ function completionForm(step: Step): {
                         hint: 'Nur der Verweis. Das Dokument selbst gehört in die Geschäftsverwaltung.',
                     },
                 ],
+            };
+        case 'form':
+            return {
+                label: 'Formular ausfüllen',
+                submit: 'Erfassen',
+                fields: step.form_fields.map((f) => ({
+                    ...startField(f, []),
+                    name: `form.${f.key}`,
+                })),
             };
         case 'appointment':
             return {

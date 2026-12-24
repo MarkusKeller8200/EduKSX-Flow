@@ -48,11 +48,12 @@ Verweise öffnen fremde Seiten erst auf Klick.
 | Recht | Umsetzung im Modul | Status |
 | --- | --- | --- |
 | Auskunft | Administration › Auskunft an Personen, Datei zum Herausgeben | Im Test |
-| Berichtigung | Angaben beim Start sind nach dem Start fest (E9); Berichtigung heute durch Abbruch und Neustart | Offen |
+| Berichtigung | Angaben im laufenden Ablauf berichtigen, mit Begründung (E9). Ältere Mitteilungen und Aufrufe behalten den alten Wert bis zur Löschfrist; abgeschlossene Abläufe sind nicht änderbar | Im Test |
 | Löschung | nach Frist automatisch; Konten auch vorzeitig unter Administration › Konten, Abläufe vorzeitig noch nicht | In Arbeit |
 | Einschränkung | Ablauf pausieren; ein eigenes Merkmal fehlt | Offen |
 
 ## 6. Verlauf
 
+- 2026-12-24: Berichtigung im laufenden Ablauf.
 - 2026-12-24: Passkeys, Löschung der Konten.
 - 2026-12-24: angelegt.

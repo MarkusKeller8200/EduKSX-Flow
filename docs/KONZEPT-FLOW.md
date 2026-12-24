@@ -50,6 +50,7 @@ Jeder Schritt hat eine **Art**. Ohne Angabe gilt wie bisher: mit Vorgang = «Auf
 | Entscheidung | zuständige Rolle wählt eine von mehreren Möglichkeiten | `{id.wahl}` |
 | Nachweis | Dokument bzw. Referenz muss hinterlegt werden | `{id.nachweis}` |
 | Termin | Termin festhalten (Datum, Ort) | `{id.termin}` |
+| Formular | zuständige Rolle füllt die Felder aus, die die Vorlage vorgibt (Text, Zahl, Datum, Auswahl; E4) | `{id.feld}` |
 | Warten | Flow wartet bis zur Frist (z. B. Rekursfrist), niemand muss handeln | – |
 | Benachrichtigung | Flow informiert Rollen zur Frist, ohne Modulaufruf | – |
 | Unterprozess | Flow startet eine andere freigegebene Vorlage und wartet auf deren Abschluss | `{id.ablauf}` |
@@ -99,6 +100,9 @@ verlangt eine Begründung und steht im **Journal** des Ablaufs.
 - Ablauf abbrechen: offene Schritte werden abgebrochen, laufende Unterprozesse ebenso; bereits ausgeführte Aufrufe
   werden **nicht** rückgängig gemacht, sondern als Kompensationshinweis aufgelistet.
 - Stichtag verschieben: offene Fristen verschieben sich, erledigte Schritte bleiben, Hinweis bei gesetzlichen Fristen.
+- Angaben berichtigen (E9): gilt für offene Schritte, Erledigtes bleibt. Schritte, die wegen einer Bedingung entfallen sind,
+  werden neu geprüft; laufende Unterprozesse übernehmen die Berichtigung. Das Journal nennt bei Freitext nur das Feld, nie
+  den alten Wert. Schon ausgeführte Aufrufe mit dieser Angabe stehen als Hinweis im Journal.
 - Schritt überspringen, Schritt wieder öffnen (ein bereits ausgeführter Aufruf wird nicht automatisch wiederholt),
   Zuständigkeit ändern, zusätzlichen Schritt einfügen (nur in diesem Ablauf).
 
@@ -145,13 +149,13 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | E1 | Engine oder weitere Vorlagen zuerst? | Engine zuerst | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E2 | Umfang Stufe 1 | Abschnitte 3.1 bis 3.4 | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E3 | Grafischer Prozessdesigner | nein, Tabelle mit automatischem Ablaufbild | EMPFOHLEN | Offen |
-| E4 | Eigene Art «Formular» | vorerst nicht, Bedarf klären | OFFEN | Offen |
+| E4 | Eigene Art «Formular» | ja, mit einfachen Feldern (Text, Zahl, Datum, Auswahl) | BESCHLOSSEN 24.12.2026 | Im Test |
 | E5 | Wer darf eingreifen? | Prozessverantwortung je Vorlage | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E6 | Eskalation | unter Einstellungen pflegbar, vorgesetzte Rolle je Funktion | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E7 | Vorlauf beim Start aus einem Termin | sobald der erste Schritt fällig wird | EMPFOHLEN | Offen |
 | E8 | Version eines Unterprozesses | beim Start des Unterprozesses | EMPFOHLEN | Offen |
-| E9 | Kontext im laufenden Ablauf ändern | vorerst nur Stichtag | OFFEN | Offen |
-| E10 | Laufende Abläufe auf neue Version umstellen | noch nicht entschieden | OFFEN | Offen |
+| E9 | Kontext im laufenden Ablauf ändern | ja, mit Begründung, für offene Schritte | BESCHLOSSEN 24.12.2026 | Im Test |
+| E10 | Laufende Abläufe auf neue Version umstellen | nein, sie laufen nach ihrer Fassung fertig | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | E11 | Sammelstart für mehrere Personen | später | EMPFOHLEN | Offen |
 | E12 | Einstufung gesetzlicher Fristen | in der Vorlage, fachlich zu prüfen | ZU PRÜFEN | Offen |
 | E13 | Benachrichtigungen (E-Mail, Teams) | EduKSX-weiter Dienst, nicht in Flow | EMPFOHLEN | Offen |
@@ -203,11 +207,11 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | FLW-F-20 | Termin aus `planner` mit einer Ablaufvorlage verknüpfen; «Ablauf starten» übernimmt das Datum des Termins als Stichtag. | MUSS | Verknüpfung | Im Test |
 | FLW-F-21 | Abläufe automatisch starten durch Ereignisse anderer Module (Datensatz erstellt/geändert, Status geändert, z. B. «Anstellung genehmigt» → Onboarding), durch Termine aus `planner` (Start, sobald der erste Schritt fällig wird) und durch den Abschluss eines anderen Ablaufs; doppelte Starts werden protokolliert statt ausgeführt. | MUSS | Auslöser | Im Test |
 | FLW-F-23 | 45 Ablaufvorlagen des Prototyps als Startpaket (nach Prüfung der Quellen «ZU PRÜFEN»). | SOLL | Vorlagen | Im Test |
-| FLW-F-24 | Arten von Schritten: Aufgabe, Aufruf an Modul, Genehmigung (Ablehnung mit Begründung), Entscheidung (Möglichkeiten), Nachweis, Termin, Warten bis Frist, Benachrichtigung, Unterprozess. | MUSS | Vorlage › Schritt (Art) | Im Test |
+| FLW-F-24 | Arten von Schritten: Aufgabe, Aufruf an Modul, Genehmigung (Ablehnung mit Begründung), Entscheidung (Möglichkeiten), Nachweis, Termin, Formular, Warten bis Frist, Benachrichtigung, Unterprozess. | MUSS | Vorlage › Schritt (Art) | Im Test |
 | FLW-F-25 | Verzweigung: Bedingung auf das Ergebnis eines früheren Schritts; entfällt ein Zweig, entfallen die Schritte, die nur auf ihn warten. Prüfung: der entscheidende Schritt muss Vorgänger sein. | MUSS | Zweige | Im Test |
 | FLW-F-26 | Unterprozess startet eine freigegebene Vorlage mit übernommenen Startwerten und schliesst den Schritt bei deren Abschluss ab; Kreise werden bei der Prüfung erkannt. | MUSS | Unterprozess | Im Test |
 | FLW-F-27 | Fristarten gesetzlich (Quelle mit Paragraf Pflicht), intern, Empfehlung; Eskalationsstufen je Fristart (Erinnerung, überfällig, vorgesetzte Stelle, Leitung); blockierte Schritte mit abgelaufener Frist als «Frist gefährdet». | MUSS | Fristen, Eskalation | Im Test |
-| FLW-F-28 | Eingriffe durch Prozessverantwortliche mit Begründung: pausieren/fortsetzen, abbrechen (Unterprozesse mit, Kompensationshinweis für ausgeführte Aufrufe), Stichtag verschieben, Schritt überspringen, wieder öffnen (ohne automatische Wiederholung), Zuständigkeit ändern, Schritt einfügen. | MUSS | Eingriffe | Im Test |
+| FLW-F-28 | Eingriffe durch Prozessverantwortliche mit Begründung: pausieren/fortsetzen, abbrechen (Unterprozesse mit, Kompensationshinweis für ausgeführte Aufrufe), Stichtag verschieben, Angaben berichtigen, Schritt überspringen, wieder öffnen (ohne automatische Wiederholung), Zuständigkeit ändern, Schritt einfügen. | MUSS | Eingriffe | Im Test |
 | FLW-F-29 | Journal je Ablauf (Start, Entscheide, Unterprozesse, Eskalationen ab Stufe 3, Eingriffe) getrennt vom Aufrufprotokoll. | MUSS | Journal | Im Test |
 | FLW-F-32 | Stellvertretung während Abwesenheiten (Aufgaben, Hinweise, Eskalationen an die Vertretung) und Delegation einzelner Schritte (Verantwortung bleibt; Merkmal «nicht delegierbar» beachtet). | MUSS | Stellvertretungen, Delegieren | Im Test |
 | FLW-F-33 | Vier-Augen-Prinzip: nach einer Genehmigung zweite Prüfung durch eine andere Funktion; Mehrfachgenehmigung mit Quorum (alle, Mehrheit, mindestens n). | MUSS | Genehmigung | Im Test |
@@ -390,6 +394,7 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 11. Verlauf
 
+- 2026-12-24: E4, E9 und E10 per Kachel entschieden; Schrittart «Formular» und «Angaben berichtigen» umgesetzt (Im Test).
 - 2026-12-24: Anmeldung mit Passkey umgesetzt (AN13, noch ohne Pflicht), Nachweise zu den Prüfpunkten in Abschnitt 8. Dabei
   behoben: Schreibsperre bei gleichzeitigen Läufen, ein fehlerhafter Ablauf hielt alle auf, Konten liessen sich nicht löschen,
   keine tägliche Sicherung.

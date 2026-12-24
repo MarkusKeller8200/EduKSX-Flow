@@ -15,8 +15,8 @@ final class RunState
 
     public const CLOSED = ['done', 'skipped', 'cancelled'];
 
-    /** @var array<string, string>|null */
-    private ?array $labels = null;
+    /** @var list<array<string, mixed>>|null */
+    private ?array $fields = null;
 
     /** @param  Collection<string, RunStep>  $steps  nach Reihenfolge, Schlüssel = Kürzel */
     public function __construct(public readonly Run $run, public Collection $steps) {}
@@ -67,7 +67,13 @@ final class RunState
     /** @return array<string, string> Bezeichnung je Startangabe aus der Fassung des Ablaufs */
     public function fieldLabels(): array
     {
-        return $this->labels ??= array_column(TemplateVersion::query()->where('template_id', $this->run->template_id)->where('version_number', $this->run->template_version)->first()->content['fields'] ?? [], 'label', 'key');
+        return array_column($this->fields(), 'label', 'key');
+    }
+
+    /** @return list<array<string, mixed>> Startfelder aus der Fassung des Ablaufs */
+    public function fields(): array
+    {
+        return $this->fields ??= array_values(TemplateVersion::query()->where('template_id', $this->run->template_id)->where('version_number', $this->run->template_version)->first()->content['fields'] ?? []);
     }
 
     public function isActive(): bool

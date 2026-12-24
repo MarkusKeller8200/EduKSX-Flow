@@ -78,6 +78,81 @@ final class Interventions
         $this->recorder->journal($state->run, 'intervention', $state->run->reference_date_label.' von '.Dates::display($previous).' auf '.Dates::display($date).' verschoben.', $reason, $by);
     }
 
+    /**
+     * Angaben berichtigen (E9): gilt für offene Schritte. Erledigtes bleibt; Schritte, die wegen einer Bedingung entfielen,
+     * prüft der Motor neu. Laufende Unterprozesse übernehmen die Berichtigung, soweit sie dieselbe Angabe führen.
+     *
+     * @param  array<string, mixed>  $context  geprüfte Angaben, ohne den Stichtag
+     */
+    public function correct(RunState $state, array $context, string $reason, ActingAs $by): void
+    {
+        $this->requireActive($state);
+        $previous = $state->run->context;
+        unset($context['stichtag']);
+        $changed = array_filter($context, fn (mixed $v, string $k): bool => Expression::text($v) !== Expression::text($previous[$k] ?? ''), ARRAY_FILTER_USE_BOTH);
+        if ($changed === []) {
+            return;
+        }
+        $state->run->context = [...$previous, ...$changed];
+        $sent = [];
+        foreach ($state->steps as $step) {
+            if ($step->step_type === StepType::Call->value && in_array($step->status, ['done', 'running'], true) && $this->uses($step, array_keys($changed))) {
+                $sent[] = $step->title;
+            }
+            if ($step->status === 'skipped' && $step->done_on === null) {   // von der Bedingung, nicht von Hand übersprungen
+                $step->status = 'waiting';
+                $step->remark = null;
+                $step->is_branch_skipped = false;
+            }
+            if (! in_array($step->status, RunState::CLOSED, true) && ($step->approval_votes ?? []) === []) {
+                $step->competence_checked = false;   // eine Grenze der Kompetenz kann vom Betrag abhängen
+            }
+            $child = $step->child_run_id === null ? null : Run::query()->find($step->child_run_id);
+            if ($child !== null && in_array($child->status, ['running', 'paused'], true)) {
+                $childState = RunState::load($child);
+                $same = array_filter($changed, fn (string $k): bool => array_key_exists($k, $child->context) && Expression::text($child->context[$k]) === Expression::text($previous[$k] ?? ''), ARRAY_FILTER_USE_KEY);
+                $this->correct($childState, $same, 'Im Hauptablauf berichtigt: '.$reason, $by);
+                $childState->save();
+            }
+        }
+        $this->recorder->journal($state->run, 'intervention', 'Angaben berichtigt: '.$this->describe($state, $changed, $previous).'.', $reason, $by);
+        if ($sent !== []) {
+            $this->recorder->journal($state->run, 'compensation', 'Mit den bisherigen Angaben schon ausgeführt: '.implode('; ', $sent).'. Prüfen, ob sie in den Modulen zu berichtigen sind.');
+            $this->recorder->notify(['SV'], $state->run, "Angaben berichtigt in {$state->run->number} ({$state->subject()}): ".count($sent).' bereits ausgeführte Aufrufe prüfen.');
+        }
+    }
+
+    /**
+     * Freitext nur mit der Bezeichnung: Ein falscher Name soll nicht im Journal weiterleben.
+     *
+     * @param  array<string, mixed>  $changed
+     * @param  array<array-key, mixed>  $previous
+     */
+    private function describe(RunState $state, array $changed, array $previous): string
+    {
+        $fields = array_column($state->fields(), null, 'key');
+        $texts = [];
+        foreach ($changed as $key => $value) {
+            $label = Expression::text($fields[$key]['label'] ?? $key);
+            $show = function (mixed $v): string {
+                $text = Expression::text($v);
+
+                return $text === '' ? 'leer' : (Dates::isValid($text) ? Dates::display($text) : $text);
+            };
+            $texts[] = ($fields[$key]['type'] ?? 'text') === 'text' ? $label : "{$label} von {$show($previous[$key] ?? '')} auf {$show($value)}";
+        }
+
+        return implode(', ', $texts);
+    }
+
+    /** @param  list<string>  $keys */
+    private function uses(RunStep $step, array $keys): bool
+    {
+        $template = implode(' ', array_map(Expression::text(...), $step->parameter_template));
+
+        return array_any($keys, fn (string $key): bool => preg_match('/\{\s*'.preg_quote($key, '/').'\s*\}/', $template) === 1);
+    }
+
     /** @param  array{title: string, type: string, role: string, due_on: string, after: string|null}  $data */
     public function addStep(RunState $state, array $data, string $reason, ActingAs $by): RunStep
     {

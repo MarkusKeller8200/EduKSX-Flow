@@ -8,21 +8,25 @@ use App\Engine\ActingAs;
 use App\Engine\Directory;
 use App\Engine\Engine;
 use App\Engine\EngineError;
+use App\Engine\Expression;
 use App\Engine\Interventions;
 use App\Engine\RunStarter;
 use App\Engine\RunState;
 use App\Engine\StepType;
+use App\Http\Requests\StartInput;
 use App\Models\Run;
 use App\Models\RunStep;
 use App\Templates\ReleasedTemplate;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 /** Befehle an Abläufe und Schritte, gemeinsam für Oberfläche und API: Berechtigung, Angaben prüfen, Motor laufen lassen. */
 final class RunCommands
 {
-    public const RUN_ACTIONS = ['pause', 'resume', 'cancel', 'reference-date', 'steps'];
+    public const RUN_ACTIONS = ['pause', 'resume', 'cancel', 'reference-date', 'context', 'steps'];
 
     public const STEP_ACTIONS = ['completion', 'trigger', 'confirmation', 'retry', 'delegation', 'revoke-delegation', 'skip', 'role', 'reopen'];
 
@@ -62,6 +66,7 @@ final class RunCommands
         }
         $data = $this->validate($input, ['reason' => ['required', 'string', 'min:3', 'max:500'], ...match ($action) {
             'reference-date' => ['reference_on' => ['required', 'date_format:Y-m-d', 'after:1999-12-31', 'before:2100-01-01']],
+            'context' => ['context' => ['required', 'array']],
             'steps' => [
                 'title' => ['required', 'string', 'max:200'],
                 'type' => ['required', Rule::in(array_map(fn (StepType $t): string => $t->value, Interventions::ADDABLE))],
@@ -73,14 +78,41 @@ final class RunCommands
         }]);
         $reason = $data['reason'];
         $by = $this->function->actingAs();
+        $context = $action === 'context' ? (array) $input['context'] : [];
         $this->change($run, fn (RunState $state): mixed => match ($action) {
             'pause' => $this->interventions->pause($state, $reason, $by),
             'resume' => $this->interventions->resume($state, $reason, $by),
             'cancel' => $this->interventions->cancel($state, $reason, $by),
             'reference-date' => $this->interventions->moveReferenceDate($state, $data['reference_on'], $reason, $by),
+            'context' => $this->correct($state, $context, $reason, $by),
             'steps' => $this->interventions->addStep($state, ['title' => $data['title'], 'type' => $data['type'], 'role' => $data['role'], 'due_on' => $data['due_on'], 'after' => ($data['after'] ?? '') === '' ? null : $data['after']], $reason, $by),
             default => throw new EngineError('Diesen Eingriff gibt es nicht.'),
         });
+    }
+
+    /**
+     * Eingaben zu den Feldern einer Vorlage prüfen; Fehler tragen den Namen der Gruppe, z. B. «form.betrag».
+     *
+     * @param  array<array-key, array<string, mixed>>  $fields
+     * @param  array<array-key, mixed>  $input
+     * @param  list<string>  $always
+     * @return array<string, mixed>
+     */
+    private function values(string $group, array $fields, array $input, array $always): array
+    {
+        try {
+            return StartInput::check($fields, $input, $always);
+        } catch (ValidationException $e) {
+            throw ValidationException::withMessages(Arr::mapWithKeys($e->errors(), fn (array $messages, string $key): array => ["{$group}.{$key}" => $messages]));
+        }
+    }
+
+    /** @param  array<array-key, mixed>  $input  nur die geänderten Angaben oder alle */
+    private function correct(RunState $state, array $input, string $reason, ActingAs $by): void
+    {
+        $context = $this->values('context', $state->fields(), [...$state->run->context, ...$input, 'stichtag' => $state->run->reference_on], ['person', 'stichtag']);
+        $this->interventions->correct($state, $context, $reason, $by);
+        $this->starter->remember(RunStarter::startKey($state->run->template_code, $state->run->context), $state->run);
     }
 
     /** @param  array<array-key, mixed>  $input */
@@ -116,6 +148,12 @@ final class RunCommands
             throw new EngineError('Dieser Schritt ist nicht (mehr) zu erledigen. Bitte die Seite neu laden.');
         }
         $type = StepType::from($step->step_type);
+        if ($type === StepType::Form) {
+            $values = $this->values('form', $step->form_fields ?? [], is_array($input['form'] ?? null) ? $input['form'] : [], []);
+            $this->engine->execute($state, $step, $by, array_filter(array_map(Expression::text(...), $values), fn (string $v): bool => $v !== ''));
+
+            return;
+        }
         $data = $this->validate($input, match ($type) {
             StepType::Approval => ['decision' => ['required', 'in:approved,rejected'], 'reason' => ['nullable', 'required_if:decision,rejected', 'string', 'max:1000']],
             StepType::Decision => ['choice' => ['required', Rule::in($step->options)]],
