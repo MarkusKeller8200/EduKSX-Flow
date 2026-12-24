@@ -7,9 +7,12 @@ import {
     ColorSchemeToggle,
     CommandPaletteButton,
     ContrastToggle,
+    FullscreenButton,
+    ModuleSwitcher,
     useColorScheme,
     useContrast,
     useViewWidth,
+    ViewAlignToggle,
     ViewWidthToggle,
 } from '@eduksx/ui';
 import type { CommandItem } from '@eduksx/ui';
@@ -20,8 +23,13 @@ import type { SharedProps } from '@/types/shared';
  * Werkzeuge der Kopfzeile: Suche nach Seiten, Breite, Farbschema, Kontrast, Erscheinungsbild. Alle Wahlen liegen nur im
  * Browser. Die Suche findet Seiten, keine Abläufe oder Personen.
  */
-export default function HeaderTools() {
-    const { auth, appearance } = usePage<SharedProps>().props;
+export default function HeaderTools({
+    sideNav = false,
+}: {
+    /** Seite mit Seitenleiste: «Automatisch» richtet links aus */
+    sideNav?: boolean;
+}) {
+    const { auth, appearance, modules } = usePage<SharedProps>().props;
     const [scheme, setScheme] = useColorScheme();
     const [contrast, setContrast] = useContrast();
     const [view, setView] = useViewWidth();
@@ -51,8 +59,10 @@ export default function HeaderTools() {
     return (
         <>
             <CommandPaletteButton items={items} />
-            <span className="hidden lg:inline-flex">
+            <span className="hidden gap-2 lg:inline-flex">
                 <ViewWidthToggle value={view} onChange={setView} />
+                <ViewAlignToggle sideNav={sideNav} />
+                <FullscreenButton />
             </span>
             <ColorSchemeToggle value={scheme} onChange={setScheme} />
             <ContrastToggle value={contrast} onChange={setContrast} />
@@ -60,6 +70,9 @@ export default function HeaderTools() {
                 defaults={{ ...APPEARANCE_DEFAULTS, theme: appearance.theme }}
                 themes={themes}
             />
+            {auth && modules.length > 0 ? (
+                <ModuleSwitcher modules={modules} current="flow" />
+            ) : null}
         </>
     );
 }

@@ -19,6 +19,8 @@
 | --- | --- | --- |
 | Aufrufe an echte Module | Die anderen Module melden noch keine Vorgänge. Bis dahin erzeugt die Simulation erfundene Ergebnisse, in Produktion erfasst eine Person die Rückmeldung. | Offen |
 | Passkey und Anmeldung über den Mandanten der Schule | Konzept-Anmeldung AN12 und AN13; heute Passwort mit Einmalcode | Offen |
+| Bausteine `Sitemap` und `RightsOverview` aus `@eduksx/ui` | Fehlen in der stabilen Version 0.13; Flow hat die Sitemap bis dahin selbst gebaut. | Offen |
+| Einbindung von EduKSX-Glossary (MV6) | Erst nach den Auflagen des Datenschutzes; bewusste Abweichung bis dahin. | Offen |
 | Fristen nach Schultagen statt Kalendertagen (FLW-NF-05) | braucht EduKSX-Planner | Offen |
 | Unterschied je Paragraf aus EduKSX-Codex | braucht Codex #46; heute Meldung von Hand oder über die API | Offen |
 | Datenschutz-Folgenabschätzung | Entwurf liegt vor, Prüfung durch Fachperson fehlt (#3) | Offen |

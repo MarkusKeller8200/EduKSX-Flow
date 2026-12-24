@@ -8,6 +8,9 @@ return [
 
     'version' => env('EDUKSX_VERSION'),
 
+    // Modulwechsel in der Kopfzeile: JSON-Liste, z. B. [{"module":"codex","name":"Codex","url":"https://codex.example.ch"}]
+    'modules' => json_decode((string) env('EDUKSX_MODULES', '[]'), true) ?: [],
+
     'manifest' => [
         'name' => 'EduKSX-Flow',
         'operation_mode' => 'isolated',

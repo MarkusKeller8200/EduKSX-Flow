@@ -39,6 +39,7 @@ Die Datei entsteht beim ersten Start und kommt nie ins Repository. `NAME_FILE=/p
 | `EDUKSX_ORGANIZATION_ID` | Entwicklungswert | UUID der Schule, Pflicht im Echtbetrieb |
 | `EDUKSX_ERASURE_KEY` | leer | Schlüssel des Löschregisters, Pflicht im Echtbetrieb |
 | `FLOW_GATEWAY` | simulated, in Produktion manual | Aufrufe an andere Module |
+| `EDUKSX_MODULES` | leer | Module im Modulwechsel der Kopfzeile, JSON-Liste mit `module`, `name`, `url` |
 | `FLOW_EVENT_TARGETS`, `FLOW_EVENT_KEY` | leer | Empfänger der Ereignisse und Schlüssel zum Signieren |
 
 ## Echtbetrieb
