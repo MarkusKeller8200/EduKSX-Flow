@@ -123,7 +123,7 @@ final class EngineReliabilityTest extends TestCase
         $state = $this->start([$this->step('a', [...self::CALL, 'offset_days' => -60, 'parameters' => [...array_fill_keys($named, 'x'), 'birthday' => '1.1.2000']])]);
         $call = OperationCall::query()->where('run_id', $state->run->id)->firstOrFail();
         $this->assertEqualsCanonicalizing($named, array_keys($call->parameters));
-        $this->assertArrayNotHasKey('birthday', $state->run->steps()->firstOrFail()->parameters ?? []);
+        $this->assertArrayNotHasKey('birthday', RunStep::query()->where('run_id', $state->run->id)->firstOrFail()->parameters ?? []);
     }
 
     public function test_unreachable_module_stops_only_its_own_steps(): void
