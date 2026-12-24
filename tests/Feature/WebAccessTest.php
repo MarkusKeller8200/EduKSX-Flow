@@ -40,6 +40,12 @@ final class WebAccessTest extends TestCase
         $this->get('/openapi/flow-v1.json')->assertOk()->assertJsonPath('info.x-eduksx-module', 'flow');
     }
 
+    /** Cookies gelten auf localhost für alle Ports: Mit dem gleichen Namen melden sich die Module gegenseitig ab. */
+    public function test_session_cookie_and_title_carry_the_module_name(): void
+    {
+        $this->get('/anmelden')->assertCookie('eduksx-flow-session')->assertSee('<title>EduKSX-Flow</title>', false);
+    }
+
     public function test_internal_pages_need_an_account(): void
     {
         foreach ([...self::INTERNAL, ...self::ADMIN] as $path) {

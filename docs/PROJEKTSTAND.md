@@ -24,7 +24,8 @@
 | Datenschutz-Folgenabschätzung | Entwurf liegt vor, Prüfung durch Fachperson fehlt (#3) | Offen |
 | Fachliche Prüfung der Schritte mit «ZU PRÜFEN» | Prüfpunkt FLW-P-01 | Offen |
 | Verschlüsselte Sicherung ausserhalb des Servers | vor dem Echtbetrieb | Offen |
-| Einstellungen des Repositorys | brauchen das Secret `BLUEPRINT_ADMIN_TOKEN` (#4) | Offen |
+| Angaben für den Server (APP_URL, DEPLOY_HOST, DEPLOY_USER, DEPLOY_PFAD, Deploy-Key) | erst nötig, wenn Flow auf einem Server läuft | Offen |
+| Einstellungen des Repositorys | seit 2026-12-24 gesetzt, auch die Punkte von Hand (#4) | 🟢 Erledigt |
 
 ## Technik
 

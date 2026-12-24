@@ -3,7 +3,7 @@
     "name": "markuskeller8200/eduksx-flow",
     "license": "AGPL-3.0-or-later",
     "type": "project",
-    "description": "EduKSX-Flow – Fachmodul flow: Abläufe, Aufgaben und Jahreskalender der Schulverwaltung",
+    "description": "EduKSX-Flow – Fachmodul flow: Abläufe, Aufgaben und Fristen der Schulverwaltung",
     "keywords": [
         "laravel",
         "inertia",
