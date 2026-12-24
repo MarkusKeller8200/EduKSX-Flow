@@ -26,6 +26,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   365 Tagen automatisch; Beschreibung der Ereignisse auf der Seite «Entwickler» (#30)
 - Angaben in einem laufenden Ablauf mit Begründung berichtigen (#32)
 - Schrittart «Formular» mit eigenen Feldern (#33)
+- Schulhäuser: Abläufe und Konten zuordnen; zugeteilte Konten sehen nur Abläufe ihrer Schulhäuser und der ganzen Schule (#37)
 
 ### Geändert
 

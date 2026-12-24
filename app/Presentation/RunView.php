@@ -31,6 +31,7 @@ final class RunView
 
         return [
             'id' => $run->id, 'number' => $run->number, 'title' => $run->title, 'version' => $run->template_version, 'template' => $run->template_code, 'subject' => $state->subject(), 'status' => $run->status,
+            'site' => $run->site_code, 'site_name' => $this->siteName($run),
             'reference_label' => $run->reference_date_label, 'reference_on' => $run->reference_on, 'started_on' => $run->started_on, 'ended_on' => $run->completed_on ?? $run->cancelled_on, 'trigger' => $run->trigger_source,
             'parent_run_id' => $run->parent_run_id, 'steps_done' => $done, 'steps_total' => $state->steps->count(),
             'overdue' => $state->isActive() ? $state->steps->filter(fn (RunStep $s): bool => $this->isOverdue($state, $s))->count() : 0,
@@ -78,7 +79,13 @@ final class RunView
     /** @return array<string, mixed> Aufgabe in «Meine Aufgaben» */
     public function task(RunState $state, RunStep $step): array
     {
-        return ['run' => ['id' => $state->run->id, 'number' => $state->run->number, 'title' => $state->run->title, 'subject' => $state->subject()], ...$this->step($state, $step)];
+        return ['run' => ['id' => $state->run->id, 'number' => $state->run->number, 'title' => $state->run->title, 'subject' => $state->subject(), 'site_name' => $this->siteName($state->run)], ...$this->step($state, $step)];
+    }
+
+    /** Leer, solange die Organisation keine Schulhäuser führt */
+    private function siteName(Run $run): ?string
+    {
+        return $run->site_code === null && $this->directory->sites()->isEmpty() ? null : $this->directory->siteName($run->site_code);
     }
 
     public function isOverdue(RunState $state, RunStep $step): bool

@@ -472,7 +472,7 @@ final class Engine
             return;
         }
         $context = [...$template->defaults(), ...$this->shared($template->fields(), $state->run->context), 'stichtag' => Dates::add($state->run->reference_on, $step->sub_offset_days)];
-        $child = $this->starter->create($template, $context, ['parent_run_id' => $state->run->id, 'parent_step_code' => $step->code, 'trigger_source' => "Unterprozess von {$state->run->number}"], true);
+        $child = $this->starter->create($template, $context, ['parent_run_id' => $state->run->id, 'parent_step_code' => $step->code, 'site_code' => $state->run->site_code, 'trigger_source' => "Unterprozess von {$state->run->number}"], true);
         $this->recorder->journal($child->run, 'start', "Als Unterprozess von {$state->run->number} «{$state->run->title}» gestartet.");
         $this->recorder->journal($state->run, 'subprocess', "«{$step->title}»: {$child->run->number} «{$child->run->title}» (Version {$child->run->template_version}) gestartet.");
         $step->child_run_id = $child->run->id;
@@ -541,7 +541,7 @@ final class Engine
                 continue;
             }
             $context = [...$template->defaults(), ...$this->shared($template->fields(), $run->context), 'stichtag' => Dates::add($run->reference_on, (int) ($trigger['offset_days'] ?? 0))];
-            $this->startTriggered($template, $context, "Abschluss von {$run->number} «{$run->title}»", "completed|{$template->code}|{$run->id}");
+            $this->startTriggered($template, $context, "Abschluss von {$run->number} «{$run->title}»", "completed|{$template->code}|{$run->id}", ['site_code' => $run->site_code]);
         }
         $this->again = true;
     }

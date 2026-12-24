@@ -40,7 +40,7 @@ final class Triggers
         foreach ($targets as [$template, $trigger]) {
             $context = [...$template->defaults(), ...array_intersect_key($event->fixed_values, array_flip($this->keys($template))), ...$this->values($template, $data)];
             $context['stichtag'] = Dates::add(Expression::text($context['stichtag'] ?? '') ?: Today::date(), (int) ($trigger['offset_days'] ?? 0));
-            $state = $this->engine->startTriggered($template, $context, $source, $eventId === null ? null : "event|{$template->code}|{$eventId}");
+            $state = $this->engine->startTriggered($template, $context, $source, $eventId === null ? null : "event|{$template->code}|{$eventId}", ['site_code' => $this->site($data)]);
             if ($state !== null) {
                 $runs[] = $state->run;
             }
@@ -68,6 +68,18 @@ final class Triggers
                 $this->engine->startTriggered($template, $context, "EduKSX-Planner: «{$date->title}» am ".Dates::display($date->occurs_on), $key, ['planner_date_id' => $date->id]);
             }
         }
+    }
+
+    /**
+     * Schulhaus des Ereignisses: Kürzel unter «schulhaus»; unbekannt oder inaktiv = ganze Schule.
+     *
+     * @param  array<array-key, mixed>  $data
+     */
+    private function site(array $data): ?string
+    {
+        $code = Expression::text($data['schulhaus'] ?? '');
+
+        return $this->directory->sites()->get($code)?->is_active === true ? $code : null;
     }
 
     /** @return list<string> */

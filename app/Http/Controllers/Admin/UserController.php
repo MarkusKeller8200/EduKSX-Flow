@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Access\Accounts;
 use App\Engine\Directory;
 use App\Http\Controllers\Controller;
+use App\Models\CatalogEntry;
 use App\Models\User;
 use App\Presentation\TemplateView;
 use App\Support\Organization;
@@ -22,10 +23,11 @@ class UserController extends Controller
     {
         return Inertia::render('admin/users', [
             'users' => User::query()->where('organization_id', Organization::id())->orderBy('name')->get()->map(fn (User $u): array => [
-                'id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'functions' => $u->functions, 'active' => $u->isActive(), 'two_factor' => $u->hasTwoFactor(), 'last_login_on' => $u->last_login_on, 'lock_version' => $u->lock_version, 'own' => $u->is($request->user()),
+                'id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'functions' => $u->functions, 'sites' => $u->sites ?? [], 'active' => $u->isActive(), 'two_factor' => $u->hasTwoFactor(), 'last_login_on' => $u->last_login_on, 'lock_version' => $u->lock_version, 'own' => $u->is($request->user()),
             ]),
             'roles' => User::ROLES,
             'functions' => array_values(array_filter($view->functions(), fn (array $f): bool => ! $f['external'])),
+            'sites' => $this->directory->sites()->map(fn (CatalogEntry $s): array => ['code' => $s->code, 'name' => $s->name, 'active' => $s->is_active])->values(),
             'password' => $request->session()->get('one_time_password'),
         ]);
     }
@@ -33,7 +35,7 @@ class UserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate(['email' => ['required', 'email', 'max:254', Rule::unique('users')], ...$this->rules()], [], ['name' => 'Name']);
-        $result = $this->accounts->create($data['name'], $data['email'], $data['role'], $data['functions']);
+        $result = $this->accounts->create($data['name'], $data['email'], $data['role'], $data['functions'], $data['sites']);
 
         return back()->with('status', 'Das Konto ist angelegt.')->with('one_time_password', ['email' => $result['user']->email, 'password' => $result['password']]);
     }
@@ -43,7 +45,7 @@ class UserController extends Controller
         $account = $this->find($user);
         $data = $request->validate($this->rules(), [], ['name' => 'Name']);
         $account->assertLockVersion($request->input('lock_version'));
-        $this->accounts->update($account, $data['name'], $data['role'], $data['functions']);
+        $this->accounts->update($account, $data['name'], $data['role'], $data['functions'], $data['sites']);
 
         return back()->with('status', 'Gespeichert.');
     }
@@ -74,6 +76,8 @@ class UserController extends Controller
     {
         $functions = $this->directory->functions()->where('is_active', true)->where('is_external', false)->keys()->all();
 
-        return ['name' => ['required', 'string', 'max:120'], 'role' => ['required', Rule::in(array_keys(User::ROLES))], 'functions' => ['present', 'array', 'max:20'], 'functions.*' => ['string', 'distinct', Rule::in($functions)]];
+        return ['name' => ['required', 'string', 'max:120'], 'role' => ['required', Rule::in(array_keys(User::ROLES))], 'functions' => ['present', 'array', 'max:20'], 'functions.*' => ['string', 'distinct', Rule::in($functions)],
+            // auch inaktive: Fiele eines still weg, sähe das Konto plötzlich alle Schulhäuser
+            'sites' => ['present', 'array', 'max:50'], 'sites.*' => ['string', 'distinct', Rule::in($this->directory->sites()->keys()->all())]];
     }
 }

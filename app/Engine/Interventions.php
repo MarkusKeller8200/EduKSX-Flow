@@ -122,6 +122,25 @@ final class Interventions
         }
     }
 
+    /** Schulhaus ändern, samt laufenden Unterprozessen. */
+    public function changeSite(RunState $state, ?string $site, string $reason, ActingAs $by): void
+    {
+        $this->requireActive($state);
+        $previous = $state->run->site_code;
+        if ($site !== $previous) {
+            $state->run->site_code = $site;
+            $this->recorder->journal($state->run, 'intervention', "Schulhaus von «{$this->directory->siteName($previous)}» auf «{$this->directory->siteName($site)}» geändert.", $reason, $by);
+        }
+        foreach ($state->steps as $step) {
+            $child = $step->child_run_id === null ? null : Run::query()->find($step->child_run_id);
+            if ($child !== null && in_array($child->status, ['running', 'paused'], true)) {
+                $childState = RunState::load($child);
+                $this->changeSite($childState, $site, 'Im Hauptablauf geändert: '.$reason, $by);
+                $childState->save();
+            }
+        }
+    }
+
     /**
      * Freitext nur mit der Bezeichnung: Ein falscher Name soll nicht im Journal weiterleben.
      *

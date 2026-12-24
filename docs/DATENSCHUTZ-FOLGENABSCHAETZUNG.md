@@ -24,7 +24,7 @@ Vorgänge in anderen EduKSX-Modulen aufrufen. Welche Daten bearbeitet werden, st
 
 | Risiko | Wahrscheinlichkeit | Schwere | Massnahmen | Restrisiko | Status |
 | --- | --- | --- | --- | --- | --- |
-| Unbefugter Zugriff innerhalb der Schule | mittel | hoch | Sicht nur für beteiligte Funktionen, Test je Rolle | mittel, weil Funktionen von mehreren Personen besetzt sind | Offen |
+| Unbefugter Zugriff innerhalb der Schule | mittel | hoch | Sicht nur für beteiligte Funktionen und zugeteilte Schulhäuser, Test je Rolle | mittel, weil Funktionen von mehreren Personen besetzt sind | Offen |
 | Zugriff mit gestohlenem Konto | mittel | hoch | Passkey oder zweiter Faktor für alle, erneute Bestätigung für heikle Aktionen | tief | Im Test |
 | Heikle Angaben in Freitexten | hoch | hoch | kurze Felder, Hinweis in der Hilfe; Weisung der Schule nötig | mittel | Offen |
 | Leistungsüberwachung von Mitarbeitenden | mittel | mittel | keine Auswertung je Person, Übersicht nur je Funktion | tief | Im Test |

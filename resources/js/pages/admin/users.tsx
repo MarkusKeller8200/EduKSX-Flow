@@ -27,6 +27,7 @@ type User = {
     email: string;
     role: string;
     functions: string[];
+    sites: string[];
     active: boolean;
     two_factor: boolean;
     last_login_on: string | null;
@@ -38,11 +39,13 @@ export default function Users({
     users,
     roles,
     functions,
+    sites,
     password,
 }: {
     users: User[];
     roles: Record<string, string>;
     functions: FlowFunction[];
+    sites: { code: string; name: string; active: boolean }[];
     password: { email: string; password: string } | null;
 }) {
     const [form, setForm] = useState<FormSpec | null>(null);
@@ -63,6 +66,20 @@ export default function Users({
             options: functionOptions(functions),
             hint: 'Bestimmen, welche Aufgaben und Abläufe das Konto sieht.',
         },
+        ...(sites.length > 0
+            ? ([
+                  {
+                      name: 'sites',
+                      label: 'Schulhäuser',
+                      type: 'multi',
+                      options: sites.map((s) => ({
+                          value: s.code,
+                          label: s.active ? s.name : `${s.name} (inaktiv)`,
+                      })),
+                      hint: 'Ohne Auswahl gilt das Konto für alle Schulhäuser.',
+                  },
+              ] satisfies FormField[])
+            : []),
     ];
     const create = () =>
         setForm({
@@ -80,6 +97,7 @@ export default function Users({
                 },
                 ...fields,
             ],
+            initial: { functions: [], sites: [] },
         });
     const edit = (user: User) =>
         setForm({
@@ -92,6 +110,7 @@ export default function Users({
                 name: user.name,
                 role: user.role,
                 functions: user.functions,
+                sites: user.sites,
             },
             payload: (values) => ({
                 ...values,
@@ -162,7 +181,25 @@ export default function Users({
                                 </span>
                             </TableCell>
                             <TableCell>{roles[u.role] ?? u.role}</TableCell>
-                            <TableCell>{u.functions.join(', ')}</TableCell>
+                            <TableCell>
+                                {u.functions.join(', ')}
+                                {sites.length > 0 ? (
+                                    <span className="block text-sm text-muted-foreground">
+                                        {u.sites.length > 0
+                                            ? u.sites
+                                                  .map(
+                                                      (code) =>
+                                                          sites.find(
+                                                              (s) =>
+                                                                  s.code ===
+                                                                  code,
+                                                          )?.name ?? code,
+                                                  )
+                                                  .join(', ')
+                                            : 'alle Schulhäuser'}
+                                    </span>
+                                ) : null}
+                            </TableCell>
                             <TableCell>
                                 {u.last_login_on ? day(u.last_login_on) : 'nie'}
                                 {u.two_factor ? null : (

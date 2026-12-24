@@ -113,6 +113,12 @@ export default function Help() {
                     jeder Änderung verlangt Flow eine frische Bestätigung mit
                     Passkey oder Code.
                 </p>
+                <p>
+                    Hat die Schule mehrere Schulhäuser, erfassen Sie diese unter
+                    «Schulhäuser» und teilen sie den Konten zu. Ein Konto sieht
+                    dann nur Abläufe seiner Schulhäuser und jene der ganzen
+                    Schule. Ohne Zuteilung sieht es alle Schulhäuser.
+                </p>
             </InfoSection>
         </InfoLayout>
     );
