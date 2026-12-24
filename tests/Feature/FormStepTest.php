@@ -12,7 +12,6 @@ use App\Support\Today;
 use App\Templates\TemplateChecker;
 use App\Templates\TemplateDiff;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Artisan;
 use Tests\Concerns\BuildsRuns;
 use Tests\TestCase;
 
@@ -83,9 +82,10 @@ final class FormStepTest extends TestCase
     {
         $run = $this->runForm();
         $before = RunStep::query()->where('run_id', $run->id)->pluck('title', 'code')->all();
-        Artisan::call('migrate:rollback', ['--step' => 1, '--force' => true]);
+        $migration = require database_path('migrations/2026_12_24_000200_add_form_fields_to_run_steps.php');
+        $migration->down();
         $this->assertSame('evidence', RunStep::query()->where('run_id', $run->id)->where('code', 'f')->value('step_type'));
-        Artisan::call('migrate', ['--force' => true]);
+        $migration->up();
         $this->assertSame($before, RunStep::query()->where('run_id', $run->id)->pluck('title', 'code')->all());
     }
 

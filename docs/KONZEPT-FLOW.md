@@ -366,11 +366,11 @@ Gemeinsame Prüfpunkte aller Module:
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
 | Fachliche Prüfung der 44 Schritte nach der [Prüfliste](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/prototypen/ablaufplanung/PRUEFLISTE.md); viele hängen an Geschäftsordnung, Personalverordnung und Gemeindeordnung der Schule | ZU PRÜFEN | Offen |
-| Ab wann dürfen Logins erstellt werden? Prototyp: T−21, gültig ab T−14 | OFFEN | Offen |
-| Wann wird beim Austritt was gesperrt? Prototyp: am Tag nach dem letzten Arbeitstag | OFFEN | Offen |
-| Welches Modul führt Schlüssel und Geräte? | OFFEN | Offen |
-| Vikariate und Schulsozialarbeit als eigene Vorlagen | OFFEN | Offen |
-| Teilaufgaben eines Termins als eigene Ablaufschritte führen? | OFFEN | Offen |
+| Ab wann dürfen Logins erstellt werden? 21 Tage vor dem Eintritt anlegen, gültig ab 14 Tage davor (wie die Vorlage) | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
+| Wann wird beim Austritt was gesperrt? Login und Zugänge am Tag nach dem letzten Arbeitstag (wie die Vorlage) | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
+| Welches Modul führt Schlüssel und Geräte? EduKSX-Shop, wie in den Vorlagen | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
+| Vikariate und Schulsozialarbeit als eigene Vorlagen? Vikariate bestehen (kantonal, kommunal). Schulsozialarbeit nur als Funktion beim Ein- und Austritt von Personal, keine Fälle von Lernenden | BESCHLOSSEN 24.12.2026 | Im Test |
+| Teilaufgaben eines Termins als eigene Ablaufschritte führen? Nein, sie bleiben in EduKSX-Planner; braucht es Zuständigkeit und Fristen, startet der Termin eine Vorlage | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | Gehört das Aufrufprotokoll zum Personaldossier (digitale Aktenführung ab 2029)? | ZU PRÜFEN | Offen |
 | Organisationseinheiten und Funktionspostfächer | OFFEN | Offen |
 | Kennzahlen (Stufe 4) erst mit Personalvertretung und Datenschutz | OFFEN | Offen |
@@ -394,6 +394,7 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 11. Verlauf
 
+- 2026-12-24: Fünf Fragen aus Abschnitt 9 per Kachel entschieden; «Schulsozialarbeit» als Funktion umgesetzt (Im Test).
 - 2026-12-24: E4, E9 und E10 per Kachel entschieden; Schrittart «Formular» und «Angaben berichtigen» umgesetzt (Im Test).
 - 2026-12-24: Anmeldung mit Passkey umgesetzt (AN13, noch ohne Pflicht), Nachweise zu den Prüfpunkten in Abschnitt 8. Dabei
   behoben: Schreibsperre bei gleichzeitigen Läufen, ein fehlerhafter Ablauf hielt alle auf, Konten liessen sich nicht löschen,

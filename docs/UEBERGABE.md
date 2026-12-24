@@ -55,7 +55,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
 - Passkey (#29); Nachweise zu den Prüfpunkten, Löschung der Konten, tägliche Sicherung, Wiederherstellung (#30).
 - Angaben berichtigen (E9, #32) und Schrittart «Formular» (E4, #33).
-- Offen: Entscheide aus [KONZEPT-FLOW](KONZEPT-FLOW.md) Abschnitt 9; Prüfpunkte, die auf EduKSX-Planner,
+- Entscheide zu Abschnitt 9; «Schulsozialarbeit» als Funktion (#35).
+- Offen: Rest aus [KONZEPT-FLOW](KONZEPT-FLOW.md) Abschnitt 9; Prüfpunkte, die auf EduKSX-Planner,
   andere Module oder Fachpersonen warten (Abschnitt 8).
 - EduKSX-Core schreibt Passkey-Ereignisse ohne Organisation ins Sicherheitsprotokoll. Flow zeigt sie darum in einer eigenen
   Ansicht «Passkeys und Befehle».
@@ -73,4 +74,7 @@ gehören zusätzlich in AGENTS.md.
 - Entscheid 2026-12-23: Steckbrief bestätigt, Blueprint auf `main` angewendet.
 - Entscheid 2026-12-24: E4 Schrittart «Formular» ja; E9 Angaben mit Begründung berichtigen; E10 laufende Abläufe bleiben auf
   ihrer Fassung.
+- Entscheid 2026-12-24 (Abschnitt 9): Login 21 Tage vor dem Eintritt anlegen, gültig ab 14 Tage davor; Sperre am Tag nach dem
+  letzten Arbeitstag; Schlüssel und Geräte bei EduKSX-Shop; Schulsozialarbeit nur als Funktion; Teilaufgaben bleiben in
+  EduKSX-Planner.
 - Entscheid 2026-12-24: Der Jahreskalender gehört zu EduKSX-Planner, nicht in Flow (E25).

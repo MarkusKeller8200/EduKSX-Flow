@@ -30,6 +30,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Geändert
 
 - An ein Modul gehen nur noch Angaben, die der Vorgang im Register nennt; die Prüfung der Vorlagen meldet überzählige (#30)
+- «Schulsozialarbeit» als Funktion beim Ein- und Austritt von Personal; der EduKSX-Standard «Eintritt» legt das Konto wie
+  die eigene Vorlage 21 Tage vorher an (#35)
 
 ### Behoben
 
