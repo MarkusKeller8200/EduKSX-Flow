@@ -10,9 +10,12 @@ use App\Models\JournalEntry;
 use App\Models\Notice;
 use App\Models\OperationCall;
 use App\Models\Run;
+use App\Models\Template;
+use App\Models\TemplateVersion;
 use App\Models\TriggerEvent;
 use App\Support\BaseData;
 use App\Support\Dates;
+use App\Templates\TemplateCatalog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\BuildsRuns;
 use Tests\TestCase;
@@ -117,6 +120,21 @@ final class EngineTest extends TestCase
         $this->finish($child, 'k');
         $this->assertSame(['a' => 'done'], $this->statuses($state));
         $this->assertSame('completed', $state->run->fresh()?->status);
+    }
+
+    /** KONZEPT-FLOW E8 */
+    public function test_subprocess_takes_the_version_valid_at_its_own_start(): void
+    {
+        $this->template('kind', [$this->step('alt')]);
+        $state = $this->start([$this->step('a'), $this->step('b', ['type' => 'subprocess', 'sub_template' => 'kind', 'predecessors' => ['a']])]);
+        $kind = Template::query()->where('code', 'kind')->firstOrFail();
+        TemplateVersion::query()->create(['template_id' => $kind->id, 'version_number' => 2, 'title' => $kind->title, 'released_at' => now(), 'change_reason' => 'Test', 'content' => [...$kind->content, 'steps' => [$this->step('neu')]]]);
+        app(TemplateCatalog::class)->flush();
+
+        $this->finish($state, 'a');
+        $child = Run::query()->where('parent_run_id', $state->run->id)->firstOrFail();
+        $this->assertSame(2, $child->template_version);
+        $this->assertSame(['neu'], array_keys(RunState::load($child)->steps->all()));
     }
 
     public function test_escalation_is_reported_once(): void

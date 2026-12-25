@@ -83,4 +83,6 @@ gehören zusätzlich in AGENTS.md.
 - Entscheid 2026-12-24: Flow führt Schulhäuser, bis EduKSX-Organization sie übernimmt (E26).
 - Entscheid 2026-12-24: E-Mail an Funktionspostfächer in Flow vorbereiten, ohne Namen (E13).
 - Entscheid 2026-12-24: Sammelstart (E11) und Prüfung des Funktionendiagramms als Hinweis (E18) umsetzen.
+- Entscheid 2026-12-25: kein grafischer Prozessdesigner (E3); ein Termin startet den Ablauf, sobald der erste Schritt fällig wird
+  (E7); Unterprozesse nehmen die Fassung bei ihrem Start (E8).
 - Entscheid 2026-12-24: Der Jahreskalender gehört zu EduKSX-Planner, nicht in Flow (E25).

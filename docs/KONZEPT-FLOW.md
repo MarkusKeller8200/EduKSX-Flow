@@ -179,12 +179,12 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | --- | --- | --- | --- | --- |
 | E1 | Engine oder weitere Vorlagen zuerst? | Engine zuerst | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E2 | Umfang Stufe 1 | Abschnitte 3.1 bis 3.4 | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
-| E3 | Grafischer Prozessdesigner | nein, Tabelle mit automatischem Ablaufbild | EMPFOHLEN | Offen |
+| E3 | Grafischer Prozessdesigner | nein, Tabelle mit automatischem Ablaufbild | BESCHLOSSEN 25.12.2026 | Erledigt 🟢 |
 | E4 | Eigene Art «Formular» | ja, mit einfachen Feldern (Text, Zahl, Datum, Auswahl) | BESCHLOSSEN 24.12.2026 | Im Test |
 | E5 | Wer darf eingreifen? | Prozessverantwortung je Vorlage | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E6 | Eskalation | unter Einstellungen pflegbar, vorgesetzte Rolle je Funktion | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
-| E7 | Vorlauf beim Start aus einem Termin | sobald der erste Schritt fällig wird | EMPFOHLEN | Offen |
-| E8 | Version eines Unterprozesses | beim Start des Unterprozesses | EMPFOHLEN | Offen |
+| E7 | Vorlauf beim Start aus einem Termin | sobald der erste Schritt fällig wird | BESCHLOSSEN 25.12.2026 | Im Test |
+| E8 | Version eines Unterprozesses | beim Start des Unterprozesses | BESCHLOSSEN 25.12.2026 | Im Test |
 | E9 | Kontext im laufenden Ablauf ändern | ja, mit Begründung, für offene Schritte | BESCHLOSSEN 24.12.2026 | Im Test |
 | E10 | Laufende Abläufe auf neue Version umstellen | nein, sie laufen nach ihrer Fassung fertig | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | E11 | Sammelstart für mehrere Personen | ja: ein Ablauf je Eintrag, alle oder keiner (3.2) | BESCHLOSSEN 24.12.2026 | Im Test |
@@ -431,6 +431,7 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 11. Verlauf
 
+- 2026-12-25: E3, E7 und E8 per Kachel beschlossen, wie sie umgesetzt sind.
 - 2026-12-24: Sammelstart (E11) und Auffälligkeiten im Funktionendiagramm (E18) per Kachel beschlossen und umgesetzt (Im Test).
 - 2026-12-24: Fünf Fragen aus Abschnitt 9 per Kachel entschieden; «Schulsozialarbeit» als Funktion umgesetzt (Im Test).
 - 2026-12-24: Hinweise an Funktionspostfächer per Kachel beschlossen und umgesetzt (3.3, E13, Im Test).
