@@ -197,6 +197,14 @@ export type TemplateContent = {
     triggers: Trigger[];
 };
 
+/** Kennzahlen einer Vorlage, erst ab der Mindestzahl abgeschlossener Abläufe. */
+export type TemplateFigures = {
+    completed: number;
+    cancelled: number;
+    median_days: number;
+    on_time_percent: number;
+};
+
 export type TemplateSummary = {
     code: string;
     title: string;

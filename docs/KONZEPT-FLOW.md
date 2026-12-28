@@ -176,28 +176,29 @@ Klasse C (ergänzende Quelle).
 
 ### 3.9 Kennzahlen je Vorlage
 
-**Status: EMPFOHLEN, Umsetzung erst nach Freigabe.** Beschlossen ist nur der Rahmen (28.12.2026): je Vorlage, nie je Person
-oder Funktion.
+**Status: BESCHLOSSEN 28.12.2026, umgesetzt (#54, Im Test).** Je Vorlage, nie je Person oder Funktion.
 
 Zweck: erkennen, welche Vorlage zu knappe Fristen oder zu viele Schritte hat. Kein Zweck ist, die Arbeit von Personen zu messen.
 
 | Kennzahl je Vorlage | Berechnung | Status |
 | --- | --- | --- |
-| Abgeschlossene und abgebrochene Abläufe | Anzahl im Zeitraum, nach dem Tag des Abschlusses | Offen |
-| Dauer | mittlerer Wert (Median) der Tage vom Start bis zum Abschluss, ohne abgebrochene Abläufe | Offen |
-| Fristgerechte Abläufe | Anteil der abgeschlossenen Abläufe, in denen kein Schritt nach seiner Frist erledigt wurde | Offen |
+| Abgeschlossene und abgebrochene Abläufe | Anzahl im Zeitraum, nach dem Tag des Abschlusses | Im Test |
+| Dauer | mittlerer Wert (Median) der Tage vom Start bis zum Abschluss, ohne abgebrochene Abläufe | Im Test |
+| Fristgerechte Abläufe | Anteil der abgeschlossenen Abläufe, in denen kein Schritt nach seiner Frist erledigt wurde | Im Test |
 
 | Regel | Grund | Status |
 | --- | --- | --- |
-| Keine Werte je Schritt | Ein Schritt gehört zu einer Funktion, und die besetzt oft eine einzige Person. | Offen |
-| Keine Werte je Schulhaus, Konto, Funktion oder Name, auch nicht als Filter | wie oben | Offen |
-| Werte erst ab fünf abgeschlossenen Abläufen im Zeitraum, sonst «zu wenige Abläufe» | Einzelne Fälle lassen sich sonst erkennen. | Offen |
-| Zeitraum: letzte 12 Monate oder letztes Kalenderjahr, keine freie Wahl | Mit freien Zeiträumen liessen sich einzelne Abläufe herausrechnen. | Offen |
-| Flow rechnet beim Aufruf und speichert nichts; nach 730 Tagen fallen gelöschte Abläufe weg | keine neue Datensammlung | Offen |
-| Kein Export und keine API | keine Weitergabe an andere Auswertungen | Offen |
-| Sicht nur mit dem Recht, Vorlagen zu bearbeiten, und ohne Zuteilung zu einem Schulhaus | Wer nur ein Schulhaus sieht, sähe sonst Werte der ganzen Schule. | Offen |
+| Keine Werte je Schritt | Ein Schritt gehört zu einer Funktion, und die besetzt oft eine einzige Person. | Im Test |
+| Keine Werte je Schulhaus, Konto, Funktion oder Name, auch nicht als Filter | wie oben | Im Test |
+| Werte erst ab fünf abgeschlossenen Abläufen im Zeitraum, sonst «zu wenige Abläufe» | Einzelne Fälle lassen sich sonst erkennen. | Im Test |
+| Zeitraum: letzte 12 Monate oder letztes Kalenderjahr, keine freie Wahl | Mit freien Zeiträumen liessen sich einzelne Abläufe herausrechnen. | Im Test |
+| Flow rechnet beim Aufruf und speichert nichts; nach 730 Tagen fallen gelöschte Abläufe weg | keine neue Datensammlung | Im Test |
+| Kein Export und keine API | keine Weitergabe an andere Auswertungen | Im Test |
+| Sicht nur mit dem Recht, Vorlagen zu bearbeiten, und ohne Zuteilung zu einem Schulhaus | Wer nur ein Schulhaus sieht, sähe sonst Werte der ganzen Schule. | Im Test |
 
-Ort: eine Spalte und ein kleiner Abschnitt bei der Vorlage, keine eigene Seite. Vor dem Echtbetrieb nehmen
+Ort: eine Zeile auf der Karte in der Liste (letzte 12 Monate) und der Abschnitt «Kennzahlen» bei der Vorlage, keine eigene
+Seite. Übersprungene Schritte zählen nicht als verspätet. Grundlage ist § 9 Abs. 2 IDG (nicht personenbezogener Zweck, keine
+Rückschlüsse auf Personen); eine Fachperson bestätigt es noch. Vor dem Echtbetrieb nehmen
 Personalvertretung und Datenschutz Stellung.
 
 ## 4. Entscheide
@@ -233,7 +234,7 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | E25 | Ort des Jahreskalenders | in `planner`: Termine, Ferien, Zeitregeln und Ansichten. Flow nutzt sie als Auslöser und Frist und zeigt sie an | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
 | E26 | Schulhäuser | in Flow, bis ein anderes Modul sie führt (welches, ist ZU PRÜFEN: Das Modulregister nennt dafür noch keines); Zuteilung je Konto, Schulhaus je Ablauf | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
 | E27 | Aufrufprotokoll und Personaldossier | gehört nicht dazu: Es ist ein technischer Nachweis und wird 730 Tage nach Abschluss gelöscht, Akten liegen im Dossier. Vorbehalt: Bestätigung durch eine Fachperson vor dem Echtbetrieb (ZU PRÜFEN) | BESCHLOSSEN 28.12.2026 | Offen |
-| E28 | Kennzahlen | nur je Vorlage, nie je Person oder Funktion (3.9); Umsetzung erst nach Freigabe des Konzepts | BESCHLOSSEN 28.12.2026 | Offen |
+| E28 | Kennzahlen | nur je Vorlage, nie je Person oder Funktion (3.9) | BESCHLOSSEN 28.12.2026 | Im Test |
 
 ## 5. Abgleich mit EduKSX-Architektur
 
@@ -441,7 +442,7 @@ Gemeinsame Prüfpunkte aller Module:
 | Gehört das Aufrufprotokoll zum Personaldossier (digitale Aktenführung ab 2029)? Nein, unter Vorbehalt (E27); eine Fachperson bestätigt es vor dem Echtbetrieb | BESCHLOSSEN 28.12.2026 | Offen |
 | Braucht Flow Organisationseinheiten? Ja, Schulhäuser (3.7, E26) | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
 | Funktionspostfächer für Mitteilungen per E-Mail? Ja, ausgeschaltet vorbereiten (3.3, E13) | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
-| Kennzahlen (Stufe 4)? Nur je Vorlage, ohne Personen (E28, 3.9); vor dem Echtbetrieb mit Personalvertretung und Datenschutz | BESCHLOSSEN 28.12.2026 | Offen |
+| Kennzahlen (Stufe 4)? Nur je Vorlage, ohne Personen (E28, 3.9); vor dem Echtbetrieb mit Personalvertretung und Datenschutz | BESCHLOSSEN 28.12.2026 | Im Test |
 
 ## 10. Quellen
 
@@ -462,6 +463,7 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 11. Verlauf
 
+- 2026-12-28: Kennzahlen je Vorlage per Kachel freigegeben und umgesetzt (3.9, #54, Im Test).
 - 2026-12-28: Abgleich mit dem Modulregister (#45): `staffing` in EduKSX-Staffing, Abgrenzung zu `planner` in Abschnitt 1,
   Funktionendiagramm später in EduKSX-Orgchart (E15).
 - 2026-12-28: Quellen und Fristen der 44 Schritte per Kachel entschieden (FLW-P-01, [Prüfliste](PRUEFUNG-QUELLEN.md)). Unveränderte

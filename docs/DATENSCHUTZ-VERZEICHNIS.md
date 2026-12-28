@@ -23,6 +23,7 @@ Stand: 2026-12-24 · Modulversion: 0.1.0 (Entwicklung) · Verantwortlich (Modul)
 | --- | --- | --- | --- | --- | --- | --- |
 | Abläufe planen und führen | Mitarbeitende, Lernende (nur soweit der Ablauf sie betrifft) | Name, Funktion, Daten und Angaben aus den Startfeldern, Ergebnisse der Schritte, Begründungen | `runs`, `run_steps`, `run_journal_entries`, `notices` | Konten mit beteiligter Funktion, Schulverwaltung und Schulleitung | 730 Tage nach Abschluss, Mitteilungen 365 Tage | Im Test |
 | Vorgänge in anderen Modulen aufrufen | wie oben | nur die Angaben, die der Vorgang nennt | `operation_calls` | das aufgerufene Modul | mit dem Ablauf | Im Test |
+| Kennzahlen je Vorlage (Fristen und Umfang prüfen) | keine: nur Anzahl, Dauer und Anteil je Vorlage, ab fünf Abläufen | keine Personendaten im Ergebnis | gerechnet aus `runs` und `run_steps`, nicht gespeichert | wer Vorlagen der ganzen Schule bearbeitet | keine Speicherung | Im Test |
 | Ereignisse melden | – | nur Kennungen, keine Namen | `outgoing_events` | eingetragene Module | 30 Tage | Im Test |
 | Anmeldung und Rechte | Mitarbeitende mit Konto | Name, E-Mail, Rolle, Funktionen, Tag der letzten Anmeldung; Passkeys mit Bezeichnung des Geräts und öffentlichem Schlüssel, nie Fingerabdruck oder Gesicht | `users`, `sessions`, `auth_passkeys` | Administration | nach dem Sperren von Hand, spätestens 365 Tage danach | Im Test |
 | Nachweis und Sicherheit | Mitarbeitende mit Konto | wer was wann geändert hat | `data_changes`, `security_events` | Administration | nach Vorgabe des Core | Im Test |

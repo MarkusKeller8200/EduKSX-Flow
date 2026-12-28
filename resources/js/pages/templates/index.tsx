@@ -12,17 +12,19 @@ import {
 import ViewLinks from '@/components/view-links';
 import AppLayout from '@/layouts/app-layout';
 import { matches, plural } from '@/lib/format';
-import type { TemplateSummary } from '@/types/flow';
+import type { TemplateFigures, TemplateSummary } from '@/types/flow';
 import type { SharedProps } from '@/types/shared';
 
 export default function Templates({
     archived,
     templates,
     groups,
+    statistics,
 }: {
     archived: boolean;
     templates: TemplateSummary[];
     groups: string[];
+    statistics: Record<string, TemplateFigures> | null;
 }) {
     const { auth } = usePage<SharedProps>().props;
     const [query, setQuery] = useState('');
@@ -100,7 +102,10 @@ export default function Templates({
                                 .filter((t) => t.group === group)
                                 .map((t) => (
                                     <li key={t.code}>
-                                        <TemplateCard template={t} />
+                                        <TemplateCard
+                                            template={t}
+                                            figures={statistics?.[t.code]}
+                                        />
                                     </li>
                                 ))}
                         </ul>
@@ -112,7 +117,13 @@ export default function Templates({
     );
 }
 
-function TemplateCard({ template: t }: { template: TemplateSummary }) {
+function TemplateCard({
+    template: t,
+    figures,
+}: {
+    template: TemplateSummary;
+    figures?: TemplateFigures;
+}) {
     return (
         <Link
             href={`/vorlagen/${t.code}`}
@@ -124,6 +135,13 @@ function TemplateCard({ template: t }: { template: TemplateSummary }) {
                 Version {t.version}, {plural(t.steps, 'Schritt', 'Schritte')}
                 {t.active_runs > 0 ? `, ${t.active_runs} laufend` : ''}
             </span>
+            {figures ? (
+                <span className="text-xs text-muted-foreground">
+                    Letzte 12 Monate: {figures.completed} abgeschlossen,{' '}
+                    {plural(figures.median_days, 'Tag', 'Tage')} Dauer,{' '}
+                    {figures.on_time_percent} % fristgerecht
+                </span>
+            ) : null}
             <span className="flex flex-wrap gap-1">
                 <TemplateBadge status={t.status} />
                 <FindingBadges {...t} />

@@ -6,6 +6,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Neu
+
+- Kennzahlen je Vorlage: abgeschlossene und abgebrochene Abläufe, mittlere Dauer und Anteil fristgerechter Abläufe, ab fünf
+  Abläufen und ohne Angaben zu Personen, Funktionen oder Schulhäusern (#54)
+
 ### Geändert
 
 - Ablaufvorlagen: Quellen und Fristen von 44 Schritten geklärt, mit Paragraf oder Gemeinderegel. Unveränderte Vorlagen erhalten
