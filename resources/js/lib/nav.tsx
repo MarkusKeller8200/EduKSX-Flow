@@ -71,6 +71,12 @@ const ICONS: Record<string, ComponentType<{ className?: string }>> = {
     Zap,
 };
 
+/** Kurzwort unter dem Symbol der eingeklappten Seitenleiste, wo der Name zu lang ist */
+const SHORT: Record<string, string> = {
+    Organisation: 'Schule',
+    Administration: 'Admin',
+};
+
 export const PAGES = pages as Page[];
 
 export const INFO_PAGES = PAGES.filter((p) => p.group === 'Info' && !p.via);
@@ -104,6 +110,7 @@ export function navGroups(auth: Auth | null): NavGroup[] {
             groups.push({
                 id: page.group,
                 label: page.group,
+                short: SHORT[page.group],
                 icon: icon(page.icon),
                 items: [link],
             });

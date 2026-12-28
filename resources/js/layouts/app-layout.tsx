@@ -3,7 +3,6 @@ import {
     BrandWordmark,
     Breadcrumbs,
     Button,
-    EduksxIcon,
     NativeSelect,
     PageHeader,
     SidebarLayout,
@@ -72,13 +71,13 @@ export default function AppLayout({
                 header={
                     <InertiaLinks>
                         <SideNavHeader
+                            module="flow"
                             brand={
                                 <BrandWordmark
                                     brand="education"
                                     suffix="Flow"
                                 />
                             }
-                            mark={<EduksxIcon name="flow" size={28} />}
                             organization={organization || undefined}
                             homeHref="/"
                         />

@@ -14,6 +14,8 @@ export default function Footer({
             {...footer}
             stage={footer.stage === 'dev' ? 'DEV' : footer.stage}
             build={footer.build ?? undefined}
+            pagesUrl={footer.pagesUrl ?? undefined}
+            sponsorUrl={footer.sponsorUrl ?? undefined}
             issuesUrl={footer.issuesUrl ?? undefined}
             widthClassName={widthClassName}
         />

@@ -27,7 +27,8 @@
 | Aufrufe an echte Module | Die anderen Module melden noch keine Vorgänge. Bis dahin erzeugt die Simulation erfundene Ergebnisse, in Produktion erfasst eine Person die Rückmeldung. | Offen |
 | Passkey als Pflicht, Notfallkonten | AN13; braucht einen Mailversand für die Wiederherstellung | Offen |
 | Anmeldung über den Mandanten der Schule | AN12, vor dem Echtbetrieb | Offen |
-| Bausteine `Sitemap` und `RightsOverview` aus `@eduksx/ui` | Fehlen in der stabilen Version 0.13; Flow hat die Sitemap bis dahin selbst gebaut. | Offen |
+| Bausteine `Sitemap` und `RightsOverview` aus `@eduksx/ui` | Seit `@eduksx/ui` 0.18.0 verfügbar (`RightsOverview` unter `experimental`); Flow nutzt noch die eigene Sitemap. | Offen |
+| Stile «Campus» und «Bühne» | Brauchen die Titelschrift Space Grotesk, die Flow nicht ausliefert. Wählbar sind Klassisch und Clay. | Offen |
 | Einbindung von EduKSX-Glossary (MV6) | Erst nach den Auflagen des Datenschutzes; bewusste Abweichung bis dahin. | Offen |
 | Fristen nach Schultagen statt Kalendertagen (FLW-NF-05) | braucht EduKSX-Planner | Offen |
 | Unterschied je Paragraf aus EduKSX-Codex | braucht Codex #46; heute Meldung von Hand oder über die API | Offen |

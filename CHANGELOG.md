@@ -36,6 +36,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - An ein Modul gehen nur noch Angaben, die der Vorgang im Register nennt; die Prüfung der Vorlagen meldet überzählige (#30)
 - «Schulsozialarbeit» als Funktion beim Ein- und Austritt von Personal; der EduKSX-Standard «Eintritt» legt das Konto wie
   die eigene Vorlage 21 Tage vorher an (#35)
+- Oberfläche mit `@eduksx/ui` 0.18.0: Symbol von Flow oben links, eingeklappte Seitenleiste mit Kurzwort je Hauptmenü,
+  Pflichtlinks der Fusszeile in der gemeinsamen Reihenfolge, Stil «Clay» und Modul-Symbole im Fenster «Erscheinungsbild»,
+  drei EduKSX-Farben in den Katalogen (#47)
 
 ### Behoben
 

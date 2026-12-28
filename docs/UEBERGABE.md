@@ -51,6 +51,12 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-28 – Blueprint 0.17.0 und UI 0.18.0
+
+- Blueprint 0.17.0 über den Update-PR 46; `@eduksx/ui` von 0.13.0 auf 0.18.0 (#47).
+- `resources/views/partials/color-scheme.blade.php` ist eine Kopie von `colorSchemeInitScript()`: bei jedem UI-Update abgleichen.
+- Offen: Stile «Campus» und «Bühne» (Schrift Space Grotesk), siehe [PROJEKTSTAND.md](PROJEKTSTAND.md).
+
 ### Sitzung 2026-12-24 – Offene Punkte aus dem Konzept
 
 - Passkey (#29); Nachweise zu den Prüfpunkten, Löschung der Konten, tägliche Sicherung, Wiederherstellung (#30).
