@@ -29,9 +29,10 @@ import FormDialog, { REASON } from '@/components/form-dialog';
 import type { FormSpec, Option } from '@/components/form-dialog';
 import SourceText from '@/components/source-text';
 import { ReviewBadge, TemplateBadge } from '@/components/template-badges';
+import ViewLinks from '@/components/view-links';
 import { fieldLabel } from '@/lib/operation-fields';
 import AppLayout from '@/layouts/app-layout';
-import { day, DEADLINE_TYPES, offset } from '@/lib/format';
+import { day, DEADLINE_TYPES, offset, plural } from '@/lib/format';
 import {
     basicsForm,
     entries,
@@ -45,6 +46,7 @@ import type { EditContext, EditorOptions } from '@/lib/template-forms';
 import type {
     TemplateContent,
     TemplateField,
+    TemplateFigures,
     TemplateStep,
     TemplateSummary,
 } from '@/types/flow';
@@ -69,6 +71,11 @@ type Version = {
     released_by: string | null;
     reason: string;
     steps: number;
+};
+type Statistics = {
+    period: { key: '12-monate' | 'vorjahr'; from: string; to: string };
+    minimum: number;
+    figures: TemplateFigures | null;
 };
 type Review = {
     id: string;
@@ -99,6 +106,7 @@ export default function ShowTemplate({
     versions,
     local_changes,
     comparison,
+    statistics,
     reviews,
     options,
 }: {
@@ -106,6 +114,7 @@ export default function ShowTemplate({
     versions: Version[];
     local_changes: Diff | null;
     comparison: { from: string; to: string; choices: Option[]; diff: Diff };
+    statistics: Statistics | null;
     reviews: Review[];
     options: EditorOptions;
 }) {
@@ -319,6 +328,7 @@ export default function ShowTemplate({
                     />
                 </CardContent>
             </Card>
+            {statistics ? <StatisticsCard url={url} {...statistics} /> : null}
             <Tabs
                 label="Teile der Vorlage"
                 tabs={[
@@ -1134,5 +1144,78 @@ function Versions({
                 </Section>
             ) : null}
         </div>
+    );
+}
+
+function StatisticsCard({
+    url,
+    period,
+    minimum,
+    figures,
+}: Statistics & { url: string }) {
+    return (
+        <Card>
+            <CardHeader
+                title="Kennzahlen"
+                description={`${day(period.from)} bis ${day(period.to)}, ganze Schule. Sie zeigen, ob Fristen und Umfang der Vorlage passen.`}
+            />
+            <CardContent className="flex flex-col items-start gap-4">
+                <ViewLinks
+                    label="Zeitraum"
+                    links={[
+                        {
+                            href: url,
+                            label: 'Letzte 12 Monate',
+                            current: period.key === '12-monate',
+                        },
+                        {
+                            href: `${url}?zeitraum=vorjahr`,
+                            label: `Jahr ${Number(day(period.to).slice(-4)) - (period.key === 'vorjahr' ? 0 : 1)}`,
+                            current: period.key === 'vorjahr',
+                        },
+                    ]}
+                />
+                {figures ? (
+                    <Facts
+                        items={[
+                            {
+                                label: 'Abgeschlossen',
+                                value: plural(
+                                    figures.completed,
+                                    'Ablauf',
+                                    'Abläufe',
+                                ),
+                            },
+                            {
+                                label: 'Abgebrochen',
+                                value: plural(
+                                    figures.cancelled,
+                                    'Ablauf',
+                                    'Abläufe',
+                                ),
+                            },
+                            {
+                                label: 'Mittlere Dauer (Median)',
+                                value: plural(
+                                    figures.median_days,
+                                    'Tag',
+                                    'Tage',
+                                ),
+                            },
+                            {
+                                label: 'Alle Schritte fristgerecht',
+                                value: `${figures.on_time_percent} % der abgeschlossenen Abläufe`,
+                            },
+                        ]}
+                    />
+                ) : (
+                    <p className="text-sm text-muted-foreground">
+                        Zu wenige Abläufe: Werte erscheinen ab {minimum}{' '}
+                        abgeschlossenen Abläufen im Zeitraum, damit sich
+                        einzelne Fälle nicht erkennen lassen.
+                    </p>
+                )}
+            </CardContent>
+        </Card>
     );
 }

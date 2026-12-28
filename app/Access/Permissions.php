@@ -66,6 +66,12 @@ final class Permissions
         return $map;
     }
 
+    /** Kennzahlen gelten für die ganze Schule; wer einem Schulhaus zugeteilt ist, sieht sie darum nicht (KONZEPT-FLOW 3.9). */
+    public function seesStatistics(): bool
+    {
+        return $this->allows('templates.edit') && $this->sites->own() === null;
+    }
+
     /** Alle Abläufe der eigenen Schulhäuser */
     public function seesAllRuns(): bool
     {

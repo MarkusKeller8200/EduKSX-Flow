@@ -34,7 +34,7 @@
 | Unterschied je Paragraf aus EduKSX-Codex | braucht Codex #46; heute Meldung von Hand oder über die API | Offen |
 | Datenschutz-Folgenabschätzung | Entwurf liegt vor, Prüfung durch Fachperson fehlt (#3) | Offen |
 | Fachliche Prüfung der Quellen (FLW-P-01, #51) | Die 44 Schritte sind entschieden ([Prüfliste](PRUEFUNG-QUELLEN.md)). Es fehlen die Gemeinderegel zu den Offerten und die Bestätigung durch eine Fachperson. | In Arbeit |
-| Kennzahlen je Vorlage | Konzept 3.9 liegt vor, Umsetzung erst nach Freigabe | Offen |
+| Kennzahlen je Vorlage | Umgesetzt (#54, Konzept 3.9). Vor dem Echtbetrieb nehmen Personalvertretung und Datenschutz Stellung. | Im Test |
 | Verschlüsselte Sicherung ausserhalb des Servers | vor dem Echtbetrieb | Offen |
 | Angaben für den Server (APP_URL, DEPLOY_HOST, DEPLOY_USER, DEPLOY_PFAD, Deploy-Key) | erst nötig, wenn Flow auf einem Server läuft | Offen |
 | Einstellungen des Repositorys | seit 2026-12-24 gesetzt, auch die Punkte von Hand (#4) | 🟢 Erledigt |

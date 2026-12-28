@@ -17,6 +17,7 @@ use App\Models\Template;
 use App\Models\TemplateReview;
 use App\Models\TemplateVersion;
 use App\Presentation\TemplateView;
+use App\Templates\Statistics;
 use App\Templates\Steering;
 use App\Templates\TemplateDiff;
 use Illuminate\Http\RedirectResponse;
@@ -27,7 +28,7 @@ use Inertia\Response;
 
 class TemplateController extends Controller
 {
-    public function __construct(private readonly Permissions $permissions, private readonly TemplateView $view, private readonly Steering $steering, private readonly ActiveFunction $function) {}
+    public function __construct(private readonly Permissions $permissions, private readonly TemplateView $view, private readonly Steering $steering, private readonly ActiveFunction $function, private readonly Statistics $statistics) {}
 
     public function index(Request $request): Response
     {
@@ -36,6 +37,7 @@ class TemplateController extends Controller
         return Inertia::render('templates/index', [
             'archived' => $archived,
             'templates' => $this->summaries($archived),
+            'statistics' => $this->permissions->seesStatistics() ? $this->figuresByCode() : null,
             'groups' => Template::query()->distinct()->orderBy('template_group')->pluck('template_group'),
         ]);
     }
@@ -50,6 +52,7 @@ class TemplateController extends Controller
             'versions' => $versions,
             'local_changes' => $template->origin_base === null ? null : TemplateDiff::steps($template->origin_base['steps'] ?? [], $template->content['steps'] ?? []),
             'comparison' => $this->comparison($template, $request),
+            'statistics' => $this->permissions->seesStatistics() ? $this->figures($template, $request) : null,
             'reviews' => TemplateReview::query()->where('template_id', $template->id)->orderByDesc('reviewed_on')->get(['id', 'reviewed_on', 'outcome', 'remark', 'occasion'])->toArray(),
             'options' => [
                 'functions' => $this->view->functions(),
@@ -61,6 +64,22 @@ class TemplateController extends Controller
                 'categories' => Steering::CATEGORIES, 'protection' => Steering::PROTECTION,
             ],
         ]);
+    }
+
+    /** @return array<string, mixed> Kennzahlen der Vorlage; ohne Werte, wenn es zu wenige Abläufe sind */
+    private function figures(Template $template, Request $request): array
+    {
+        $period = Statistics::period($request->query('zeitraum'));
+
+        return ['period' => $period, 'minimum' => Statistics::MINIMUM, 'figures' => $this->statistics->figures($period, $template->id)[$template->id] ?? null];
+    }
+
+    /** @return object Kürzel der Vorlage → Kennzahlen der letzten 12 Monate */
+    private function figuresByCode(): object
+    {
+        $figures = $this->statistics->figures(Statistics::period(Statistics::RECENT));
+
+        return (object) Template::query()->whereIn('id', array_keys($figures))->pluck('id', 'code')->map(fn (string $id): array => $figures[$id])->all();
     }
 
     /**
