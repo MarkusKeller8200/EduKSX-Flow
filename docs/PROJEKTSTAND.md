@@ -1,24 +1,24 @@
 # EduKSX-Flow – Projektstand
 
-> Stand 2026-12-24: Version 0.1.0 ist umgesetzt und im Test. Kein Release, kein Echtbetrieb, nur erfundene Daten.
+> Stand 2026-12-28: Version 0.1.0 ist getestet und wird veröffentlicht. Kein Echtbetrieb, nur erfundene Daten.
 
 ## Umgesetzt
 
 | Bereich | Stand | Seit Version | Konzept |
 | --- | --- | --- | --- |
-| Abläufe, Aufgaben, Fristen, Eingriffe, Protokolle | Im Test | 0.1.0 | [KONZEPT-FLOW](KONZEPT-FLOW.md) 3.1–3.5 |
-| Vorlagen, Bibliothek, Prozesslenkung, Rechtsgrundlagen | Im Test | 0.1.0 | 3.1, 3.6, 3.8 |
-| Funktionendiagramm und Kataloge | Im Test | 0.1.0 | 3.7 |
-| Auslöser, API, Ereignisse | Im Test | 0.1.0 | 3.3, 7 |
-| Anmeldung, Administration, öffentliche Seiten | Im Test | 0.1.0 | 5, 7 |
-| Angaben berichtigen, Schrittart «Formular» | Im Test | 0.1.0 | 3.1, 3.4 |
-| Schulhäuser | Im Test | 0.1.0 | 3.7 |
-| Hinweise an Funktionspostfächer, ausgeschaltet | Im Test | 0.1.0 | 3.3 |
-| Sammelstart | Im Test | 0.1.0 | 3.2 |
-| Auffälligkeiten im Funktionendiagramm | Im Test | 0.1.0 | 3.7 |
-| Passkey und «Mein Konto» | Im Test | 0.1.0 | 8 (G-05) |
-| Nachweise zu den Prüfpunkten, tägliche Sicherung, Wiederherstellung | Im Test | 0.1.0 | 8 |
-| Docker-Image und Script | Im Test | 0.1.0 | – |
+| Abläufe, Aufgaben, Fristen, Eingriffe, Protokolle | 🟢 Erledigt | 0.1.0 | [KONZEPT-FLOW](KONZEPT-FLOW.md) 3.1–3.5 |
+| Vorlagen, Bibliothek, Prozesslenkung, Rechtsgrundlagen | 🟢 Erledigt | 0.1.0 | 3.1, 3.6, 3.8 |
+| Funktionendiagramm und Kataloge | 🟢 Erledigt | 0.1.0 | 3.7 |
+| Auslöser, API, Ereignisse | 🟢 Erledigt | 0.1.0 | 3.3, 7 |
+| Anmeldung, Administration, öffentliche Seiten | 🟢 Erledigt | 0.1.0 | 5, 7 |
+| Angaben berichtigen, Schrittart «Formular» | 🟢 Erledigt | 0.1.0 | 3.1, 3.4 |
+| Schulhäuser | 🟢 Erledigt | 0.1.0 | 3.7 |
+| Hinweise an Funktionspostfächer, ausgeschaltet | 🟢 Erledigt | 0.1.0 | 3.3 |
+| Sammelstart | 🟢 Erledigt | 0.1.0 | 3.2 |
+| Auffälligkeiten im Funktionendiagramm | 🟢 Erledigt | 0.1.0 | 3.7 |
+| Passkey und «Mein Konto» | 🟢 Erledigt | 0.1.0 | 8 (G-05) |
+| Nachweise zu den Prüfpunkten, tägliche Sicherung, Wiederherstellung | 🟢 Erledigt | 0.1.0 | 8 |
+| Docker-Image und Script | 🟢 Erledigt | 0.1.0 | – |
 
 ## Offen bzw. geplant
 

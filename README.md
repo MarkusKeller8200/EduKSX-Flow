@@ -4,7 +4,7 @@ Wiederkehrende Abläufe einer Schule planen und führen: wer macht was bis wann,
 einen Vorgang in einem anderen Modul der EduKSX-Plattform aufrufen. Für Schulverwaltung, Schulleitung und Behörden im Kanton
 Zürich.
 
-**Stand:** Version 0.1.0 in Entwicklung, nur mit erfundenen Daten. Noch nicht für den Echtbetrieb freigegeben.
+**Stand:** Version 0.1.0, nur mit erfundenen Daten. Noch nicht für den Echtbetrieb freigegeben.
 
 ![Seite «Meine Aufgaben»](public/hilfe-bilder/aufgaben.png)
 

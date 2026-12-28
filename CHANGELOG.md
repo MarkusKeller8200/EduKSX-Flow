@@ -6,6 +6,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### In Kürze
+
+Flow hilft der Schule, wiederkehrende Abläufe zu planen und zu erledigen. Jede Person sieht ihre Aufgaben mit Frist.
+Diese Version ist zum Ausprobieren gedacht: Bitte nur erfundene Daten verwenden.
+
 ### Neu
 
 - Abläufe: Start mit Vorschau, Ablaufmotor mit neun Schrittarten, Zweigen und Unterprozessen, Fristen mit Eskalation, Eingriffe
