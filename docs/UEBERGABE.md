@@ -27,6 +27,12 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 | #24 | 0.2.0 | – | Fremdkomponenten: Änderungen prüfen |
 | #51 | 0.2.0 | `_3 Beta-Test` | Quellen und Fristen der 44 Schritte ([Prüfliste](PRUEFUNG-QUELLEN.md)) |
 | #54 | 0.2.0 | `_3 Beta-Test` | Kennzahlen je Vorlage (Konzept 3.9) |
+| #56 | 0.2.0 | `triage` | Neuerungen für 0.2.0 testen (#51 und #54) |
+| #57 | 0.2.0 | `triage` | Gemeinderegel zu den Offerten eintragen; der Text der Regel fehlt noch |
+| #58 | 0.2.0 | `triage` | Quellen und Fristen fachlich bestätigen lassen, dazu 10 Schritte der Bibliothek |
+| #59 | 0.2.0 | `triage` | Bausteine `Sitemap` und `RightsOverview`, Stile «Campus» und «Bühne» |
+| #60 | 0.2.0 | `triage` | Andere EduKSX-Module anbinden |
+| #61 | 0.2.0 | `triage` | Voraussetzungen für den Echtbetrieb |
 
 Alle umgesetzten Issues (#5 bis #22, #29, #30, #32, #33, #35, #37, #39, #41, #42, #47) sind geschlossen und liegen im
 Meilenstein 0.1.0; #45 ist geschlossen und liegt in 0.2.0. Die Meilensteine 0.3.0 bis 0.5.0 sind leer.
@@ -62,8 +68,7 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 - 44 Schritte mit «ZU PRÜFEN» entschieden und eingetragen (#51); Aufrufprotokoll nicht im Personaldossier (E27, unter Vorbehalt);
   Kennzahlen nur je Vorlage (E28, Konzept 3.9), freigegeben und umgesetzt (#54).
 - Abhängigkeiten erneuert (#24), `setup-php` 2.41.0.
-- Offen: Gemeinderegel zu den Offerten, Bestätigungen durch Fachpersonen; Kennzahlen vor dem Echtbetrieb mit
-  Personalvertretung und Datenschutz klären.
+- Beide Neuerungen laufen auf dem lokalen Testsystem. Alles Offene steht in den Issues #56 bis #61.
 
 ### Sitzung 2026-12-28 – Release 0.1.0
 

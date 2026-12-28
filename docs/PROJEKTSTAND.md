@@ -24,19 +24,19 @@
 
 | Punkt | Warum | Status |
 | --- | --- | --- |
-| Aufrufe an echte Module | Die anderen Module melden noch keine Vorgänge. Bis dahin erzeugt die Simulation erfundene Ergebnisse, in Produktion erfasst eine Person die Rückmeldung. | Offen |
-| Passkey als Pflicht, Notfallkonten | AN13; braucht einen Mailversand für die Wiederherstellung | Offen |
-| Anmeldung über den Mandanten der Schule | AN12, vor dem Echtbetrieb | Offen |
-| Bausteine `Sitemap` und `RightsOverview` aus `@eduksx/ui` | Seit `@eduksx/ui` 0.18.0 verfügbar (`RightsOverview` unter `experimental`); Flow nutzt noch die eigene Sitemap. | Offen |
-| Stile «Campus» und «Bühne» | Brauchen die Titelschrift Space Grotesk, die Flow nicht ausliefert. Wählbar sind Klassisch und Clay. | Offen |
-| Einbindung von EduKSX-Glossary (MV6) | Erst nach den Auflagen des Datenschutzes; bewusste Abweichung bis dahin. | Offen |
-| Fristen nach Schultagen statt Kalendertagen (FLW-NF-05) | braucht EduKSX-Planner | Offen |
-| Unterschied je Paragraf aus EduKSX-Codex | braucht Codex #46; heute Meldung von Hand oder über die API | Offen |
+| Aufrufe an echte Module (#60) | Die anderen Module melden noch keine Vorgänge. Bis dahin erzeugt die Simulation erfundene Ergebnisse, in Produktion erfasst eine Person die Rückmeldung. | Offen |
+| Passkey als Pflicht, Notfallkonten (#61) | AN13; braucht einen Mailversand für die Wiederherstellung | Offen |
+| Anmeldung über den Mandanten der Schule (#61) | AN12, vor dem Echtbetrieb | Offen |
+| Bausteine `Sitemap` und `RightsOverview` aus `@eduksx/ui` (#59) | Seit `@eduksx/ui` 0.18.0 verfügbar (`RightsOverview` unter `experimental`); Flow nutzt noch die eigene Sitemap. | Offen |
+| Stile «Campus» und «Bühne» (#59) | Brauchen die Titelschrift Space Grotesk, die Flow nicht ausliefert. Wählbar sind Klassisch und Clay. | Offen |
+| Einbindung von EduKSX-Glossary (MV6) (#60) | Erst nach den Auflagen des Datenschutzes; bewusste Abweichung bis dahin. | Offen |
+| Fristen nach Schultagen statt Kalendertagen (FLW-NF-05) (#60) | braucht EduKSX-Planner | Offen |
+| Unterschied je Paragraf aus EduKSX-Codex (#60) | braucht Codex #46; heute Meldung von Hand oder über die API | Offen |
 | Datenschutz-Folgenabschätzung | Entwurf liegt vor, Prüfung durch Fachperson fehlt (#3) | Offen |
-| Fachliche Prüfung der Quellen (FLW-P-01, #51) | Die 44 Schritte sind entschieden ([Prüfliste](PRUEFUNG-QUELLEN.md)). Es fehlen die Gemeinderegel zu den Offerten und die Bestätigung durch eine Fachperson. | In Arbeit |
-| Kennzahlen je Vorlage | Umgesetzt (#54, Konzept 3.9). Vor dem Echtbetrieb nehmen Personalvertretung und Datenschutz Stellung. | Im Test |
-| Verschlüsselte Sicherung ausserhalb des Servers | vor dem Echtbetrieb | Offen |
-| Angaben für den Server (APP_URL, DEPLOY_HOST, DEPLOY_USER, DEPLOY_PFAD, Deploy-Key) | erst nötig, wenn Flow auf einem Server läuft | Offen |
+| Fachliche Prüfung der Quellen (FLW-P-01, #57, #58) | Die 44 Schritte sind entschieden ([Prüfliste](PRUEFUNG-QUELLEN.md)). Es fehlen die Gemeinderegel zu den Offerten und die Bestätigung durch eine Fachperson. | In Arbeit |
+| Kennzahlen je Vorlage | Umgesetzt (#54, Konzept 3.9). Vor dem Echtbetrieb nehmen Personalvertretung und Datenschutz Stellung (#61). | Im Test |
+| Verschlüsselte Sicherung ausserhalb des Servers (#61) | vor dem Echtbetrieb | Offen |
+| Angaben für den Server (APP_URL, DEPLOY_HOST, DEPLOY_USER, DEPLOY_PFAD, Deploy-Key) (#61) | erst nötig, wenn Flow auf einem Server läuft | Offen |
 | Einstellungen des Repositorys | seit 2026-12-24 gesetzt, auch die Punkte von Hand (#4) | 🟢 Erledigt |
 
 ## Technik
