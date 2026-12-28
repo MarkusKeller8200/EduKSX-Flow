@@ -77,20 +77,9 @@ class HandleInertiaRequests extends Middleware
         $version = AppVersion::current();
         $repository = rtrim((string) config('flow.footer.repository'), '/');
         $links = [
-            ['label' => 'Impressum', 'href' => '/impressum'],
-            ['label' => 'KI-Hinweise', 'href' => '/ki-hinweise'],
-            ['label' => 'Entwickler', 'href' => '/entwickler'],
-            ['label' => 'API', 'href' => '/api/docs'],
             ['label' => 'Sitemap', 'href' => '/sitemap'],
-            ['label' => 'Keine offenen Daten', 'href' => '/rechtliches#daten'],
         ];
-        foreach (['links.pages' => 'GitHub Pages', 'links.donate' => 'Spenden'] as $key => $label) {
-            $href = $settings->string($key);
-            if ($href !== '') {
-                $links[] = ['label' => $label, 'href' => $href, 'external' => true];
-            }
-        }
-        $issues = $settings->string('links.issues');
+        $optional = fn (string $key): ?string => $settings->string($key) !== '' ? $settings->string($key) : null;
 
         return [
             'version' => $version['version'],
@@ -101,7 +90,14 @@ class HandleInertiaRequests extends Middleware
             'privacyHref' => '/datenschutz',
             'legalHref' => '/rechtliches',
             'sourceUrl' => $repository.'/tree/'.AppVersion::ref(),
-            'issuesUrl' => $issues !== '' ? $issues : null,
+            'imprintHref' => '/impressum',
+            'apiHref' => '/api/docs',
+            'developerHref' => '/entwickler',
+            'aiHref' => '/ki-hinweise',
+            'dataLicense' => 'Keine offenen Daten',
+            'pagesUrl' => $optional('links.pages'),
+            'sponsorUrl' => $optional('links.donate'),
+            'issuesUrl' => $optional('links.issues'),
             'links' => $links,
         ];
     }

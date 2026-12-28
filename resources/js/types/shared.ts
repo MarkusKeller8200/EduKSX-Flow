@@ -42,6 +42,13 @@ export type SharedProps = {
         privacyHref: string;
         legalHref: string;
         sourceUrl: string;
+        imprintHref: string;
+        apiHref: string;
+        developerHref: string;
+        aiHref: string;
+        dataLicense: string;
+        pagesUrl: string | null;
+        sponsorUrl: string | null;
         issuesUrl: string | null;
         links: FooterLink[];
     };

@@ -291,9 +291,9 @@
         "package": "@eduksx/ui"
       },
       "checked": {
-        "version": "0.13.0",
+        "version": "0.18.0",
         "license": "MIT",
-        "date": "2026-12-24"
+        "date": "2026-12-28"
       },
       "vermarkten": {
         "stufe": "frei"

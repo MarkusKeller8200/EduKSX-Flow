@@ -2,6 +2,7 @@ import { router, usePage } from '@inertiajs/react';
 import {
     APPEARANCE_COMMAND,
     APPEARANCE_DEFAULTS,
+    APPEARANCE_STYLES,
     APPEARANCE_THEMES,
     AppearanceButton,
     ColorSchemeToggle,
@@ -18,6 +19,11 @@ import {
 import type { CommandItem } from '@eduksx/ui';
 import { INFO_PAGES, PAGES, visible } from '@/lib/nav';
 import type { SharedProps } from '@/types/shared';
+
+/** Campus und Bühne brauchen die Titelschrift Space Grotesk; Flow liefert sie nicht aus. */
+const STYLES = APPEARANCE_STYLES.filter((s) =>
+    ['klassisch', 'clay'].includes(s.key),
+);
 
 /**
  * Werkzeuge der Kopfzeile: Suche nach Seiten, Breite, Farbschema, Kontrast, Erscheinungsbild. Alle Wahlen liegen nur im
@@ -69,6 +75,7 @@ export default function HeaderTools({
             <AppearanceButton
                 defaults={{ ...APPEARANCE_DEFAULTS, theme: appearance.theme }}
                 themes={themes}
+                styles={STYLES}
             />
             {auth && modules.length > 0 ? (
                 <ModuleSwitcher modules={modules} current="flow" />

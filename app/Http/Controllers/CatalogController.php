@@ -28,7 +28,7 @@ class CatalogController extends Controller
     public const CATALOGS = ['kompetenzen' => 'Kompetenzen', 'funktionen' => 'Funktionen', 'aufgabenbereiche' => 'Aufgabenbereiche', 'schulhaeuser' => 'Schulhäuser', 'eskalation' => 'Eskalation'];
 
     /** Farbtöne der Oberfläche (VALUE_COLORS in @eduksx/ui) */
-    public const COLORS = ['brand', 'slate', 'sky', 'cyan', 'teal', 'emerald', 'amber', 'orange', 'rose', 'violet', 'indigo'];
+    public const COLORS = ['brand', 'slate', 'sky', 'cyan', 'teal', 'emerald', 'amber', 'orange', 'rose', 'violet', 'indigo', 'ci-violet', 'ci-orange', 'ci-blue'];
 
     public function __construct(private readonly Permissions $permissions, private readonly Directory $directory) {}
 
