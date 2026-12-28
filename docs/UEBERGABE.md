@@ -25,7 +25,8 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 | #2 | 0.2.0 | – | Administration der Meilensteine (Kanal für Befehle, keine Arbeit) |
 | #3 | 0.2.0 | `triage` | Datenschutz-Folgenabschätzung prüfen lassen |
 | #24 | 0.2.0 | – | Fremdkomponenten: Änderungen prüfen |
-| #45 | 0.2.0 | `triage` | Konzept nachführen: Repository von `staffing`, Abgrenzung zu EduKSX-Planner |
+| #45 | 0.2.0 | `_1 bereit` | Konzept nachführen: Repository von `staffing`, Abgrenzung zu EduKSX-Planner; wartet auf das Modulregister (Architektur) |
+| #51 | 0.2.0 | `_2 in Arbeit` | Quellen und Fristen der 44 Schritte ([Prüfliste](PRUEFUNG-QUELLEN.md)) |
 
 Alle umgesetzten Issues (#5 bis #22, #29, #30, #32, #33, #35, #37, #39, #41, #42, #47) sind geschlossen und liegen im
 Meilenstein 0.1.0. Die Meilensteine 0.3.0 bis 0.5.0 sind leer.
@@ -55,6 +56,13 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-28 – Entscheide per Kachel für 0.2.0
+
+- 44 Schritte mit «ZU PRÜFEN» entschieden und eingetragen (#51); Aufrufprotokoll nicht im Personaldossier (E27, unter Vorbehalt);
+  Kennzahlen nur je Vorlage (E28, Konzept 3.9).
+- Abhängigkeiten erneuert (#24), `setup-php` 2.41.0.
+- Offen: Gemeinderegel zu den Offerten, Freigabe der Kennzahlen, Bestätigungen durch Fachpersonen.
 
 ### Sitzung 2026-12-28 – Release 0.1.0
 

@@ -532,5 +532,119 @@
             "kind": "intern",
             "passages": []
         }
+    },
+    {
+        "code": "VRG",
+        "title": "Verwaltungsrechtspflegegesetz (VRG), LS 175.2",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-175_2-1959_05_24-1960_05_01-133.html",
+        "codex": {
+            "number": "LS 175.2",
+            "title": "Verwaltungsrechtspflegegesetz (VRG)",
+            "version": "Nachtrag 133",
+            "published_on": "2026-07-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-175_2-1959_05_24-1960_05_01-133.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Begründung, Eröffnung, Fristen und Rekurs"
+                }
+            ]
+        }
+    },
+    {
+        "code": "IDG",
+        "title": "Gesetz über die Information und den Datenschutz (IDG), LS 170.4",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-170_4-2007_02_12-2008_10_01-125.html",
+        "codex": {
+            "number": "LS 170.4",
+            "title": "Gesetz über die Information und den Datenschutz (IDG)",
+            "version": "Nachtrag 125",
+            "published_on": "2024-05-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-170_4-2007_02_12-2008_10_01-125.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Datenschutz, Aufbewahrung, Information der Öffentlichkeit"
+                }
+            ]
+        }
+    },
+    {
+        "code": "IDV",
+        "title": "Verordnung über die Information und den Datenschutz (IDV), LS 170.41",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-170_41-2008_05_28-2008_10_01-108.html",
+        "codex": {
+            "number": "LS 170.41",
+            "title": "Verordnung über die Information und den Datenschutz (IDV)",
+            "version": "Nachtrag 108",
+            "published_on": "2020-01-24",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-170_41-2008_05_28-2008_10_01-108.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Voraussetzungen der Vorabkontrolle"
+                }
+            ]
+        }
+    },
+    {
+        "code": "ArchivG",
+        "title": "Archivgesetz (ArchivG), LS 170.6",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-170_6-1995_09_24-1999_01_01-083.html",
+        "codex": {
+            "number": "LS 170.6",
+            "title": "Archivgesetz (ArchivG)",
+            "version": "Nachtrag 083",
+            "published_on": "2014-01-15",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-170_6-1995_09_24-1999_01_01-083.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Akten dem Archiv anbieten"
+                }
+            ]
+        }
+    },
+    {
+        "code": "IVöB",
+        "title": "Interkantonale Vereinbarung über das öffentliche Beschaffungswesen (IVöB), LS 720.1",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-720_1-2023_03_20-2023_10_01-132.html",
+        "codex": {
+            "number": "LS 720.1",
+            "title": "Interkantonale Vereinbarung über das öffentliche Beschaffungswesen (IVöB)",
+            "version": "Nachtrag 132",
+            "published_on": "2023-10-01",
+            "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-720_1-2023_03_20-2023_10_01-132.html",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Vergabeverfahren und Schwellenwerte"
+                }
+            ]
+        }
+    },
+    {
+        "code": "ZGB",
+        "title": "Zivilgesetzbuch (ZGB), SR 210",
+        "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/20260701/de",
+        "codex": {
+            "number": "SR 210",
+            "title": "Zivilgesetzbuch (ZGB)",
+            "version": "Stand 01.07.2026",
+            "published_on": "2026-07-01",
+            "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/20260701/de",
+            "kind": "erlass",
+            "passages": [
+                {
+                    "passage": "Gesamter Erlass",
+                    "relevance": "Elterliche Sorge"
+                }
+            ]
+        }
     }
 ]

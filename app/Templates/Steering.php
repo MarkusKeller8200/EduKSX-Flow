@@ -206,10 +206,10 @@ final class Steering
 
     // ---- Bibliothek ------------------------------------------------------------------------------------------------------
 
-    /** @return Collection<string, array<string, mixed>> Vorlagen des EduKSX-Standards nach Kürzel */
+    /** @return Collection<string, array<string, mixed>> Neuste Fassung jeder Vorlage des EduKSX-Standards nach Kürzel */
     public function library(): Collection
     {
-        return collect(BaseData::read('library'))->keyBy('code');
+        return collect([...BaseData::read('templates'), ...BaseData::read('library')])->sortBy('version_number')->keyBy('code');
     }
 
     /**
