@@ -74,6 +74,9 @@ const COLOR_NAMES: Record<ValueColor, string> = {
     rose: 'Rot',
     violet: 'Violett',
     indigo: 'Indigo',
+    'ci-violet': 'EduKSX Violett',
+    'ci-orange': 'EduKSX Orange',
+    'ci-blue': 'EduKSX Blau',
 };
 const RECIPIENTS: Record<string, string> = {
     responsible: 'zuständige Funktion',

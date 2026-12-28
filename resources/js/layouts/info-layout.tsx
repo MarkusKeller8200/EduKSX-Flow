@@ -25,7 +25,7 @@ export default function InfoLayout({
     return (
         <div className="flex min-h-screen flex-col">
             <Head title={title} />
-            <AppHeader product="Flow" homeUrl="/">
+            <AppHeader product="Flow" currentModule="flow" homeUrl="/">
                 <HeaderTools />
             </AppHeader>
             <main

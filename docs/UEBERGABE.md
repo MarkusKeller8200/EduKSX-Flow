@@ -27,7 +27,7 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 | #24 | 0.2.0 | – | Fremdkomponenten: Änderungen prüfen |
 | #45 | 0.2.0 | `triage` | Konzept nachführen: Repository von `staffing`, Abgrenzung zu EduKSX-Planner |
 
-Alle umgesetzten Issues (#5 bis #22, #29, #30, #32, #33, #35, #37, #39, #41, #42) sind geschlossen und liegen im
+Alle umgesetzten Issues (#5 bis #22, #29, #30, #32, #33, #35, #37, #39, #41, #42, #47) sind geschlossen und liegen im
 Meilenstein 0.1.0. Die Meilensteine 0.3.0 bis 0.5.0 sind leer.
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
@@ -61,6 +61,12 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 - 27 Issues abgehakt und geschlossen, alle geschlossenen im Meilenstein 0.1.0; offene und nicht zugeordnete in 0.2.0.
 - Konzept und Projektstand: umgesetzte Funktionen auf «Erledigt». Prüfpunkte vor dem Echtbetrieb (Abschnitt 8) bleiben
   «Im Test», weil Abnahme bzw. Fachpersonen fehlen.
+
+### Sitzung 2026-12-28 – Blueprint 0.17.0 und UI 0.18.0
+
+- Blueprint 0.17.0 über den Update-PR 46; `@eduksx/ui` von 0.13.0 auf 0.18.0 (#47).
+- `resources/views/partials/color-scheme.blade.php` ist eine Kopie von `colorSchemeInitScript()`: bei jedem UI-Update abgleichen.
+- Offen: Stile «Campus» und «Bühne» (Schrift Space Grotesk), siehe [PROJEKTSTAND.md](PROJEKTSTAND.md).
 
 ### Sitzung 2026-12-24 – Offene Punkte aus dem Konzept
 
