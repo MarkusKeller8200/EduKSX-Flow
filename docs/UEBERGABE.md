@@ -25,8 +25,8 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 | #2 | 0.2.0 | – | Administration der Meilensteine (Kanal für Befehle, keine Arbeit) |
 | #3 | 0.2.0 | `triage` | Datenschutz-Folgenabschätzung prüfen lassen |
 | #24 | 0.2.0 | – | Fremdkomponenten: Änderungen prüfen |
-| #45 | 0.2.0 | `_1 bereit` | Konzept nachführen: Repository von `staffing`, Abgrenzung zu EduKSX-Planner; wartet auf das Modulregister (Architektur) |
-| #51 | 0.2.0 | `_2 in Arbeit` | Quellen und Fristen der 44 Schritte ([Prüfliste](PRUEFUNG-QUELLEN.md)) |
+| #45 | 0.2.0 | `_2 in Arbeit` | Konzept nachgeführt: Repository von `staffing`, Abgrenzung zu EduKSX-Planner |
+| #51 | 0.2.0 | `_3 Beta-Test` | Quellen und Fristen der 44 Schritte ([Prüfliste](PRUEFUNG-QUELLEN.md)) |
 
 Alle umgesetzten Issues (#5 bis #22, #29, #30, #32, #33, #35, #37, #39, #41, #42, #47) sind geschlossen und liegen im
 Meilenstein 0.1.0. Die Meilensteine 0.3.0 bis 0.5.0 sind leer.
