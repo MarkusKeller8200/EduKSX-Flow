@@ -15,6 +15,9 @@ Budget und Jahresrechnung, Eintritt von Lernenden, Unfallmeldung, Beschaffung vo
 
 **Grundsatz (BESCHLOSSEN):** Flow enthält keine Fachlogik anderer Module. Aufrufe laufen nur über das Vorgangsregister.
 
+**Abgrenzung zu EduKSX-Planner (BESCHLOSSEN 24.12.2026):** `planner` führt Jahreskalender, Termine, Ferien und Zeitregeln. Flow führt
+die Abläufe, nutzt Termine als Auslöser oder Frist und liefert die Fristen offener Schritte zurück.
+
 **Nichtziele:** kein eigener Kalender (→ `planner`), keine Formulare für Externe (→ `portal`), keine Unterschriften (→ `sign`),
 keine technische Synchronisation (→ `connect` und EduKSX-Connectors), keine Personal-, Finanz- oder Dokumentenverwaltung, keine
 Rechtsauskunft und keine Leistungsüberwachung von Personen.
@@ -146,7 +149,7 @@ Funktionen und Zuweisungen, deren Befristung nicht abgelaufen ist:
 | Konflikt | mehrere Funktionen entscheiden auf gleicher Instanz, ohne Betragsgrenze, Bedingung, Geltungsbereich, Gremium oder Klammer |
 | Funktionstrennung | eine Funktion vereint Entscheid, Ausführung oder Kontrolle, keine andere entscheidet oder kontrolliert (`E`, `G`, `F`, `Z`, `C`, `P`), und das Vier-Augen-Prinzip fehlt |
 
-**Schulhäuser** sind ein weiterer Katalog, solange EduKSX-Organization sie nicht führt (E26):
+**Schulhäuser** sind ein weiterer Katalog, solange kein anderes Modul sie führt (E26):
 
 - Ein Ablauf gehört zu einem Schulhaus oder zur ganzen Schule. Unterprozesse und Folgeabläufe übernehmen das Schulhaus.
 - Ein Konto ist keinem, einem oder mehreren Schulhäusern zugeteilt. Ohne Zuteilung gilt es für alle. Mit Zuteilung sieht und
@@ -217,7 +220,7 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | E12 | Einstufung gesetzlicher Fristen | in der Vorlage, fachlich zu prüfen | ZU PRÜFEN | Offen |
 | E13 | Benachrichtigungen (E-Mail, Teams) | Hinweise ohne Namen an Funktionspostfächer in Flow (3.3), ausgeschaltet als Vorgabe; alles Weitere, auch Teams, als EduKSX-weiter Dienst | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
 | E14 | Kompetenzmerkmale | Eigenschaft der Zuweisung im Funktionendiagramm | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
-| E15 | Ort des Funktionendiagramms | eigenes Modul EduKSX-Organization (Funktionendiagramm, Organigramm, Stellenbeschreibungen); bis dahin in Flow. Name und Eintrag im Modulregister ZU PRÜFEN | BESCHLOSSEN 24.11.2026 | Offen |
+| E15 | Ort des Funktionendiagramms | eigenes Modul `orgchart` (EduKSX-Orgchart; Funktionendiagramm, Organigramm, Stellenbeschreibungen); bis dahin in Flow. Name nach [REGISTER-MODULE](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/REGISTER-MODULE.md), #471 | BESCHLOSSEN 24.11.2026, Name 28.12.2026 | Offen |
 | E16 | Aufgabenbereiche | Aufgaben behalten ihre Nummer, gruppiert nach 23 Hauptbereichen; Zuordnung ZU PRÜFEN | BESCHLOSSEN 24.11.2026 | Offen |
 | E17 | Zeitpunkte und Intervalle steuern die Zeitregeln | ja; geht mit dem Kalender zu `planner` | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E18 | Plausibilität des Funktionendiagramms (fehlender Entscheid, fehlende Ausführung, Konflikt, Funktionstrennung) | ja, als Hinweise, die nichts sperren (3.7) | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
@@ -228,7 +231,7 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | E23 | Merkblätter von Behörden | in Codex, Klasse C (Codex-Entscheid 22.11.2026) | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | E24 | Gemeindeeigene Erlasse | über die kommunale Sammlung in Codex | BESCHLOSSEN 10.12.2026 | Erledigt 🟢 |
 | E25 | Ort des Jahreskalenders | in `planner`: Termine, Ferien, Zeitregeln und Ansichten. Flow nutzt sie als Auslöser und Frist und zeigt sie an | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
-| E26 | Schulhäuser | in Flow, bis EduKSX-Organization sie führt; Zuteilung je Konto, Schulhaus je Ablauf | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
+| E26 | Schulhäuser | in Flow, bis ein anderes Modul sie führt (welches, ist ZU PRÜFEN: Das Modulregister nennt dafür noch keines); Zuteilung je Konto, Schulhaus je Ablauf | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
 | E27 | Aufrufprotokoll und Personaldossier | gehört nicht dazu: Es ist ein technischer Nachweis und wird 730 Tage nach Abschluss gelöscht, Akten liegen im Dossier. Vorbehalt: Bestätigung durch eine Fachperson vor dem Echtbetrieb (ZU PRÜFEN) | BESCHLOSSEN 28.12.2026 | Offen |
 | E28 | Kennzahlen | nur je Vorlage, nie je Person oder Funktion (3.9); Umsetzung erst nach Freigabe des Konzepts | BESCHLOSSEN 28.12.2026 | Offen |
 
@@ -237,7 +240,7 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | Stand im Prototyp | Gilt für dieses Konzept | Grundlage | Status |
 | --- | --- | --- | --- |
 | Eigener Jahreskalender mit Ferien und Zeitregeln in Flow | Kalender in `planner` nach E25; FLW-F-15 bis 19, 22 und 35 sind dorthin verschoben | Kachel 24.12.2026, #112 | Erledigt 🟢 |
-| Anbindung «EduKSX-Staffing» | Modul `staffing` liegt im Repo EduKSX-Planner | Kachel 24.12.2026 | Erledigt 🟢 |
+| Anbindung «EduKSX-Staffing» | Modul `staffing` hat ein eigenes Repo EduKSX-Staffing und plant Pensen, Einsätze und Stellvertretungen; `planner` macht das nicht | [REGISTER-MODULE](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/REGISTER-MODULE.md), #421 | Erledigt 🟢 |
 | Schlüssel und Geräte in EduKSX-Shop | `shop` macht Bestellungen, keine Geräteverwaltung; das zuständige Modul ist offen (Abschnitt 9) | MODULE-UEBERSICHT | Erledigt 🟢 |
 | Anmeldung nur über EduKSX-Ident, keine lokalen Konten | Lokales Login ist Standard in jedem Modul, Erwachsene mit Passkey (AN1, AN13); vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12); Ident ist ein weiterer Anbieter | [KONZEPT-ANMELDUNG](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-ANMELDUNG.md) | Erledigt 🟢 |
 | Personen, Organisation und Schuljahre aus EduKSX-Core | `core` ist nur eine Bibliothek ohne Daten. Personen, Klassen und Schuljahr führt `connect`, Konten und Rollen `ident`. Bis `connect` produktiv ist, darf ein eigenständiges Modul Stammdaten befristet selbst führen, mit `platform_id` | [MODULE-UEBERSICHT](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/MODULE-UEBERSICHT.md), #135 | Erledigt 🟢 |
@@ -281,7 +284,7 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | FLW-F-38 | Vorlagenbibliothek mit Versionsvergleich und Drei-Wege-Abgleich; lokale Anpassungen werden nie überschrieben, laufende Abläufe nie verändert. | SOLL | Bibliothek | 🟢 Erledigt |
 | FLW-F-39 | Quellenverweis je Schritt strukturiert: Erlass bzw. Merkblatt aus EduKSX-Codex, Stelle (§), geprüfte Fassung; Freitext nur für schuleigene Unterlagen (E23, E24). | SOLL | Rechtsgrundlagen › EduKSX-Codex | 🟢 Erledigt |
 | FLW-F-40 | Abgleich mit EduKSX-Codex: neue Fassung eines verwendeten Erlasses macht den Review der betroffenen Vorlagen fällig (nicht doppelt); Prüfauftrag an die Prozessverantwortlichen. | SOLL | Abgleich mit EduKSX-Codex | 🟢 Erledigt |
-| FLW-F-31 | Einstellungen: Kataloge Kompetenzen, Funktionen (gruppiert), Aufgabenbereiche und Eskalation mit Kürzel, Bezeichnung, Beschreibung, Tooltip, Farbe, Aktiv; verwendete Einträge nur deaktivieren. Funktionendiagramm später in EduKSX-Organization (E15). | SOLL | Einstellungen | 🟢 Erledigt |
+| FLW-F-31 | Einstellungen: Kataloge Kompetenzen, Funktionen (gruppiert), Aufgabenbereiche und Eskalation mit Kürzel, Bezeichnung, Beschreibung, Tooltip, Farbe, Aktiv; verwendete Einträge nur deaktivieren. Funktionendiagramm später in EduKSX-Orgchart (E15). | SOLL | Einstellungen | 🟢 Erledigt |
 | FLW-F-30 | Auslöseprotokoll mit Quelle, Vorlage, Ergebnis (gestartet, doppelt, ohne Ablauf). | SOLL | Auslöser | 🟢 Erledigt |
 | FLW-F-43 | Hinweise an Funktionspostfächer: höchstens eine E-Mail je Werktag und Funktion, nur Anzahl und Link; Vorgabe ausgeschaltet. | SOLL | Funktionen, Einstellungen | 🟢 Erledigt |
 | FLW-F-42 | Schulhäuser: Katalog, Zuteilung der Konten, Schulhaus je Ablauf; zugeteilte Konten sehen und bearbeiten nur Abläufe ihrer Schulhäuser und der ganzen Schule. | SOLL | Schulhäuser | 🟢 Erledigt |
@@ -459,6 +462,8 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 11. Verlauf
 
+- 2026-12-28: Abgleich mit dem Modulregister (#45): `staffing` in EduKSX-Staffing, Abgrenzung zu `planner` in Abschnitt 1,
+  Funktionendiagramm später in EduKSX-Orgchart (E15).
 - 2026-12-28: Quellen und Fristen der 44 Schritte per Kachel entschieden (FLW-P-01, [Prüfliste](PRUEFUNG-QUELLEN.md)). Unveränderte
   Vorlagen erhalten eine neue Version, angepasste die Aktualisierung über die Bibliothek (3.6).
 - 2026-12-28: Aufrufprotokoll (E27) und Kennzahlen (E28) per Kachel entschieden; Entwurf zu Kennzahlen in 3.9.
