@@ -6,6 +6,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- Ablaufvorlagen: Quellen und Fristen von 44 Schritten geklärt, mit Paragraf oder Gemeinderegel. Unveränderte Vorlagen erhalten
+  eine neue Version, laufende Abläufe behalten ihre Fassung; bei angepassten zeigt die Bibliothek die Aktualisierung (#51)
+
 ### Sicherheit
 
 - Abhängigkeiten erneuert: `eduksx/core` 0.13.0, `web-auth/webauthn-lib` 5.4.2, `nesbot/carbon` 3.17.0 (zwei Sicherheitsmeldungen),

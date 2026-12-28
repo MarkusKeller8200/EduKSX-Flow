@@ -17,7 +17,7 @@ Vorgänge in anderen EduKSX-Modulen aufrufen. Welche Daten bearbeitet werden, st
 | --- | --- | --- |
 | Ist jede Angabe nötig? | Jede Vorlage fragt nur ihre Startfelder ab. Flow führt keine Personenstammdaten und keine Dokumente. | Im Test |
 | Mildere Lösung? | Fristen für EduKSX-Planner und Ereignisse enthalten Kennungen statt Namen. Namen in Abläufen lassen sich durch Kennungen ersetzen, sobald EduKSX-Connect die Personen führt. | Offen |
-| Aufbewahrung | 730 Tage nach Abschluss, einstellbar. Akten gehören in die Geschäftsverwaltung. Ob das Aufrufprotokoll zum Personaldossier gehört, ist zu prüfen. | Offen |
+| Aufbewahrung | 730 Tage nach Abschluss, einstellbar. Akten gehören in die Geschäftsverwaltung. Das Aufrufprotokoll gehört nicht zum Personaldossier (Entscheid 28.12.2026); eine Fachperson bestätigt es noch. | Offen |
 | Daten Minderjähriger? | Ja, in Abläufen zu Lernenden (Eintritt, Austritt, Laufbahn). Gesundheitsangaben gehören nicht in Flow. | Offen |
 
 ## 3. Risiken für die Betroffenen

@@ -171,6 +171,32 @@ Codex führt Erlasse und Fassungen. Flow speichert je Schritt nur Verweis, Stell
 Voraussetzung in Codex: Ereignisse (EduKSX-Codex #46) und Unterschiede je Paragraf. Merkblätter von Behörden stehen in Codex als
 Klasse C (ergänzende Quelle).
 
+### 3.9 Kennzahlen je Vorlage
+
+**Status: EMPFOHLEN, Umsetzung erst nach Freigabe.** Beschlossen ist nur der Rahmen (28.12.2026): je Vorlage, nie je Person
+oder Funktion.
+
+Zweck: erkennen, welche Vorlage zu knappe Fristen oder zu viele Schritte hat. Kein Zweck ist, die Arbeit von Personen zu messen.
+
+| Kennzahl je Vorlage | Berechnung | Status |
+| --- | --- | --- |
+| Abgeschlossene und abgebrochene Abläufe | Anzahl im Zeitraum, nach dem Tag des Abschlusses | Offen |
+| Dauer | mittlerer Wert (Median) der Tage vom Start bis zum Abschluss, ohne abgebrochene Abläufe | Offen |
+| Fristgerechte Abläufe | Anteil der abgeschlossenen Abläufe, in denen kein Schritt nach seiner Frist erledigt wurde | Offen |
+
+| Regel | Grund | Status |
+| --- | --- | --- |
+| Keine Werte je Schritt | Ein Schritt gehört zu einer Funktion, und die besetzt oft eine einzige Person. | Offen |
+| Keine Werte je Schulhaus, Konto, Funktion oder Name, auch nicht als Filter | wie oben | Offen |
+| Werte erst ab fünf abgeschlossenen Abläufen im Zeitraum, sonst «zu wenige Abläufe» | Einzelne Fälle lassen sich sonst erkennen. | Offen |
+| Zeitraum: letzte 12 Monate oder letztes Kalenderjahr, keine freie Wahl | Mit freien Zeiträumen liessen sich einzelne Abläufe herausrechnen. | Offen |
+| Flow rechnet beim Aufruf und speichert nichts; nach 730 Tagen fallen gelöschte Abläufe weg | keine neue Datensammlung | Offen |
+| Kein Export und keine API | keine Weitergabe an andere Auswertungen | Offen |
+| Sicht nur mit dem Recht, Vorlagen zu bearbeiten, und ohne Zuteilung zu einem Schulhaus | Wer nur ein Schulhaus sieht, sähe sonst Werte der ganzen Schule. | Offen |
+
+Ort: eine Spalte und ein kleiner Abschnitt bei der Vorlage, keine eigene Seite. Vor dem Echtbetrieb nehmen
+Personalvertretung und Datenschutz Stellung.
+
 ## 4. Entscheide
 
 E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
@@ -203,6 +229,8 @@ E1 bis E24 stammen aus dem Konzept des Prototyps und behalten ihre Nummern.
 | E24 | Gemeindeeigene Erlasse | über die kommunale Sammlung in Codex | BESCHLOSSEN 10.12.2026 | Erledigt 🟢 |
 | E25 | Ort des Jahreskalenders | in `planner`: Termine, Ferien, Zeitregeln und Ansichten. Flow nutzt sie als Auslöser und Frist und zeigt sie an | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
 | E26 | Schulhäuser | in Flow, bis EduKSX-Organization sie führt; Zuteilung je Konto, Schulhaus je Ablauf | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
+| E27 | Aufrufprotokoll und Personaldossier | gehört nicht dazu: Es ist ein technischer Nachweis und wird 730 Tage nach Abschluss gelöscht, Akten liegen im Dossier. Vorbehalt: Bestätigung durch eine Fachperson vor dem Echtbetrieb (ZU PRÜFEN) | BESCHLOSSEN 28.12.2026 | Offen |
+| E28 | Kennzahlen | nur je Vorlage, nie je Person oder Funktion (3.9); Umsetzung erst nach Freigabe des Konzepts | BESCHLOSSEN 28.12.2026 | Offen |
 
 ## 5. Abgleich mit EduKSX-Architektur
 
@@ -343,7 +371,7 @@ Ereignisse (`/module-events`, `/source-changes`, `/trigger-events`), Rückmeldun
 
 | Nr. | Prüfpunkt | Bereich | Status |
 | --- | --- | --- | --- |
-| FLW-P-01 | Alle Quellen mit «ZU PRÜFEN» (44 Schritte im Prototyp 0.17.5) fachlich geklärt; jede freigegebene Vorlage hat bei jedem Schritt eine gültige Quelle. | Fachlich | Offen |
+| FLW-P-01 | Alle Quellen mit «ZU PRÜFEN» (44 Schritte im Prototyp 0.17.5) fachlich geklärt; jede freigegebene Vorlage hat bei jedem Schritt eine gültige Quelle. | Fachlich | In Arbeit |
 | FLW-P-02 | Vorlagen der Personalabläufe mit Schulverwaltung und Ressortvorstand abgenommen (Funktionendiagramm der Gemeinde). | Fachlich | Offen |
 | FLW-P-03 | Fristen aus Terminen von `planner` mit Referenztests geprüft (Ferien, Arbeitstage, Jahreswechsel). | Tests | Offen |
 | FLW-P-04 | Motor: Doppelauslösung ausgeschlossen (paralleler Worker, Neustart), Fehler und Wiederholung getestet, Modul-Ausfall simuliert. | Tests | Im Test |
@@ -401,16 +429,16 @@ Gemeinsame Prüfpunkte aller Module:
 
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
-| Fachliche Prüfung der 44 Schritte nach der [Prüfliste](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/prototypen/ablaufplanung/PRUEFLISTE.md); viele hängen an Geschäftsordnung, Personalverordnung und Gemeindeordnung der Schule | ZU PRÜFEN | Offen |
+| Fachliche Prüfung der 44 Schritte: Quellen und Fristen sind einzeln entschieden ([Prüfliste](PRUEFUNG-QUELLEN.md)). Offen bleiben die Gemeinderegel zu den Offerten und die Bestätigung durch eine Fachperson | BESCHLOSSEN 28.12.2026 | In Arbeit |
 | Ab wann dürfen Logins erstellt werden? 21 Tage vor dem Eintritt anlegen, gültig ab 14 Tage davor (wie die Vorlage) | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | Wann wird beim Austritt was gesperrt? Login und Zugänge am Tag nach dem letzten Arbeitstag (wie die Vorlage) | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | Welches Modul führt Schlüssel und Geräte? EduKSX-Shop, wie in den Vorlagen | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | Vikariate und Schulsozialarbeit als eigene Vorlagen? Vikariate bestehen (kantonal, kommunal). Schulsozialarbeit nur als Funktion beim Ein- und Austritt von Personal, keine Fälle von Lernenden | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
 | Teilaufgaben eines Termins als eigene Ablaufschritte führen? Nein, sie bleiben in EduKSX-Planner; braucht es Zuständigkeit und Fristen, startet der Termin eine Vorlage | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
-| Gehört das Aufrufprotokoll zum Personaldossier (digitale Aktenführung ab 2029)? | ZU PRÜFEN | Offen |
+| Gehört das Aufrufprotokoll zum Personaldossier (digitale Aktenführung ab 2029)? Nein, unter Vorbehalt (E27); eine Fachperson bestätigt es vor dem Echtbetrieb | BESCHLOSSEN 28.12.2026 | Offen |
 | Braucht Flow Organisationseinheiten? Ja, Schulhäuser (3.7, E26) | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
 | Funktionspostfächer für Mitteilungen per E-Mail? Ja, ausgeschaltet vorbereiten (3.3, E13) | BESCHLOSSEN 24.12.2026 | 🟢 Erledigt |
-| Kennzahlen (Stufe 4) erst mit Personalvertretung und Datenschutz | OFFEN | Offen |
+| Kennzahlen (Stufe 4)? Nur je Vorlage, ohne Personen (E28, 3.9); vor dem Echtbetrieb mit Personalvertretung und Datenschutz | BESCHLOSSEN 28.12.2026 | Offen |
 
 ## 10. Quellen
 
@@ -431,6 +459,9 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 11. Verlauf
 
+- 2026-12-28: Quellen und Fristen der 44 Schritte per Kachel entschieden (FLW-P-01, [Prüfliste](PRUEFUNG-QUELLEN.md)). Unveränderte
+  Vorlagen erhalten eine neue Version, angepasste die Aktualisierung über die Bibliothek (3.6).
+- 2026-12-28: Aufrufprotokoll (E27) und Kennzahlen (E28) per Kachel entschieden; Entwurf zu Kennzahlen in 3.9.
 - 2026-12-25: E3, E7 und E8 per Kachel beschlossen, wie sie umgesetzt sind.
 - 2026-12-24: Sammelstart (E11) und Auffälligkeiten im Funktionendiagramm (E18) per Kachel beschlossen und umgesetzt (Im Test).
 - 2026-12-24: Fünf Fragen aus Abschnitt 9 per Kachel entschieden; «Schulsozialarbeit» als Funktion umgesetzt (Im Test).
