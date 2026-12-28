@@ -2,6 +2,7 @@
 
 namespace App\Engine;
 
+use App\Models\CatalogEntry;
 use App\Models\EscalationRule;
 use App\Models\FlowFunction;
 use App\Models\FlowModule;
@@ -42,6 +43,17 @@ final class Directory
     public function names(iterable $codes): string
     {
         return collect($codes)->map(fn (string $c): string => $this->name($c))->implode(', ');
+    }
+
+    /** @return Collection<string, CatalogEntry> alle Schulhäuser, auch inaktive */
+    public function sites(): Collection
+    {
+        return $this->cache['sites'] ??= CatalogEntry::query()->where('catalog', 'site')->orderBy('position')->get()->keyBy('code');
+    }
+
+    public function siteName(?string $code): string
+    {
+        return $code === null ? 'Ganze Schule' : ($this->sites()->get($code)->name ?? $code);
     }
 
     public function superior(string $code): ?string

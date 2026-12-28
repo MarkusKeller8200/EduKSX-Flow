@@ -150,6 +150,14 @@
         "ability": null
     },
     {
+        "id": "sites",
+        "path": "/einstellungen/schulhaeuser",
+        "label": "Schulhäuser",
+        "group": "Organisation",
+        "icon": "School",
+        "ability": null
+    },
+    {
         "id": "escalation",
         "path": "/einstellungen/eskalation",
         "label": "Eskalation",
@@ -212,6 +220,13 @@
         "group": "Administration",
         "icon": "Server",
         "ability": "administration.access"
+    },
+    {
+        "id": "account",
+        "path": "/konto",
+        "label": "Mein Konto",
+        "group": "Info",
+        "via": "Menü beim eigenen Namen"
     },
     { "id": "help", "path": "/hilfe", "label": "Hilfe", "group": "Info" },
     {

@@ -44,10 +44,13 @@ class OverviewController extends Controller
 
     public function securityLog(Request $request): Response
     {
-        $page = SecurityLogReader::page(Organization::id(), [], max(1, $request->integer('seite', 1)));
+        // Passkeys und Befehle protokolliert der Core ohne Organisation; je Instanz gibt es nur eine Schule
+        $platform = $request->query('bereich') === 'plattform';
+        $number = max(1, $request->integer('seite', 1));
+        $page = $platform ? SecurityLogReader::platformPage([], $number) : SecurityLogReader::page(Organization::id(), [], $number);
         $names = User::query()->whereIn('id', array_filter(array_column($page['entries'], 'actor_id')))->pluck('name', 'id');
 
-        return Inertia::render('admin/security-log', ['page' => $page['page'], 'more' => $page['more'], 'entries' => array_map(fn (array $e): array => [
+        return Inertia::render('admin/security-log', ['platform' => $platform, 'page' => $page['page'], 'more' => $page['more'], 'entries' => array_map(fn (array $e): array => [
             'id' => $e['event_id'], 'at' => $e['occurred_at'], 'action' => $e['action'], 'actor' => $names[$e['actor_id'] ?? ''] ?? ($e['actor_type'] === 'user' ? 'Konto' : 'System'), 'result' => $e['result'], 'reason' => $e['reason'],
         ], $page['entries'])]);
     }

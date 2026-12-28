@@ -5,12 +5,14 @@ namespace App\Http\Middleware;
 use App\Access\ActiveFunction;
 use App\Access\Permissions;
 use App\Engine\Directory;
-use App\Models\Notice;
 use App\Models\User;
+use App\Presentation\RunQuery;
 use App\Support\Appearance;
 use App\Support\AppVersion;
 use App\Support\Today;
 use Closure;
+use EduKSX\Core\Auth\Passkeys;
+use EduKSX\Core\Platform\ModuleList;
 use EduKSX\Core\Settings\Settings;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -46,6 +48,7 @@ class HandleInertiaRequests extends Middleware
             'flash' => ['status' => $request->hasSession() ? $request->session()->get('status') : null],
             'footer' => fn (): array => self::footer(),
             'appearance' => fn (): array => Appearance::current(),
+            'modules' => fn (): array => $user instanceof User ? array_map(fn (array $m): array => ['key' => $m['module'], ...array_diff_key($m, ['module' => true])], ModuleList::build()) : [],
             'organization' => fn (): string => $user instanceof User ? app(Settings::class)->string('operator.name') : '',
         ];
     }
@@ -61,8 +64,9 @@ class HandleInertiaRequests extends Middleware
             'user' => ['name' => $user->name, 'role' => User::ROLES[$user->role] ?? $user->role],
             'can' => app(Permissions::class)->map(),
             'function' => $code === null ? null : ['code' => $code, 'name' => $directory->name($code)],
+            'passkeys' => Passkeys::count($user->id),
             'functions' => array_map(fn (string $c): array => ['code' => $c, 'name' => $directory->name($c)], $function->available()),
-            'notices' => $code === null ? 0 : Notice::query()->where('function_code', $code)->where('day', '>=', now()->subDays(7)->toDateString())->count(),
+            'notices' => $code === null ? 0 : app(RunQuery::class)->notices($code)->where('day', '>=', now()->subDays(7)->toDateString())->count(),
         ];
     }
 
@@ -73,19 +77,9 @@ class HandleInertiaRequests extends Middleware
         $version = AppVersion::current();
         $repository = rtrim((string) config('flow.footer.repository'), '/');
         $links = [
-            ['label' => 'Impressum', 'href' => '/impressum'],
-            ['label' => 'KI-Hinweise', 'href' => '/ki-hinweise'],
-            ['label' => 'Entwickler', 'href' => '/entwickler'],
-            ['label' => 'API', 'href' => '/api/docs'],
             ['label' => 'Sitemap', 'href' => '/sitemap'],
         ];
-        foreach (['links.pages' => 'GitHub Pages', 'links.donate' => 'Spenden'] as $key => $label) {
-            $href = $settings->string($key);
-            if ($href !== '') {
-                $links[] = ['label' => $label, 'href' => $href, 'external' => true];
-            }
-        }
-        $issues = $settings->string('links.issues');
+        $optional = fn (string $key): ?string => $settings->string($key) !== '' ? $settings->string($key) : null;
 
         return [
             'version' => $version['version'],
@@ -96,7 +90,14 @@ class HandleInertiaRequests extends Middleware
             'privacyHref' => '/datenschutz',
             'legalHref' => '/rechtliches',
             'sourceUrl' => $repository.'/tree/'.AppVersion::ref(),
-            'issuesUrl' => $issues !== '' ? $issues : null,
+            'imprintHref' => '/impressum',
+            'apiHref' => '/api/docs',
+            'developerHref' => '/entwickler',
+            'aiHref' => '/ki-hinweise',
+            'dataLicense' => 'Keine offenen Daten',
+            'pagesUrl' => $optional('links.pages'),
+            'sponsorUrl' => $optional('links.donate'),
+            'issuesUrl' => $optional('links.issues'),
             'links' => $links,
         ];
     }

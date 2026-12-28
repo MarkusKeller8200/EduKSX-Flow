@@ -11,6 +11,7 @@ enum StepType: string
     case Decision = 'decision';
     case Evidence = 'evidence';
     case Appointment = 'appointment';
+    case Form = 'form';
     case Wait = 'wait';
     case Notification = 'notification';
     case Subprocess = 'subprocess';
@@ -24,13 +25,14 @@ enum StepType: string
             self::Decision => 'Entscheidung',
             self::Evidence => 'Nachweis',
             self::Appointment => 'Termin',
+            self::Form => 'Formular',
             self::Wait => 'Warten bis Frist',
             self::Notification => 'Benachrichtigung',
             self::Subprocess => 'Unterprozess',
         };
     }
 
-    /** @return list<string> Ergebnisfelder ohne Aufrufe (dort bestimmt sie der Vorgang) */
+    /** @return list<string> Ergebnisfelder ohne Aufrufe (dort bestimmt sie der Vorgang) und Formulare (dort die Vorlage) */
     public function resultFields(): array
     {
         return match ($this) {
@@ -46,6 +48,6 @@ enum StepType: string
     /** Erledigt eine Person diesen Schritt (statt Flow selbst)? */
     public function isManual(): bool
     {
-        return in_array($this, [self::Task, self::Approval, self::Decision, self::Evidence, self::Appointment], true);
+        return in_array($this, [self::Task, self::Approval, self::Decision, self::Evidence, self::Appointment, self::Form], true);
     }
 }

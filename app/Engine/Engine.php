@@ -2,6 +2,7 @@
 
 namespace App\Engine;
 
+use App\Models\Notice;
 use App\Models\Run;
 use App\Models\RunStep;
 use App\Outbox\Outbox;
@@ -10,9 +11,13 @@ use App\Support\Organization;
 use App\Support\Today;
 use App\Templates\ReleasedTemplate;
 use App\Templates\TemplateCatalog;
+use Illuminate\Contracts\Cache\LockTimeoutException;
+use Illuminate\Contracts\Database\ConcurrencyErrorDetector;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Throwable;
 
 /**
  * Ablauf-Motor (KONZEPT-FLOW 3): bestimmt den Stand aller offenen Schritte, führt automatische Schritte aus, sobald
@@ -22,6 +27,11 @@ use Illuminate\Support\Str;
 final class Engine
 {
     private const MAX_ROUNDS = 20;
+
+    /** Höchstdauer der Sperre: nach einem Absturz läuft der Motor danach von selbst weiter */
+    public const LOCK_SECONDS = 120;
+
+    private const WAIT_SECONDS = 15;
 
     /** Weiterer Lauf nötig: Unterprozess gestartet, Ablauf abgeschlossen oder ausgelöst. */
     private bool $again = false;
@@ -47,12 +57,16 @@ final class Engine
      */
     public function apply(callable $change): mixed
     {
-        return Cache::lock('flow-engine:'.Organization::id(), 120)->block(15, fn (): mixed => DB::transaction(function () use ($change): mixed {
-            $result = $change();
-            $this->settle();
+        try {
+            return Cache::lock('flow-engine:'.Organization::id(), self::LOCK_SECONDS)->block(self::WAIT_SECONDS, fn (): mixed => DB::transaction(function () use ($change): mixed {
+                $result = $change();
+                $this->settle();
 
-            return $result;
-        }));
+                return $result;
+            }));
+        } catch (LockTimeoutException) {
+            throw new EngineError('Flow verarbeitet gerade andere Schritte. Bitte in einer Minute nochmals versuchen.');
+        }
     }
 
     public function tick(): void
@@ -68,12 +82,35 @@ final class Engine
     private function settle(): void
     {
         $round = 0;
+        $broken = [];
         do {
             $this->again = false;
             foreach (RunState::loadMany(Run::query()->where('status', 'running')->orderBy('number')->get()) as $state) {
-                $this->advance($state);
+                if (isset($broken[$state->run->id])) {
+                    continue;
+                }
+                try {
+                    DB::transaction(fn () => $this->advance($state));
+                } catch (Throwable $e) {
+                    if (app(ConcurrencyErrorDetector::class)->causedByConcurrencyError($e)) {
+                        throw $e;   // nicht der Ablauf ist fehlerhaft: alles zurück, der nächste Lauf holt es nach
+                    }
+                    $broken[$state->run->id] = true;
+                    $this->reportBroken($state->run, $e);
+                }
             }
         } while ($this->again && ++$round < self::MAX_ROUNDS);
+    }
+
+    /** Ein Ablauf mit einem Fehler hält die übrigen nicht auf: Er bleibt unverändert, die ICT erfährt es einmal je Tag. */
+    private function reportBroken(Run $run, Throwable $e): void
+    {
+        // ohne Meldung und Werte des Fehlers: sie können Angaben zu Personen enthalten
+        Log::error('flow.run_broken', ['run_id' => $run->id, 'exception' => $e::class, 'at' => basename($e->getFile()).':'.$e->getLine()]);
+        $text = "Ablauf {$run->number} lässt sich nicht weiterführen. Die übrigen Abläufe laufen weiter. Bitte melden.";
+        if (Notice::query()->where('run_id', $run->id)->where('day', Today::date())->where('text', $text)->doesntExist()) {
+            $this->recorder->notify(['ICT'], Run::query()->find($run->id), $text);
+        }
     }
 
     private function advance(RunState $state): void
@@ -226,7 +263,8 @@ final class Engine
         $expression = $state->expression();
         $parameters = [];
         $missing = [];
-        foreach ($step->parameter_template as $name => $value) {
+        // Nur was der Vorgang im Register nennt, geht an das Modul und ins Aufrufprotokoll (FLW-P-06)
+        foreach (array_intersect_key($step->parameter_template, array_flip(array_map(Expression::text(...), $operation->parameters))) as $name => $value) {
             [$parameters[$name], $gaps] = $expression->resolve($value, in_array($name, ['date', 'from', 'until', 'valid_from'], true));
             if ($gaps !== []) {
                 $missing[] = $name;
@@ -434,7 +472,7 @@ final class Engine
             return;
         }
         $context = [...$template->defaults(), ...$this->shared($template->fields(), $state->run->context), 'stichtag' => Dates::add($state->run->reference_on, $step->sub_offset_days)];
-        $child = $this->starter->create($template, $context, ['parent_run_id' => $state->run->id, 'parent_step_code' => $step->code, 'trigger_source' => "Unterprozess von {$state->run->number}"], true);
+        $child = $this->starter->create($template, $context, ['parent_run_id' => $state->run->id, 'parent_step_code' => $step->code, 'site_code' => $state->run->site_code, 'trigger_source' => "Unterprozess von {$state->run->number}"], true);
         $this->recorder->journal($child->run, 'start', "Als Unterprozess von {$state->run->number} «{$state->run->title}» gestartet.");
         $this->recorder->journal($state->run, 'subprocess', "«{$step->title}»: {$child->run->number} «{$child->run->title}» (Version {$child->run->template_version}) gestartet.");
         $step->child_run_id = $child->run->id;
@@ -503,7 +541,7 @@ final class Engine
                 continue;
             }
             $context = [...$template->defaults(), ...$this->shared($template->fields(), $run->context), 'stichtag' => Dates::add($run->reference_on, (int) ($trigger['offset_days'] ?? 0))];
-            $this->startTriggered($template, $context, "Abschluss von {$run->number} «{$run->title}»", "completed|{$template->code}|{$run->id}");
+            $this->startTriggered($template, $context, "Abschluss von {$run->number} «{$run->title}»", "completed|{$template->code}|{$run->id}", ['site_code' => $run->site_code]);
         }
         $this->again = true;
     }

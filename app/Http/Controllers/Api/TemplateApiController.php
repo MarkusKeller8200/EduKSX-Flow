@@ -70,10 +70,7 @@ class TemplateApiController extends Controller
 
     public function triggerEvents(Request $request, RunQuery $query): JsonResponse
     {
-        $events = TriggerEvent::query();
-        if (! $this->permissions->seesAllRuns()) {
-            $events->whereIn('run_id', array_map(fn ($s): string => $s->run->id, [...$query->active(), ...$query->ended()]));
-        }
+        $events = $query->limitToVisible(TriggerEvent::query());
 
         return new JsonResponse(CursorPagination::paginate($events, $request, ['id'], '-id', fn (TriggerEvent $e): array => ['id' => $e->event_id, 'day' => $e->day, 'source' => $e->source, 'template' => $e->template_code, 'run_id' => $e->run_id, 'outcome' => $e->outcome, 'text' => $e->text]), 200, ETag::privateHeaders());
     }

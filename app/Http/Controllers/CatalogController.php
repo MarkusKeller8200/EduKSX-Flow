@@ -9,6 +9,7 @@ use App\Models\EscalationRule;
 use App\Models\FlowFunction;
 use App\Models\FlowModel;
 use App\Models\ResponsibilityTask;
+use App\Models\Run;
 use App\Models\RunStep;
 use App\Models\Substitution;
 use App\Models\Template;
@@ -24,10 +25,10 @@ use Inertia\Response;
 /** Kataloge der Einstellungen (FLW-F-31): verwendete Einträge lassen sich nur deaktivieren, das Kürzel bleibt fest. */
 class CatalogController extends Controller
 {
-    public const CATALOGS = ['kompetenzen' => 'Kompetenzen', 'funktionen' => 'Funktionen', 'aufgabenbereiche' => 'Aufgabenbereiche', 'eskalation' => 'Eskalation'];
+    public const CATALOGS = ['kompetenzen' => 'Kompetenzen', 'funktionen' => 'Funktionen', 'aufgabenbereiche' => 'Aufgabenbereiche', 'schulhaeuser' => 'Schulhäuser', 'eskalation' => 'Eskalation'];
 
     /** Farbtöne der Oberfläche (VALUE_COLORS in @eduksx/ui) */
-    public const COLORS = ['brand', 'slate', 'sky', 'cyan', 'teal', 'emerald', 'amber', 'orange', 'rose', 'violet', 'indigo'];
+    public const COLORS = ['brand', 'slate', 'sky', 'cyan', 'teal', 'emerald', 'amber', 'orange', 'rose', 'violet', 'indigo', 'ci-violet', 'ci-orange', 'ci-blue'];
 
     public function __construct(private readonly Permissions $permissions, private readonly Directory $directory) {}
 
@@ -37,7 +38,7 @@ class CatalogController extends Controller
 
         return Inertia::render('catalogs', [
             'catalog' => $catalog, 'title' => self::CATALOGS[$catalog],
-            'entries' => $this->query($catalog)->get()->map(fn (FlowModel $e): array => [...$e->only(['id', 'code', 'name', 'description', 'tooltip', 'color', 'is_active', 'position', 'lock_version', 'function_group', 'superior_code', 'is_external', 'deadline_type', 'level', 'offset_days', 'recipient', 'recipient_function', 'text']), 'used' => in_array((string) $e->getAttribute('code'), $used, true)]),
+            'entries' => $this->query($catalog)->get()->map(fn (FlowModel $e): array => [...$e->only(['id', 'code', 'name', 'description', 'tooltip', 'color', 'is_active', 'position', 'lock_version', 'function_group', 'superior_code', 'is_external', 'mailbox', 'deadline_type', 'level', 'offset_days', 'recipient', 'recipient_function', 'text']), 'used' => in_array((string) $e->getAttribute('code'), $used, true)]),
             'functions' => $this->directory->functions()->map(fn (FlowFunction $f): array => ['code' => $f->code, 'name' => $f->name, 'group' => $f->function_group])->values(),
         ]);
     }
@@ -89,7 +90,7 @@ class CatalogController extends Controller
 
     private function key(string $catalog): string
     {
-        return ['kompetenzen' => 'competence', 'aufgabenbereiche' => 'task_area'][$catalog];
+        return ['kompetenzen' => 'competence', 'aufgabenbereiche' => 'task_area', 'schulhaeuser' => 'site'][$catalog];
     }
 
     /** @return list<string> Kürzel, auf die etwas verweist */
@@ -103,6 +104,9 @@ class CatalogController extends Controller
             preg_match_all('/[A-Z]+/', $tasks->flatMap(fn (ResponsibilityTask $t): array => array_column($t->assignments, 'competence'))->implode(' '), $matches);
 
             return array_values(array_unique($matches[0]));
+        }
+        if ($catalog === 'schulhaeuser') {
+            return array_values(array_unique([...Run::query()->whereNotNull('site_code')->distinct()->pluck('site_code')->all(), ...User::query()->get()->flatMap(fn (User $u): array => $u->sites ?? [])->all()]));
         }
         if ($catalog === 'eskalation') {
             return [];
@@ -132,7 +136,7 @@ class CatalogController extends Controller
             ...($entry === null ? ['code' => ['required', 'string', 'max:20', 'regex:/^[A-Za-z0-9ÄÖÜäöü._-]+$/u', $unique]] : []),
             'tooltip' => ['nullable', 'string', 'max:200'], 'color' => ['nullable', Rule::in(self::COLORS)], 'is_active' => ['required', 'boolean'],
             ...match ($catalog) {
-                'funktionen' => ['name' => ['required', 'string', 'max:120'], 'description' => ['nullable', 'string', 'max:500'], 'function_group' => ['required', 'string', 'max:80'], 'superior_code' => ['nullable', $function, Rule::notIn([$entry?->getAttribute('code')])], 'is_external' => ['required', 'boolean']],
+                'funktionen' => ['name' => ['required', 'string', 'max:120'], 'description' => ['nullable', 'string', 'max:500'], 'function_group' => ['required', 'string', 'max:80'], 'superior_code' => ['nullable', $function, Rule::notIn([$entry?->getAttribute('code')])], 'is_external' => ['required', 'boolean'], 'mailbox' => ['nullable', 'email', 'max:254', 'prohibited_if:is_external,true,1']],
                 'eskalation' => ['deadline_type' => ['required', 'in:statutory,internal,recommendation'], 'level' => ['required', 'integer', 'between:1,9'], 'offset_days' => ['required', 'integer', 'between:-90,90'], 'recipient' => ['required', 'in:responsible,superior,management,function'], 'recipient_function' => ['nullable', 'required_if:recipient,function', $function], 'text' => ['required', 'string', 'max:200']],
                 default => ['name' => ['required', 'string', 'max:120'], 'description' => ['nullable', 'string', 'max:500']],
             },

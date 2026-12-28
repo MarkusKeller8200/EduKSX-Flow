@@ -1,30 +1,42 @@
 # EduKSX-Flow – Projektstand
 
-> Stand 2026-12-24: Version 0.1.0 ist umgesetzt und im Test. Kein Release, kein Echtbetrieb, nur erfundene Daten.
+> Stand 2026-12-28: Version 0.1.0 ist getestet und wird veröffentlicht. Kein Echtbetrieb, nur erfundene Daten.
 
 ## Umgesetzt
 
 | Bereich | Stand | Seit Version | Konzept |
 | --- | --- | --- | --- |
-| Abläufe, Aufgaben, Fristen, Eingriffe, Protokolle | Im Test | 0.1.0 | [KONZEPT-FLOW](KONZEPT-FLOW.md) 3.1–3.5 |
-| Vorlagen, Bibliothek, Prozesslenkung, Rechtsgrundlagen | Im Test | 0.1.0 | 3.1, 3.6, 3.8 |
-| Funktionendiagramm und Kataloge | Im Test | 0.1.0 | 3.7 |
-| Auslöser, API, Ereignisse | Im Test | 0.1.0 | 3.3, 7 |
-| Anmeldung, Administration, öffentliche Seiten | Im Test | 0.1.0 | 5, 7 |
-| Docker-Image und Script | Im Test | 0.1.0 | – |
+| Abläufe, Aufgaben, Fristen, Eingriffe, Protokolle | 🟢 Erledigt | 0.1.0 | [KONZEPT-FLOW](KONZEPT-FLOW.md) 3.1–3.5 |
+| Vorlagen, Bibliothek, Prozesslenkung, Rechtsgrundlagen | 🟢 Erledigt | 0.1.0 | 3.1, 3.6, 3.8 |
+| Funktionendiagramm und Kataloge | 🟢 Erledigt | 0.1.0 | 3.7 |
+| Auslöser, API, Ereignisse | 🟢 Erledigt | 0.1.0 | 3.3, 7 |
+| Anmeldung, Administration, öffentliche Seiten | 🟢 Erledigt | 0.1.0 | 5, 7 |
+| Angaben berichtigen, Schrittart «Formular» | 🟢 Erledigt | 0.1.0 | 3.1, 3.4 |
+| Schulhäuser | 🟢 Erledigt | 0.1.0 | 3.7 |
+| Hinweise an Funktionspostfächer, ausgeschaltet | 🟢 Erledigt | 0.1.0 | 3.3 |
+| Sammelstart | 🟢 Erledigt | 0.1.0 | 3.2 |
+| Auffälligkeiten im Funktionendiagramm | 🟢 Erledigt | 0.1.0 | 3.7 |
+| Passkey und «Mein Konto» | 🟢 Erledigt | 0.1.0 | 8 (G-05) |
+| Nachweise zu den Prüfpunkten, tägliche Sicherung, Wiederherstellung | 🟢 Erledigt | 0.1.0 | 8 |
+| Docker-Image und Script | 🟢 Erledigt | 0.1.0 | – |
 
 ## Offen bzw. geplant
 
 | Punkt | Warum | Status |
 | --- | --- | --- |
 | Aufrufe an echte Module | Die anderen Module melden noch keine Vorgänge. Bis dahin erzeugt die Simulation erfundene Ergebnisse, in Produktion erfasst eine Person die Rückmeldung. | Offen |
-| Passkey und Anmeldung über den Mandanten der Schule | Konzept-Anmeldung AN12 und AN13; heute Passwort mit Einmalcode | Offen |
+| Passkey als Pflicht, Notfallkonten | AN13; braucht einen Mailversand für die Wiederherstellung | Offen |
+| Anmeldung über den Mandanten der Schule | AN12, vor dem Echtbetrieb | Offen |
+| Bausteine `Sitemap` und `RightsOverview` aus `@eduksx/ui` | Seit `@eduksx/ui` 0.18.0 verfügbar (`RightsOverview` unter `experimental`); Flow nutzt noch die eigene Sitemap. | Offen |
+| Stile «Campus» und «Bühne» | Brauchen die Titelschrift Space Grotesk, die Flow nicht ausliefert. Wählbar sind Klassisch und Clay. | Offen |
+| Einbindung von EduKSX-Glossary (MV6) | Erst nach den Auflagen des Datenschutzes; bewusste Abweichung bis dahin. | Offen |
 | Fristen nach Schultagen statt Kalendertagen (FLW-NF-05) | braucht EduKSX-Planner | Offen |
 | Unterschied je Paragraf aus EduKSX-Codex | braucht Codex #46; heute Meldung von Hand oder über die API | Offen |
 | Datenschutz-Folgenabschätzung | Entwurf liegt vor, Prüfung durch Fachperson fehlt (#3) | Offen |
 | Fachliche Prüfung der Schritte mit «ZU PRÜFEN» | Prüfpunkt FLW-P-01 | Offen |
 | Verschlüsselte Sicherung ausserhalb des Servers | vor dem Echtbetrieb | Offen |
-| Einstellungen des Repositorys | brauchen das Secret `BLUEPRINT_ADMIN_TOKEN` (#4) | Offen |
+| Angaben für den Server (APP_URL, DEPLOY_HOST, DEPLOY_USER, DEPLOY_PFAD, Deploy-Key) | erst nötig, wenn Flow auf einem Server läuft | Offen |
+| Einstellungen des Repositorys | seit 2026-12-24 gesetzt, auch die Punkte von Hand (#4) | 🟢 Erledigt |
 
 ## Technik
 

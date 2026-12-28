@@ -36,7 +36,8 @@
                         "Klassenassistenz",
                         "Vikarin/Vikar",
                         "Hausdienst",
-                        "Schulverwaltung"
+                        "Schulverwaltung",
+                        "Schulsozialarbeit"
                     ],
                     "required": true
                 },
@@ -624,7 +625,8 @@
                         "Klassenassistenz",
                         "Vikarin/Vikar",
                         "Hausdienst",
-                        "Schulverwaltung"
+                        "Schulverwaltung",
+                        "Schulsozialarbeit"
                     ],
                     "required": true
                 },
@@ -996,7 +998,8 @@
                         "Klassenassistenz",
                         "Vikarin/Vikar",
                         "Hausdienst",
-                        "Schulverwaltung"
+                        "Schulverwaltung",
+                        "Schulsozialarbeit"
                     ],
                     "required": true
                 },
@@ -5462,7 +5465,8 @@
                         "Klassenassistenz",
                         "Vikarin/Vikar",
                         "Hausdienst",
-                        "Schulverwaltung"
+                        "Schulverwaltung",
+                        "Schulsozialarbeit"
                     ],
                     "required": true
                 },
@@ -5961,7 +5965,8 @@
                         "Klassenassistenz",
                         "Vikarin/Vikar",
                         "Hausdienst",
-                        "Schulverwaltung"
+                        "Schulverwaltung",
+                        "Schulsozialarbeit"
                     ],
                     "required": true
                 },
@@ -9031,7 +9036,8 @@
                         "Klassenassistenz",
                         "Vikarin/Vikar",
                         "Hausdienst",
-                        "Schulverwaltung"
+                        "Schulverwaltung",
+                        "Schulsozialarbeit"
                     ],
                     "required": true
                 },
@@ -9834,7 +9840,8 @@
                         "Klassenassistenz",
                         "Vikarin/Vikar",
                         "Hausdienst",
-                        "Schulverwaltung"
+                        "Schulverwaltung",
+                        "Schulsozialarbeit"
                     ],
                     "required": true
                 },

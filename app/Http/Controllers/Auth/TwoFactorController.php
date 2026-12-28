@@ -7,11 +7,11 @@ use App\Auth\TwoFactorThrottle;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
+use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Auth\Totp;
 use EduKSX\Core\Data\Actor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -25,7 +25,7 @@ class TwoFactorController extends Controller
     {
         $user = $this->twoFactor->pendingUser($request);
 
-        return $user === null || ! $user->hasTwoFactor() ? redirect()->route('login') : Inertia::render('auth/two-factor-challenge', ['account' => $user->email]);
+        return $user === null || ! $user->hasTwoFactor() ? redirect()->route('login') : Inertia::render('auth/two-factor-challenge', ['account' => $user->email, 'passkey' => Passkeys::count($user->id) > 0]);
     }
 
     public function verify(Request $request): RedirectResponse
@@ -89,9 +89,9 @@ class TwoFactorController extends Controller
         return is_array($codes) && $codes !== [] ? Inertia::render('auth/recovery-codes', ['codes' => array_values(array_filter($codes, is_string(...))), 'next' => '/']) : redirect('/');
     }
 
-    public function stepUp(): Response
+    public function stepUp(Request $request): Response
     {
-        return Inertia::render('auth/step-up');
+        return Inertia::render('auth/step-up', ['passkey' => Passkeys::count((string) $request->user()?->getAuthIdentifier()) > 0]);
     }
 
     public function confirmStepUp(Request $request): RedirectResponse
@@ -136,12 +136,7 @@ class TwoFactorController extends Controller
 
     private function signIn(Request $request, User $user): RedirectResponse
     {
-        TwoFactorThrottle::clear($user, $request->ip());
-        $this->twoFactor->forgetPending($request);
-        Auth::login($user);
-        $user->forceFill(['last_login_on' => now()->toDateString()])->save();
-        $request->session()->regenerate();
-        $request->session()->put(TwoFactor::SESSION_CONFIRMED, now()->getTimestamp());
+        $this->twoFactor->signIn($request, $user);
         LocalLogin::log('login.succeeded', $user->organization_id, new Actor('user', $user->id));
 
         return redirect()->intended('/');

@@ -35,7 +35,15 @@ import StepActions from '@/components/step-actions';
 import TextLink from '@/components/text-link';
 import AppLayout from '@/layouts/app-layout';
 import { day, offset } from '@/lib/format';
-import type { FlowFunction, RunSummary, Step } from '@/types/flow';
+import { siteField } from '@/lib/site-field';
+import { startField } from '@/lib/start-field';
+import type {
+    FlowFunction,
+    RunSummary,
+    SiteChoice,
+    Step,
+    TemplateField,
+} from '@/types/flow';
 
 type Run = RunSummary & {
     cancel_reason: string | null;
@@ -43,6 +51,8 @@ type Run = RunSummary & {
     context: { label: string; value: string }[];
     parent: { id: string; number: string; title: string } | null;
     can_intervene: boolean;
+    fields: TemplateField[];
+    values: Record<string, string>;
 };
 type Entry = {
     id: number;
@@ -71,6 +81,7 @@ export default function ShowRun({
     calls,
     functions,
     addable,
+    sites,
 }: {
     run: Run;
     steps: Step[];
@@ -78,6 +89,7 @@ export default function ShowRun({
     calls: Call[];
     functions: FlowFunction[];
     addable: { value: string; label: string }[];
+    sites: SiteChoice;
 }) {
     const [form, setForm] = useState<FormSpec | null>(null);
     const titles = new Map(steps.map((s) => [s.code, s.title]));
@@ -95,6 +107,26 @@ export default function ShowRun({
             url: `/ablaeufe/${run.id}/${action}`,
             ...more,
         });
+
+    const correct = () => {
+        const fields = run.fields.filter((f) => f.key !== 'stichtag');
+        act(
+            'context',
+            'Angaben berichtigen',
+            'Berichtigen',
+            fields.map((f) => ({ ...startField(f), name: `context.${f.key}` })),
+            {
+                description:
+                    'Gilt für die offenen Schritte. Erledigtes bleibt, wie es ist.',
+                initial: Object.fromEntries(
+                    fields.map((f) => [
+                        `context.${f.key}`,
+                        String(run.values[f.key] ?? ''),
+                    ]),
+                ),
+            },
+        );
+    };
 
     return (
         <AppLayout
@@ -166,6 +198,22 @@ export default function ShowRun({
                         >
                             Stichtag verschieben
                         </Button>
+                        {sites.options.length > 0 ? (
+                            <Button
+                                variant="outline"
+                                onClick={() =>
+                                    act(
+                                        'site',
+                                        'Schulhaus ändern',
+                                        'Ändern',
+                                        [siteField(sites)],
+                                        { initial: { site: run.site ?? '' } },
+                                    )
+                                }
+                            >
+                                Schulhaus ändern
+                            </Button>
+                        ) : null}
                         <Button
                             variant="outline"
                             onClick={() =>
@@ -260,6 +308,14 @@ export default function ShowRun({
                                         .map((c) => functionName(c, functions))
                                         .join(', '),
                                 },
+                                ...(run.site_name
+                                    ? [
+                                          {
+                                              label: 'Schulhaus',
+                                              value: run.site_name,
+                                          },
+                                      ]
+                                    : []),
                                 ...(run.trigger
                                     ? [
                                           {
@@ -288,7 +344,20 @@ export default function ShowRun({
                     </CardContent>
                 </Card>
                 <Card>
-                    <CardHeader title="Angaben beim Start" />
+                    <CardHeader
+                        title="Angaben"
+                        action={
+                            run.fields.length > 0 ? (
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => correct()}
+                                >
+                                    Berichtigen
+                                </Button>
+                            ) : null
+                        }
+                    />
                     <CardContent>
                         <Facts items={run.context} />
                     </CardContent>
@@ -447,7 +516,12 @@ function StepState({ step }: { step: Step }) {
                     {step.error}
                 </span>
             ) : null}
-            <Pairs values={step.result} />
+            <Pairs
+                values={step.result}
+                labels={Object.fromEntries(
+                    step.form_fields.map((f) => [f.key, f.label]),
+                )}
+            />
             {step.done_on ? (
                 <span className="block text-xs text-muted-foreground">
                     {day(step.done_on)}

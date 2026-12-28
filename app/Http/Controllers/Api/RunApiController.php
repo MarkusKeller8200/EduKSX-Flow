@@ -63,7 +63,7 @@ class RunApiController extends Controller
     public function store(Request $request): JsonResponse
     {
         $template = $this->catalog->find($request->string('template')->toString()) ?? abort(404);
-        $run = $this->commands->start($template, StartInput::validate($template, $request->array('context')), $request->boolean('confirm_duplicate'));
+        $run = $this->commands->start($template, StartInput::validate($template, $request->array('context')), $request->boolean('confirm_duplicate'), $request->input('site'));
 
         return $this->respond(RunState::load($run->refresh()), 201)->header('Location', "/api/v1/runs/{$run->id}");
     }
@@ -109,7 +109,7 @@ class RunApiController extends Controller
     /** @return array<string, mixed> */
     private function deadline(RunState $state, RunStep $step, string $due): array
     {
-        return ['id' => $step->id, 'run_id' => $state->run->id, 'run_number' => $state->run->number, 'template_title' => $state->run->title, 'step_title' => $step->title, 'due_on' => $due, 'deadline_type' => $step->deadline_type, 'function' => $step->delegated_to ?? $step->role_code, 'status' => $step->status];
+        return ['id' => $step->id, 'run_id' => $state->run->id, 'run_number' => $state->run->number, 'site' => $state->run->site_code, 'template_title' => $state->run->title, 'step_title' => $step->title, 'due_on' => $due, 'deadline_type' => $step->deadline_type, 'function' => $step->delegated_to ?? $step->role_code, 'status' => $step->status];
     }
 
     private function respond(RunState $state, int $status = 200): JsonResponse

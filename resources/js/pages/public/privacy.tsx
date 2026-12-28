@@ -35,8 +35,15 @@ export default function Privacy({ operator, retention }: PublicProps) {
                         Entscheide, Bemerkungen und wer was wann erledigt hat.
                     </li>
                     <li>
-                        <strong>Konten:</strong> Name, E-Mail, Rolle, Funktionen
-                        und Tag der letzten Anmeldung.
+                        <strong>Konten:</strong> Name, E-Mail, Rolle,
+                        Funktionen, Schulhäuser und Tag der letzten Anmeldung.
+                    </li>
+                    <li>
+                        <strong>Passkeys:</strong> Bezeichnung, öffentlicher
+                        Schlüssel, Tag der Einrichtung und der letzten Nutzung.
+                        Fingerabdruck und Gesicht bleiben auf dem Gerät. Einen
+                        synchronisierten Passkey speichert der Anbieter des
+                        Geräts, z. B. Apple, Google oder Microsoft.
                     </li>
                     <li>
                         <strong>Protokolle:</strong> Anmeldungen und Änderungen
@@ -51,15 +58,19 @@ export default function Privacy({ operator, retention }: PublicProps) {
             <InfoSection title="Wer sieht was">
                 <p>
                     Jede Funktion sieht nur Abläufe, an denen sie beteiligt ist.
-                    Prozessverantwortliche sehen ihre Abläufe ganz. Die
-                    Administration sieht Zahlen, keine Inhalte.
+                    Ist ein Konto Schulhäusern zugeteilt, sieht es nur deren
+                    Abläufe und jene der ganzen Schule. Prozessverantwortliche
+                    sehen ihre Abläufe ganz. Die Administration sieht Zahlen,
+                    keine Inhalte.
                 </p>
             </InfoSection>
             <InfoSection title="Weitergabe">
                 <p>
                     Flow gibt Angaben nur an die Module weiter, die ein Schritt
-                    aufruft, und nur die dafür nötigen. Es gibt keine Auswertung
-                    durch Dritte, keine Werbung und keine KI-Dienste.
+                    aufruft, und nur die dafür nötigen. Hinweise per E-Mail
+                    gehen, falls eingeschaltet, nur an Funktionspostfächer und
+                    nennen keine Namen. Es gibt keine Auswertung durch Dritte,
+                    keine Werbung und keine KI-Dienste.
                 </p>
             </InfoSection>
             <InfoSection title="Aufbewahrung">
@@ -68,8 +79,8 @@ export default function Privacy({ operator, retention }: PublicProps) {
                         Beendete Abläufe: {retention.runs} Tage, dann gelöscht.
                     </li>
                     <li>
-                        Mitteilungen und Auslöseprotokoll: {retention.logs}{' '}
-                        Tage.
+                        Mitteilungen, Auslöseprotokoll und gesperrte Konten:{' '}
+                        {retention.logs} Tage.
                     </li>
                 </ul>
             </InfoSection>

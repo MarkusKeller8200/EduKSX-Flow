@@ -48,6 +48,11 @@ export default function Help() {
                         wann sie fällig werden, dann starten.
                     </li>
                 </ol>
+                <p>
+                    Dieselbe Vorlage für mehrere Personen: «Weiteren Ablauf
+                    hinzufügen». Jeder Eintrag wird ein eigener Ablauf. Fehlt
+                    irgendwo eine Angabe, startet noch keiner.
+                </p>
                 <Picture
                     name="starten"
                     alt="Formular «Ablauf starten» mit Vorschau der Schritte"
@@ -69,7 +74,10 @@ export default function Help() {
                 <p>
                     Prozessverantwortliche können einen Ablauf pausieren,
                     abbrechen, den Stichtag verschieben, Schritte einfügen oder
-                    überspringen. Jeder Eingriff verlangt eine Begründung.
+                    überspringen. Falsche Angaben, zum Beispiel ein
+                    Schreibfehler im Namen, lassen sich mit «Berichtigen»
+                    ändern; das gilt für die offenen Schritte. Jeder Eingriff
+                    verlangt eine Begründung.
                 </p>
             </InfoSection>
             <InfoSection id="vertreten" title="Vertreten und delegieren">
@@ -89,12 +97,32 @@ export default function Help() {
                 </p>
                 <Picture name="vorlage" alt="Vorlage mit Ablaufbild" />
             </InfoSection>
+            <InfoSection id="passkey" title="Mit Passkey anmelden">
+                <p>
+                    Mit einem Passkey melden Sie sich mit Fingerabdruck, Gesicht
+                    oder PIN Ihres Geräts an, ohne Passwort und Code. Einrichten
+                    unter «Mein Konto» im Menü bei Ihrem Namen, am besten auf
+                    zwei Geräten.
+                </p>
+                <p>
+                    Ein privates Gerät ist nicht nötig, ein Sicherheitsschlüssel
+                    geht auch. Fehlt das Gerät, melden Sie sich mit Passwort und
+                    Code an. Fehlt beides, setzt die Administration den Zugang
+                    zurück; alle Passkeys des Kontos fallen dabei weg.
+                </p>
+            </InfoSection>
             <InfoSection id="administration" title="Konten verwalten">
                 <p>
                     Unter «Konten» legt die Administration Konten an und weist
                     Rolle und Funktionen zu. Das Passwort erscheint einmal. Vor
-                    jeder Änderung fragt Flow nach einem frischen Code aus der
-                    Authenticator-App.
+                    jeder Änderung verlangt Flow eine frische Bestätigung mit
+                    Passkey oder Code.
+                </p>
+                <p>
+                    Hat die Schule mehrere Schulhäuser, erfassen Sie diese unter
+                    «Schulhäuser» und teilen sie den Konten zu. Ein Konto sieht
+                    dann nur Abläufe seiner Schulhäuser und jene der ganzen
+                    Schule. Ohne Zuteilung sieht es alle Schulhäuser.
                 </p>
             </InfoSection>
         </InfoLayout>

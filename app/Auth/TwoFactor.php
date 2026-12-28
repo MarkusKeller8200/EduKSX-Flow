@@ -8,6 +8,7 @@ use EduKSX\Core\Auth\RecoveryCodes;
 use EduKSX\Core\Auth\Totp;
 use EduKSX\Core\Data\Actor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 /** Zweiter Faktor der lokalen Konten (TOTP-Pflicht) mit den Bausteinen von eduksx/core. */
 final class TwoFactor
@@ -30,6 +31,17 @@ final class TwoFactor
         $at = max((int) $request->session()->get(self::SESSION_CONFIRMED, 0), (int) $request->session()->get(self::SESSION_STEP_UP, 0));
 
         return $at > 0 && now()->getTimestamp() - $at <= $minutes * 60;
+    }
+
+    /** Person anmelden, sobald beide Faktoren geprüft sind (Code oder Passkey). */
+    public function signIn(Request $request, User $user): void
+    {
+        TwoFactorThrottle::clear($user, $request->ip());
+        $this->forgetPending($request);
+        Auth::login($user);
+        $user->forceFill(['last_login_on' => now()->toDateString()])->save();
+        $request->session()->regenerate();
+        $request->session()->put(self::SESSION_CONFIRMED, now()->getTimestamp());
     }
 
     /** Neuen, noch unbestätigten Schlüssel erzeugen. */

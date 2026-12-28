@@ -1,4 +1,4 @@
-import type { FooterLink } from '@eduksx/ui';
+import type { FooterLink, ModuleLink } from '@eduksx/ui';
 
 export type Rule =
     | 'runs.start'
@@ -23,6 +23,8 @@ export type Auth = {
     can: Record<Rule, boolean>;
     function: CodeName | null;
     functions: CodeName[];
+    /** eingerichtete Passkeys des eigenen Kontos */
+    passkeys: number;
     notices: number;
 };
 
@@ -40,11 +42,19 @@ export type SharedProps = {
         privacyHref: string;
         legalHref: string;
         sourceUrl: string;
+        imprintHref: string;
+        apiHref: string;
+        developerHref: string;
+        aiHref: string;
+        dataLicense: string;
+        pagesUrl: string | null;
+        sponsorUrl: string | null;
         issuesUrl: string | null;
         links: FooterLink[];
     };
     appearance: { theme: string; themes: string[] };
     organization: string;
+    modules: ModuleLink[];
     errors: Record<string, string>;
     [key: string]: unknown;
 };

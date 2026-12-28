@@ -31,6 +31,7 @@ final class RunView
 
         return [
             'id' => $run->id, 'number' => $run->number, 'title' => $run->title, 'version' => $run->template_version, 'template' => $run->template_code, 'subject' => $state->subject(), 'status' => $run->status,
+            'site' => $run->site_code, 'site_name' => $this->siteName($run),
             'reference_label' => $run->reference_date_label, 'reference_on' => $run->reference_on, 'started_on' => $run->started_on, 'ended_on' => $run->completed_on ?? $run->cancelled_on, 'trigger' => $run->trigger_source,
             'parent_run_id' => $run->parent_run_id, 'steps_done' => $done, 'steps_total' => $state->steps->count(),
             'overdue' => $state->isActive() ? $state->steps->filter(fn (RunStep $s): bool => $this->isOverdue($state, $s))->count() : 0,
@@ -55,7 +56,7 @@ final class RunView
             'offset_days' => $step->offset_days, 'due_on' => $state->dueOn($step), 'deadline_type' => $step->deadline_type, 'deadline' => $this->deadline($state, $step), 'escalation' => $step->escalation_levels === [] ? 0 : max($step->escalation_levels),
             'predecessors' => $step->predecessors, 'informed' => $step->informed, 'source' => $step->source_text, 'condition' => Expression::describe($step->condition, $state->titles(), $step->condition === null ? [] : $state->fieldLabels()), 'condition_lifted' => $step->is_forced && $step->condition !== null,
             'operation' => $operation === null ? ($step->operation_key === null ? null : ['key' => $step->operation_key, 'title' => 'nicht im Register', 'module' => '?', 'results' => []]) : ['key' => $operation->operation_key, 'title' => $operation->title, 'module' => $this->directory->module($operation->module_id)->name ?? '?', 'results' => $operation->results],
-            'automatic' => $step->is_automatic && ! $step->is_manual_only, 'parameters' => $parameters, 'options' => $step->options, 'result' => $this->result($step), 'error' => $step->error, 'remark' => $step->remark,
+            'automatic' => $step->is_automatic && ! $step->is_manual_only, 'parameters' => $parameters, 'options' => $step->options, 'form_fields' => $step->form_fields ?? [], 'result' => $this->result($step), 'error' => $step->error, 'remark' => $step->remark,
             'done_on' => $step->done_on, 'done_by' => $step->done_by, 'child_run_id' => $step->child_run_id, 'is_added' => $step->is_added,
             'responsibility' => $step->responsibility_number === null || $step->responsibility_number === '' ? null : ['number' => $step->responsibility_number, 'title' => $responsibility?->title, 'features' => $this->features($responsibility->assignments[$step->role_code] ?? null)],
             'authority_change' => $step->authority_change, 'four_eyes' => $step->four_eyes, 'needs_four_eyes' => $type === StepType::Approval && $step->four_eyes === null && $step->approval_roles === [] && $this->competence->needsFourEyes($step),
@@ -78,7 +79,13 @@ final class RunView
     /** @return array<string, mixed> Aufgabe in «Meine Aufgaben» */
     public function task(RunState $state, RunStep $step): array
     {
-        return ['run' => ['id' => $state->run->id, 'number' => $state->run->number, 'title' => $state->run->title, 'subject' => $state->subject()], ...$this->step($state, $step)];
+        return ['run' => ['id' => $state->run->id, 'number' => $state->run->number, 'title' => $state->run->title, 'subject' => $state->subject(), 'site_name' => $this->siteName($state->run)], ...$this->step($state, $step)];
+    }
+
+    /** Leer, solange die Organisation keine Schulhäuser führt */
+    private function siteName(Run $run): ?string
+    {
+        return $run->site_code === null && $this->directory->sites()->isEmpty() ? null : $this->directory->siteName($run->site_code);
     }
 
     public function isOverdue(RunState $state, RunStep $step): bool

@@ -4,7 +4,7 @@
         "version_number": 4,
         "title": "Onboarding Mitarbeitende",
         "template_group": "Personal",
-        "note": "Neuer Schritt Datenschutzschulung; Konto früher anlegen (T−30); Schlüssel neu beim Facility Management.",
+        "note": "Neuer Schritt Datenschutzschulung; Schlüssel neu beim Facility Management.",
         "description": "Vom Entscheid über die Anstellung bis zur Einführung am ersten Arbeitstag.",
         "content": {
             "reference_date_label": "Eintrittsdatum",
@@ -27,7 +27,8 @@
                         "Klassenassistenz",
                         "Vikarin/Vikar",
                         "Hausdienst",
-                        "Schulverwaltung"
+                        "Schulverwaltung",
+                        "Schulsozialarbeit"
                     ],
                     "required": true
                 },
@@ -153,7 +154,7 @@
                     "code": "o5",
                     "title": "Konto anlegen gemäss Rollen- und Berechtigungskonzept",
                     "role": "SV",
-                    "offset_days": -30,
+                    "offset_days": -21,
                     "predecessors": ["o3"],
                     "type": "call",
                     "deadline_type": "internal",

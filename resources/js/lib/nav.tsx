@@ -13,6 +13,7 @@ import {
     Play,
     Plug,
     Scale,
+    School,
     ScrollText,
     Search,
     Server,
@@ -57,6 +58,7 @@ const ICONS: Record<string, ComponentType<{ className?: string }>> = {
     Play,
     Plug,
     Scale,
+    School,
     ScrollText,
     Search,
     Server,
@@ -67,6 +69,12 @@ const ICONS: Record<string, ComponentType<{ className?: string }>> = {
     Users,
     Workflow,
     Zap,
+};
+
+/** Kurzwort unter dem Symbol der eingeklappten Seitenleiste, wo der Name zu lang ist */
+const SHORT: Record<string, string> = {
+    Organisation: 'Schule',
+    Administration: 'Admin',
 };
 
 export const PAGES = pages as Page[];
@@ -102,6 +110,7 @@ export function navGroups(auth: Auth | null): NavGroup[] {
             groups.push({
                 id: page.group,
                 label: page.group,
+                short: SHORT[page.group],
                 icon: icon(page.icon),
                 items: [link],
             });

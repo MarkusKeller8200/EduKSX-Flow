@@ -32,7 +32,14 @@ export const CALL_STATUS: Record<Call['status'], [string, BadgeVariant]> = {
 };
 
 /** Bezeichnung der Ergebnisse, die Flow selbst setzt */
-export function Pairs({ values }: { values: Record<string, unknown> | null }) {
+export function Pairs({
+    values,
+    labels = {},
+}: {
+    values: Record<string, unknown> | null;
+    /** eigene Bezeichnungen, z. B. die Felder eines Formulars */
+    labels?: Record<string, string>;
+}) {
     // «done» sagt nichts, was der Stand nicht schon zeigt
     const entries = Object.entries(values ?? {}).filter(
         ([key]) => key !== 'done',
@@ -42,7 +49,7 @@ export function Pairs({ values }: { values: Record<string, unknown> | null }) {
         <ul className="text-xs text-muted-foreground">
             {entries.map(([key, value]) => (
                 <li key={key} className="wrap-anywhere">
-                    {fieldLabel(key)}:{' '}
+                    {labels[key] ?? fieldLabel(key)}:{' '}
                     {typeof value === 'boolean'
                         ? value
                             ? 'ja'

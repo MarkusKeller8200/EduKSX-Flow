@@ -34,7 +34,7 @@ final class Permissions
     /** Funktionen, die alle Abläufe sehen: sie koordinieren, führen oder prüfen. */
     public const SEE_ALL_RUNS = ['SV', 'SL', 'SPr', 'RV'];
 
-    public function __construct(private readonly Request $request, private readonly ActiveFunction $function, private readonly Directory $directory, private readonly Engine $engine) {}
+    public function __construct(private readonly Request $request, private readonly ActiveFunction $function, private readonly Directory $directory, private readonly Engine $engine, private readonly Sites $sites) {}
 
     public function allows(string $rule): bool
     {
@@ -66,6 +66,7 @@ final class Permissions
         return $map;
     }
 
+    /** Alle Abläufe der eigenen Schulhäuser */
     public function seesAllRuns(): bool
     {
         return in_array($this->function->code(), self::SEE_ALL_RUNS, true);
@@ -79,6 +80,9 @@ final class Permissions
      */
     public function seesRun(Run $run, iterable $steps): bool
     {
+        if (! $this->sites->sees($run->site_code)) {
+            return false;
+        }
         if ($this->seesAllRuns()) {
             return true;
         }
@@ -103,7 +107,7 @@ final class Permissions
     public function mayIntervene(Run $run): bool
     {
         $code = $this->function->code();
-        if ($code === null || ! Gate::allows('runs.write')) {
+        if ($code === null || ! Gate::allows('runs.write') || ! $this->sites->sees($run->site_code)) {
             return false;
         }
         $owners = $run->process_owners === [] ? Directory::DEFAULT_OWNERS : array_map(Expression::text(...), $run->process_owners);

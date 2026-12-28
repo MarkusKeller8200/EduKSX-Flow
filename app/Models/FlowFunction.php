@@ -15,6 +15,8 @@ namespace App\Models;
  * @property bool $is_external
  * @property bool $is_active
  * @property int $position
+ * @property string|null $mailbox Funktionspostfach, keine persönliche Adresse
+ * @property int|null $mailed_notice_id letzte Mitteilung, auf die per E-Mail hingewiesen wurde
  */
 class FlowFunction extends FlowModel
 {
@@ -27,6 +29,7 @@ class FlowFunction extends FlowModel
             'is_external' => 'boolean',
             'is_active' => 'boolean',
             'position' => 'integer',
+            'mailed_notice_id' => 'integer',
         ];
     }
 }

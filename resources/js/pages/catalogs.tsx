@@ -36,6 +36,7 @@ type Entry = {
     function_group: string | null;
     superior_code: string | null;
     is_external: boolean | null;
+    mailbox: string | null;
     deadline_type: DeadlineType | null;
     level: number | null;
     offset_days: number | null;
@@ -44,13 +45,20 @@ type Entry = {
     text: string | null;
 };
 type FunctionName = { code: string; name: string; group: string };
-type Catalog = 'kompetenzen' | 'funktionen' | 'aufgabenbereiche' | 'eskalation';
+type Catalog =
+    | 'kompetenzen'
+    | 'funktionen'
+    | 'aufgabenbereiche'
+    | 'schulhaeuser'
+    | 'eskalation';
 
 const DESCRIPTIONS: Record<Catalog, string> = {
     kompetenzen: 'Kürzel, die im Funktionendiagramm gelten.',
     funktionen:
         'Funktionen der Organisation. Abläufe sprechen immer Funktionen an, nie einzelne Personen.',
     aufgabenbereiche: 'Gliederung der Aufgaben im Funktionendiagramm.',
+    schulhaeuser:
+        'Standorte der Schule. Konten mit Schulhaus sehen nur dessen Abläufe und jene der ganzen Schule. Die Zuteilung steht unter «Konten».',
     eskalation:
         'Wer wann einen Hinweis erhält, wenn eine Frist naht oder verstreicht. Je Fristart gelten eigene Stufen.',
 };
@@ -66,6 +74,9 @@ const COLOR_NAMES: Record<ValueColor, string> = {
     rose: 'Rot',
     violet: 'Violett',
     indigo: 'Indigo',
+    'ci-violet': 'EduKSX Violett',
+    'ci-orange': 'EduKSX Orange',
+    'ci-blue': 'EduKSX Blau',
 };
 const RECIPIENTS: Record<string, string> = {
     responsible: 'zuständige Funktion',
@@ -128,6 +139,7 @@ export default function Catalogs({
             initial: initialOf(catalog, entry),
             payload: (values) => ({
                 ...values,
+                ...(values.is_external === true ? { mailbox: '' } : {}),
                 lock_version: entry?.lock_version,
             }),
         });
@@ -256,6 +268,11 @@ function cellsOf(
                     {e.description}
                 </span>
             ) : null}
+            {e.mailbox ? (
+                <span className="block text-sm text-muted-foreground">
+                    {e.mailbox}
+                </span>
+            ) : null}
         </>
     );
 
@@ -323,6 +340,13 @@ function fieldsOf(catalog: Catalog, functions: FunctionName[]): FormField[] {
                       type: 'checkbox',
                       hint: 'Hat kein Konto in Flow.',
                   },
+                  {
+                      name: 'mailbox',
+                      label: 'Funktionspostfach',
+                      type: 'email',
+                      hint: 'Keine persönliche Adresse. Erhält Hinweise auf neue Mitteilungen, ohne Namen.',
+                      when: (v) => v.is_external !== true,
+                  },
               ] satisfies FormField[])
             : []),
     ];
@@ -351,6 +375,7 @@ function initialOf(catalog: Catalog, e: Entry | null): Values {
                   function_group: e?.function_group ?? '',
                   superior_code: e?.superior_code ?? '',
                   is_external: e?.is_external ?? false,
+                  mailbox: e?.mailbox ?? '',
               }
             : {}),
     };

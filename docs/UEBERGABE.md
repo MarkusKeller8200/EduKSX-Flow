@@ -1,28 +1,34 @@
 # Übergabe an einen neuen Chat – EduKSX-Flow
 
-Stand: **2026-12-24** – Version 0.1.0 ist umgesetzt und im Test, noch kein Release.
+Stand: **2026-12-28** – Version 0.1.0 ist das erste Release.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` – bei jeder Übergabe beide Orte nachführen.
 
-## Start nächster Chat (Übergabe 2026-12-24)
+## Start nächster Chat (Übergabe 2026-12-28)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → KONZEPT-FLOW.md.
 
 **Stand Code und CI**
 
-- Das Modul kommt mit dem Pull Request vom Zweig `claude/project-thread-33tv1w` nach `main`.
-- Noch kein Release. Das nächste nur auf ausdrückliche Freigabe.
+- Das Modul liegt seit 2026-12-24 auf `main` (Pull Request 23). Die Einstellungen des Repositorys sind gesetzt.
+- Passkeys gelten nur für die Adresse in `APP_URL`; lokal darum `localhost`, nicht `127.0.0.1`.
+- Release 0.1.0: Tag und Release legt `release.yml` an. Das nächste nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check` (unter einer Minute). PostgreSQL, Image und Barrierefreiheit prüft `ci.yml`.
 
 **Offene Issues und ihr Status**
 
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
-| #5 bis #22 | 0.1.0 bis 0.5.0 | `_2 in Arbeit`, nach dem Merge `_3 Beta-Test` | Funktionen des Moduls, Testliste je Issue |
-| #3 | 0.1.0 – Grundgerüst | `triage` | Datenschutz-Folgenabschätzung prüfen lassen |
-| #4 | – | `triage` | Einstellungen des Repositorys, braucht `BLUEPRINT_ADMIN_TOKEN` |
+| #1 | 0.2.0 | – | Abgleich mit EduKSX-Architektur 0.4.0 |
+| #2 | 0.2.0 | – | Administration der Meilensteine (Kanal für Befehle, keine Arbeit) |
+| #3 | 0.2.0 | `triage` | Datenschutz-Folgenabschätzung prüfen lassen |
+| #24 | 0.2.0 | – | Fremdkomponenten: Änderungen prüfen |
+| #45 | 0.2.0 | `triage` | Konzept nachführen: Repository von `staffing`, Abgrenzung zu EduKSX-Planner |
+
+Alle umgesetzten Issues (#5 bis #22, #29, #30, #32, #33, #35, #37, #39, #41, #42, #47) sind geschlossen und liegen im
+Meilenstein 0.1.0. Die Meilensteine 0.3.0 bis 0.5.0 sind leer.
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
@@ -50,6 +56,31 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-28 – Release 0.1.0
+
+- 27 Issues abgehakt und geschlossen, alle geschlossenen im Meilenstein 0.1.0; offene und nicht zugeordnete in 0.2.0.
+- Konzept und Projektstand: umgesetzte Funktionen auf «Erledigt». Prüfpunkte vor dem Echtbetrieb (Abschnitt 8) bleiben
+  «Im Test», weil Abnahme bzw. Fachpersonen fehlen.
+
+### Sitzung 2026-12-28 – Blueprint 0.17.0 und UI 0.18.0
+
+- Blueprint 0.17.0 über den Update-PR 46; `@eduksx/ui` von 0.13.0 auf 0.18.0 (#47).
+- `resources/views/partials/color-scheme.blade.php` ist eine Kopie von `colorSchemeInitScript()`: bei jedem UI-Update abgleichen.
+- Offen: Stile «Campus» und «Bühne» (Schrift Space Grotesk), siehe [PROJEKTSTAND.md](PROJEKTSTAND.md).
+
+### Sitzung 2026-12-24 – Offene Punkte aus dem Konzept
+
+- Passkey (#29); Nachweise zu den Prüfpunkten, Löschung der Konten, tägliche Sicherung, Wiederherstellung (#30).
+- Angaben berichtigen (E9, #32) und Schrittart «Formular» (E4, #33).
+- Entscheide zu Abschnitt 9; «Schulsozialarbeit» als Funktion (#35).
+- Schulhäuser: Konten und Abläufe zuordnen (#37).
+- Hinweise an Funktionspostfächer, ausgeschaltet bis ein Mailserver eingetragen ist (#39).
+- Sammelstart (E11, #41) und Auffälligkeiten im Funktionendiagramm (E18, #42).
+- Offen: Rest aus [KONZEPT-FLOW](KONZEPT-FLOW.md) Abschnitt 9; Prüfpunkte, die auf EduKSX-Planner,
+  andere Module oder Fachpersonen warten (Abschnitt 8).
+- EduKSX-Core schreibt Passkey-Ereignisse ohne Organisation ins Sicherheitsprotokoll. Flow zeigt sie darum in einer eigenen
+  Ansicht «Passkeys und Befehle».
+
 ### Sitzung 2026-12-24 – Modul umgesetzt
 
 - Blueprint 0.17.0-beta.1 angewendet, Meilensteine und Issues angelegt, Modul aus dem Prototyp umgesetzt (#5 bis #22).
@@ -61,4 +92,15 @@ Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJ
 gehören zusätzlich in AGENTS.md.
 
 - Entscheid 2026-12-23: Steckbrief bestätigt, Blueprint auf `main` angewendet.
+- Entscheid 2026-12-24: E4 Schrittart «Formular» ja; E9 Angaben mit Begründung berichtigen; E10 laufende Abläufe bleiben auf
+  ihrer Fassung.
+- Entscheid 2026-12-24 (Abschnitt 9): Login 21 Tage vor dem Eintritt anlegen, gültig ab 14 Tage davor; Sperre am Tag nach dem
+  letzten Arbeitstag; Schlüssel und Geräte bei EduKSX-Shop; Schulsozialarbeit nur als Funktion; Teilaufgaben bleiben in
+  EduKSX-Planner.
+- Entscheid 2026-12-24: Flow führt Schulhäuser, bis EduKSX-Organization sie übernimmt (E26).
+- Entscheid 2026-12-24: E-Mail an Funktionspostfächer in Flow vorbereiten, ohne Namen (E13).
+- Entscheid 2026-12-24: Sammelstart (E11) und Prüfung des Funktionendiagramms als Hinweis (E18) umsetzen.
+- Entscheid 2026-12-25: kein grafischer Prozessdesigner (E3); ein Termin startet den Ablauf, sobald der erste Schritt fällig wird
+  (E7); Unterprozesse nehmen die Fassung bei ihrem Start (E8).
+- Entscheid 2026-12-28: Alles bisher Umgesetzte erscheint in 0.1.0; Offenes geht nach 0.2.0.
 - Entscheid 2026-12-24: Der Jahreskalender gehört zu EduKSX-Planner, nicht in Flow (E25).

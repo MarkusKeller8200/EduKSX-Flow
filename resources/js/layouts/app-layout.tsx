@@ -3,7 +3,6 @@ import {
     BrandWordmark,
     Breadcrumbs,
     Button,
-    EduksxIcon,
     NativeSelect,
     PageHeader,
     SidebarLayout,
@@ -11,7 +10,9 @@ import {
     SideNavHeader,
     SideNavUser,
     SideNavVersion,
+    useViewAlign,
     useViewWidth,
+    viewAlignClass,
     viewWidthClass,
 } from '@eduksx/ui';
 import type { ReactNode } from 'react';
@@ -42,6 +43,7 @@ export default function AppLayout({
     const { url, props } = usePage<SharedProps>();
     const { auth, footer, organization, today } = props;
     const [view] = useViewWidth();
+    const [align] = useViewAlign();
     const path = url.split('?')[0];
     const page = currentPage(path);
     const trail = page
@@ -69,13 +71,13 @@ export default function AppLayout({
                 header={
                     <InertiaLinks>
                         <SideNavHeader
+                            module="flow"
                             brand={
                                 <BrandWordmark
                                     brand="education"
                                     suffix="Flow"
                                 />
                             }
-                            mark={<EduksxIcon name="flow" size={28} />}
                             organization={organization || undefined}
                             homeHref="/"
                         />
@@ -113,6 +115,11 @@ export default function AppLayout({
                                 detail={auth.function?.name ?? auth.user.role}
                                 items={[
                                     {
+                                        id: 'account',
+                                        label: 'Mein Konto',
+                                        onSelect: () => router.visit('/konto'),
+                                    },
+                                    {
                                         id: 'help',
                                         label: 'Hilfe',
                                         onSelect: () => router.visit('/hilfe'),
@@ -142,7 +149,7 @@ export default function AppLayout({
                         </InertiaLinks>
                         <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
                             <FunctionSwitch />
-                            <HeaderTools />
+                            <HeaderTools sideNav />
                         </div>
                     </div>
                 }
@@ -151,7 +158,7 @@ export default function AppLayout({
                     {today.can_simulate ? <TestDay /> : null}
                     <main
                         id="inhalt"
-                        className={`flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 ${viewWidthClass(view, false)}`}
+                        className={`flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 ${viewWidthClass(view, false)} ${viewAlignClass(align, true)}`}
                     >
                         <Messages />
                         {auth && auth.function === null ? (

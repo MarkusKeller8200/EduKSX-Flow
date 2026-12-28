@@ -134,6 +134,12 @@ export function stepForm(edit: EditContext, step: TemplateStep | null) {
         ...steps
             .filter((s) => s !== step)
             .flatMap((s) => {
+                if (s.type === 'form') {
+                    return (s.form_fields ?? []).map((f) => ({
+                        value: `${s.code}.${f.key}`,
+                        label: `${f.label} aus «${s.title}»`,
+                    }));
+                }
                 const results =
                     s.type === 'approval'
                         ? ['decision']
@@ -157,6 +163,7 @@ export function stepForm(edit: EditContext, step: TemplateStep | null) {
             type: 'select',
             required: true,
             options: options.types,
+            hint: 'Die Felder eines Formulars erfassen Sie danach unter «Angaben».',
         },
         {
             name: 'role',
@@ -364,6 +371,7 @@ export function stepForm(edit: EditContext, step: TemplateStep | null) {
                 ),
                 automatic: type === 'call' && v.automatic === true,
                 options: type === 'decision' ? lines(v.options) : [],
+                form_fields: type === 'form' ? (step?.form_fields ?? []) : [],
                 approval_roles:
                     type === 'approval' ? list(v.approval_roles) : [],
                 approval_quorum:
@@ -401,22 +409,30 @@ function freeCode(steps: TemplateStep[]): string {
     return `s${number}`;
 }
 
-export function fieldForm(edit: EditContext, field: TemplateField | null) {
-    const { fields } = edit.content;
+/** Angabe beim Start oder, mit `step`, Feld eines Formulars. */
+export function fieldForm(
+    edit: EditContext,
+    field: TemplateField | null,
+    step?: TemplateStep,
+) {
+    const { steps } = edit.content;
+    const fields = step ? (step.form_fields ?? []) : edit.content.fields;
+    const prefix = step ? `steps.${steps.indexOf(step)}.form_fields` : 'fields';
     const index = field ? fields.indexOf(field) : fields.length;
 
     return contentForm(
         edit,
         {
-            title: field ? 'Angabe bearbeiten' : 'Angabe hinzufügen',
-            errorPrefix: `fields.${index}.`,
+            title: `${step ? 'Feld' : 'Angabe'} ${field ? 'bearbeiten' : 'hinzufügen'}`,
+            description: step?.title,
+            errorPrefix: `${prefix}.${index}.`,
             fields: [
                 { name: 'label', label: 'Bezeichnung', required: true },
                 {
                     name: 'key',
                     label: 'Platzhalter',
                     required: true,
-                    hint: 'Kleinbuchstaben ohne Umlaute, z. B. pensum. In den Schritten als {pensum}.',
+                    hint: `Kleinbuchstaben ohne Umlaute, z. B. pensum. In ${step ? 'späteren' : 'den'} Schritten als {${step ? `${step.code}.` : ''}pensum}.`,
                 },
                 {
                     name: 'type',
@@ -443,15 +459,23 @@ export function fieldForm(edit: EditContext, field: TemplateField | null) {
                 required: field?.required ?? false,
             },
         },
-        (v) => ({
-            fields: put(fields, index, {
+        (v) => {
+            const next = put(fields, index, {
                 key: text(v.key),
                 label: text(v.label),
                 type: text(v.type) as TemplateField['type'],
                 options: v.type === 'choice' ? lines(v.options) : [],
                 required: v.required === true,
-            }),
-        }),
+            });
+
+            return step
+                ? {
+                      steps: steps.map((s) =>
+                          s === step ? { ...s, form_fields: next } : s,
+                      ),
+                  }
+                : { fields: next };
+        },
     );
 }
 

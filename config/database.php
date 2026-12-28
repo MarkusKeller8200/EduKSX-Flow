@@ -38,10 +38,12 @@ return [
             'database' => env('DB_DATABASE', storage_path('app/database/flow.sqlite')),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
-            'busy_timeout' => null,
-            'journal_mode' => null,
-            'synchronous' => null,
-            'transaction_mode' => 'DEFERRED',
+            // Webserver, Motor und Zustellung schreiben gleichzeitig: Lesen blockiert nie, wer schreiben will, wartet vor
+            // der Transaktion statt mitten darin mit «database is locked» abzubrechen
+            'busy_timeout' => 15000,
+            'journal_mode' => 'WAL',
+            'synchronous' => 'NORMAL',
+            'transaction_mode' => 'IMMEDIATE',
         ],
 
         'mysql' => [
@@ -149,7 +151,7 @@ return [
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-database-'),
+            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'eduksx-flow')).'-database-'),
             'persistent' => env('REDIS_PERSISTENT', false),
         ],
 

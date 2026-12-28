@@ -17,6 +17,7 @@ export type StepType =
     | 'approval'
     | 'decision'
     | 'evidence'
+    | 'form'
     | 'appointment'
     | 'wait'
     | 'notification'
@@ -31,6 +32,13 @@ export type FlowFunction = {
     color: ValueColor | null;
 };
 
+/** Schulhäuser, die das Konto einem Ablauf geben kann */
+export type SiteChoice = {
+    options: { code: string; name: string }[];
+    required: boolean;
+    default: string;
+};
+
 export type RunSummary = {
     id: string;
     number: string;
@@ -39,6 +47,9 @@ export type RunSummary = {
     template: string;
     subject: string;
     status: RunStatus;
+    site: string | null;
+    /** null, solange die Organisation keine Schulhäuser führt */
+    site_name: string | null;
     reference_label: string;
     reference_on: string;
     started_on: string;
@@ -88,6 +99,7 @@ export type Step = {
     automatic: boolean;
     parameters: Record<string, string> | null;
     options: string[];
+    form_fields: TemplateField[];
     result: Record<string, string> | null;
     error: string | null;
     remark: string | null;
@@ -125,7 +137,13 @@ export type Step = {
 };
 
 export type Task = Step & {
-    run: { id: string; number: string; title: string; subject: string };
+    run: {
+        id: string;
+        number: string;
+        title: string;
+        subject: string;
+        site_name: string | null;
+    };
 };
 
 export type TemplateField = {
@@ -153,6 +171,8 @@ export type TemplateStep = {
     source: string;
     checked_version: string | null;
     options: string[];
+    /** fehlt in Fassungen von vor der Schrittart «Formular» */
+    form_fields?: TemplateField[];
     sub_template: string | null;
     sub_offset_days: number;
     approval_roles: string[];

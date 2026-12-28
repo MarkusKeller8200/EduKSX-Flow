@@ -13,7 +13,7 @@ final class TemplateDiff
     public const FIELDS = [
         'title' => 'Bezeichnung', 'type' => 'Art', 'role' => 'Verantwortlich', 'offset_days' => 'Frist', 'predecessors' => 'Erst nach', 'operation' => 'Vorgang', 'parameters' => 'Angaben des Aufrufs',
         'automatic' => 'Automatisch', 'condition' => 'Bedingung', 'deadline_type' => 'Fristart', 'source' => 'Quelle', 'informed' => 'Informiert', 'responsibility_number' => 'Funktionendiagramm',
-        'options' => 'Möglichkeiten', 'sub_template' => 'Unterprozess', 'sub_offset_days' => 'Versatz des Unterprozesses', 'approval_roles' => 'Mehrfachgenehmigung', 'approval_quorum' => 'Quorum',
+        'options' => 'Möglichkeiten', 'form_fields' => 'Felder des Formulars', 'sub_template' => 'Unterprozess', 'sub_offset_days' => 'Versatz des Unterprozesses', 'approval_roles' => 'Mehrfachgenehmigung', 'approval_quorum' => 'Quorum',
     ];
 
     /**
@@ -160,6 +160,7 @@ final class TemplateDiff
             'automatic' => $value ? 'ja' : 'nein',
             'condition' => Expression::describe(is_array($value) ? $value : null),
             'deadline_type' => ['statutory' => 'gesetzlich', 'internal' => 'intern', 'recommendation' => 'Empfehlung'][Expression::text($value)] ?? '',
+            'form_fields' => implode(', ', array_map(fn (array $f): string => Expression::text($f['label'] ?? '').(($f['required'] ?? false) ? ' (Pflicht)' : ''), (array) $value)),
             'parameters' => implode(', ', array_map(fn (string|int $k, mixed $v): string => "{$k}: ".Expression::text($v), array_keys((array) $value), (array) $value)),
             default => is_array($value) ? implode(', ', array_map(Expression::text(...), $value)) : Expression::text($value),
         };

@@ -1,6 +1,9 @@
 import { router, usePage } from '@inertiajs/react';
 import {
+    Alert,
+    Badge,
     Button,
+    Checkbox,
     DeleteButton,
     SearchField,
     Table,
@@ -39,12 +42,21 @@ type Task = {
     assignments: Record<string, Assignment>;
     lock_version: number;
     uses: string[];
+    findings: { kind: FindingKind; text: string }[];
 };
+type FindingKind = 'decision' | 'execution' | 'conflict' | 'separation';
 type Entry = {
     code: string;
     name: string;
     description?: string | null;
     color?: ValueColor | null;
+};
+
+const FINDINGS: Record<FindingKind, string> = {
+    decision: 'Fehlender Entscheid',
+    execution: 'Fehlende Ausführung',
+    conflict: 'Konflikt',
+    separation: 'Funktionstrennung',
 };
 
 export default function Responsibilities({
@@ -62,7 +74,15 @@ export default function Responsibilities({
     const canEdit = auth?.can['responsibilities.edit'] ?? false;
     const [query, setQuery] = useState('');
     const [form, setForm] = useState<FormSpec | null>(null);
-    const shown = tasks.filter((t) => matches(query, t.number, t.title));
+    const [onlyFindings, setOnlyFindings] = useState(false);
+    const conspicuous = tasks.filter((t) => t.findings.length > 0).length;
+    // nach der letzten Korrektur nicht vor einer leeren Tabelle stehen
+    const filtered = onlyFindings && conspicuous > 0;
+    const shown = tasks.filter(
+        (t) =>
+            matches(query, t.number, t.title) &&
+            (!filtered || t.findings.length > 0),
+    );
     // nur Funktionen, die in einer Aufgabe vorkommen: die Tabelle bleibt lesbar
     const columns = functions.filter((f) =>
         shown.some((t) => t.assignments[f.code]),
@@ -191,6 +211,26 @@ export default function Responsibilities({
                 value={query}
                 onValueChange={setQuery}
             />
+            {conspicuous > 0 ? (
+                <Alert
+                    variant="info"
+                    title={
+                        conspicuous === 1
+                            ? '1 Aufgabe mit Auffälligkeiten'
+                            : `${conspicuous} Aufgaben mit Auffälligkeiten`
+                    }
+                >
+                    Flow prüft auf fehlende Entscheide, fehlende Ausführung,
+                    Konflikte und Funktionstrennung. Es sind Hinweise, sie
+                    sperren nichts.
+                    <Checkbox
+                        className="mt-2"
+                        label="Nur Auffälligkeiten"
+                        checked={filtered}
+                        onChange={(e) => setOnlyFindings(e.target.checked)}
+                    />
+                </Alert>
+            ) : null}
             {shown.length === 0 ? (
                 <Nothing title="Keine Aufgabe gefunden" />
             ) : (
@@ -224,6 +264,17 @@ export default function Responsibilities({
                                             {task.uses.join(', ')}
                                         </span>
                                     ) : null}
+                                    {task.findings.map((f) => (
+                                        <span
+                                            key={f.text}
+                                            className="mt-1 block text-xs"
+                                        >
+                                            <Badge variant="warning">
+                                                {FINDINGS[f.kind]}
+                                            </Badge>{' '}
+                                            {f.text}
+                                        </span>
+                                    ))}
                                 </TableCell>
                                 {columns.map((f) => (
                                     <TableCell key={f.code}>

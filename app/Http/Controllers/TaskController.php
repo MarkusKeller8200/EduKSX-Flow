@@ -27,14 +27,14 @@ class TaskController extends Controller
             'upcoming' => array_map(fn (array $p): array => $view->task($p[0], $p[1]), $query->upcoming(21)),
             'substituting' => $current->where('substitute_code', $code)->map(fn (Substitution $s): array => $describe($s, $s->function_code))->values()->all(),
             'absent' => $current->where('function_code', $code)->map(fn (Substitution $s): array => $describe($s, $s->substitute_code))->values()->all(),
-            'notices' => $this->notices($code),
+            'notices' => $this->notices($query, $code),
             'functions' => $templates->functions(),
         ]);
     }
 
     /** @return list<array<string, mixed>> */
-    private function notices(?string $code): array
+    private function notices(RunQuery $query, ?string $code): array
     {
-        return $code === null ? [] : array_values(Notice::query()->where('function_code', $code)->orderByDesc('id')->limit(30)->get()->map(fn (Notice $n): array => ['id' => $n->id, 'day' => $n->day, 'text' => $n->text, 'run_id' => $n->run_id])->all());
+        return $code === null ? [] : array_values($query->notices($code)->orderByDesc('id')->limit(30)->get()->map(fn (Notice $n): array => ['id' => $n->id, 'day' => $n->day, 'text' => $n->text, 'run_id' => $n->run_id])->all());
     }
 }

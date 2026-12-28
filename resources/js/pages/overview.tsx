@@ -74,6 +74,12 @@ export default function Overview(props: Props) {
                 ) : null
             }
         >
+            {auth?.passkeys === 0 ? (
+                <p className="text-sm">
+                    Melden Sie sich künftig ohne Passwort und Code an:{' '}
+                    <TextLink href="/konto">Passkey einrichten</TextLink>
+                </p>
+            ) : null}
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 <Metric label="Meine offenen Aufgaben" value={counts.mine} />
                 <Metric label="Davon überfällig" value={counts.mine_overdue} />

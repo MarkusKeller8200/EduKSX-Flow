@@ -16,6 +16,7 @@ namespace App\Models;
  * @property string $step_type
  * @property string $deadline_type
  * @property array<array-key, mixed> $options
+ * @property list<array<string, mixed>>|null $form_fields
  * @property string|null $operation_key
  * @property array<array-key, mixed> $parameter_template
  * @property array<array-key, mixed>|null $parameters
@@ -58,6 +59,7 @@ class RunStep extends FlowModel
             'predecessors' => 'array',
             'informed' => 'array',
             'options' => 'array',
+            'form_fields' => 'array',
             'parameter_template' => 'array',
             'parameters' => 'array',
             'is_automatic' => 'boolean',

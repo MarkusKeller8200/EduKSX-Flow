@@ -35,6 +35,7 @@ export default function RunTable({ runs }: { runs: RunSummary[] }) {
                             </TextLink>
                             <span className="block text-sm text-muted-foreground">
                                 {run.number} · {run.title}
+                                {run.site_name ? ` · ${run.site_name}` : ''}
                             </span>
                             <span className="flex flex-wrap gap-1">
                                 {run.trigger ? (

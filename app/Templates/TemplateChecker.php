@@ -110,6 +110,9 @@ final class TemplateChecker
         if ($type === StepType::Decision && count(array_filter($step['options'] ?? [], fn (mixed $o): bool => trim(Expression::text($o)) !== '')) < 2) {
             $this->error($id, "{$title}: Eine Entscheidung braucht mindestens zwei Möglichkeiten.");
         }
+        if ($type === StepType::Form) {
+            $this->form($id, $title, $step['form_fields'] ?? []);
+        }
         if ($type === StepType::Subprocess) {
             $this->subprocess($id, $title, $step, $code);
         }
@@ -150,6 +153,9 @@ final class TemplateChecker
             if (trim(Expression::text($step['parameters'][$name] ?? '')) === '') {
                 $this->error($id, "{$title}: Die Angabe «{$name}» für {$operation->operation_key} fehlt.");
             }
+        }
+        foreach (array_diff(array_keys($step['parameters'] ?? []), array_map(Expression::text(...), $operation->parameters)) as $name) {
+            $this->error($id, "{$title}: Die Angabe «{$name}» gehört nicht zu {$operation->operation_key}. Bitte entfernen, das Modul braucht sie nicht.");
         }
         foreach ($step['parameters'] ?? [] as $value) {
             preg_match_all('/\{([^}]+)\}/', Expression::text($value), $matches);
@@ -212,6 +218,23 @@ final class TemplateChecker
             $this->error($id, "{$title}: Die Bedingung hängt von «".Expression::text($origin['title'] ?? '').'» ab, der Schritt ist aber nicht danach eingeplant.');
         } elseif ($key === 'choice' && ($condition['op'] ?? '=') === '=' && ! in_array($condition['value'] ?? '', $origin['options'] ?? [], true)) {
             $this->warning($id, "{$title}: «".Expression::text($condition['value'] ?? '').'» ist keine Möglichkeit von «'.Expression::text($origin['title'] ?? '').'».');
+        }
+    }
+
+    /** @param  array<array-key, array<string, mixed>>  $fields */
+    private function form(string $id, string $title, array $fields): void
+    {
+        if ($fields === []) {
+            $this->error($id, "{$title}: Das Formular hat noch keine Felder. Sie stehen unter «Angaben».");
+        }
+        $keys = array_map(fn (array $f): string => Expression::text($f['key'] ?? ''), $fields);
+        foreach (array_unique(array_diff_assoc($keys, array_unique($keys))) as $key) {
+            $this->error($id, "{$title}: Der Platzhalter «{$key}» kommt im Formular mehrfach vor.");
+        }
+        foreach ($fields as $field) {
+            if (($field['type'] ?? '') === 'choice' && ($field['options'] ?? []) === []) {
+                $this->error($id, "{$title}: Die Auswahl «".Expression::text($field['label'] ?? '').'» hat keine Werte.');
+            }
         }
     }
 
@@ -293,9 +316,11 @@ final class TemplateChecker
     {
         $type = StepType::tryFrom(Expression::text($step['type'] ?? ''));
 
-        return $type === StepType::Call
-            ? array_values(array_map(Expression::text(...), $this->directory->operation(Expression::text($step['operation'] ?? ''))->results ?? []))
-            : ($type?->resultFields() ?? []);
+        return match ($type) {
+            StepType::Call => array_values(array_map(Expression::text(...), $this->directory->operation(Expression::text($step['operation'] ?? ''))->results ?? [])),
+            StepType::Form => array_values(array_map(fn (array $f): string => Expression::text($f['key'] ?? ''), $step['form_fields'] ?? [])),
+            default => $type?->resultFields() ?? [],
+        };
     }
 
     /**

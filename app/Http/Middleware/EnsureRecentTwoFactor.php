@@ -15,8 +15,13 @@ final class EnsureRecentTwoFactor
         if (TwoFactor::isFresh($request, max(1, (int) config('flow.step_up_minutes', 10)))) {
             return $next($request);
         }
+        if ($request->expectsJson() && ! $request->inertia()) {
+            $request->session()->put('url.intended', url()->previous());
+
+            return response()->json(['step_up' => '/bestaetigen'], 403);
+        }
         $request->session()->put('url.intended', $request->isMethod('GET') ? $request->fullUrl() : url()->previous());
 
-        return redirect()->route('step-up')->with('status', 'Bitte bestätigen Sie diese Aktion mit dem Code aus der Authenticator-App und wiederholen Sie sie danach.');
+        return redirect()->route('step-up')->with('status', 'Bitte bestätigen Sie diese Aktion mit Passkey oder Code und wiederholen Sie sie danach.');
     }
 }

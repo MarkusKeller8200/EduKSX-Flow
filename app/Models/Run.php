@@ -13,6 +13,7 @@ namespace App\Models;
  * @property string $reference_date_label
  * @property string $reference_on
  * @property array<array-key, mixed> $context
+ * @property string|null $site_code Schulhaus; leer = ganze Schule
  * @property string $status
  * @property string $started_on
  * @property string|null $completed_on

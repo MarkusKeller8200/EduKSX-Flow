@@ -8,6 +8,9 @@ return [
 
     'version' => env('EDUKSX_VERSION'),
 
+    // Modulwechsel in der Kopfzeile: JSON-Liste, z. B. [{"module":"codex","name":"Codex","url":"https://codex.example.ch"}]
+    'modules' => json_decode((string) env('EDUKSX_MODULES', '[]'), true) ?: [],
+
     'manifest' => [
         'name' => 'EduKSX-Flow',
         'operation_mode' => 'isolated',
@@ -92,8 +95,16 @@ return [
         'passkeys' => ['rp_id' => null, 'rp_name' => null, 'origins' => []],
     ],
 
+    // Löschregister: Diese Zeilen löscht eine Wiederherstellung erneut, wenn das Konto nach der Sicherung gelöscht wurde
+    'erasure' => [
+        'key' => env('EDUKSX_ERASURE_KEY'),
+        'previous_keys' => [],
+        'path' => env('EDUKSX_ERASURE_PATH'),
+        'targets' => ['account' => ['access_assignments.subject', 'users.id', 'auth_passkeys.account_id', 'data_changes.subject_id[subject_type=users]']],
+    ],
+
     /*
-    | Prüfungen der Seite «System». Ohne «mail»: Flow versendet keine E-Mails (KONZEPT-FLOW, E13).
+    | Prüfungen der Seite «System». Ohne «mail»: Hinweise an Funktionspostfächer sind freiwillig (KONZEPT-FLOW 3.3).
     */
     'system' => [
         'checks' => ['app_key', 'debug', 'url', 'secure_cookies', 'database', 'storage', 'queue', 'health', 'backup', 'erasure', 'ident_reconciliation', 'platform_audit'],

@@ -27,11 +27,7 @@ final class TemplateContent
             'reference_date_label' => ['required', 'string', 'max:80'],
             'process_owners' => ['present', ...$functions], 'process_owners.*' => $function,
             'fields' => ['present', 'array', 'max:30'],
-            'fields.*.key' => ['required', 'string', 'max:40', 'regex:/^[a-z][A-Za-z0-9_]*$/', 'distinct'],
-            'fields.*.label' => ['required', 'string', 'max:80'],
-            'fields.*.type' => ['required', 'in:text,number,date,choice'],
-            'fields.*.options' => ['present', 'array', 'max:50'], 'fields.*.options.*' => ['string', 'max:120'],
-            'fields.*.required' => ['required', 'boolean'],
+            ...self::fields('fields', ['distinct']),
             'steps' => ['present', 'array', 'max:150'],
             'steps.*.code' => ['required', ...$code, 'distinct'],
             'steps.*.title' => ['required', 'string', 'max:200'],
@@ -52,6 +48,8 @@ final class TemplateContent
             'steps.*.source' => ['nullable', 'string', 'max:500'],
             'steps.*.checked_version' => ['nullable', 'string', 'max:80'],
             'steps.*.options' => ['present', 'array', 'max:20'], 'steps.*.options.*' => ['string', 'max:120'],
+            // doppelte Platzhalter eines Formulars meldet TemplateChecker; «distinct» vergliche über alle Schritte
+            'steps.*.form_fields' => ['nullable', 'array', 'max:30'], ...self::fields('steps.*.form_fields', []),
             'steps.*.sub_template' => ['nullable', 'string', 'max:60'],
             'steps.*.sub_offset_days' => ['required', ...$offset],
             'steps.*.approval_roles' => ['present', ...$functions], 'steps.*.approval_roles.*' => $function,
@@ -63,9 +61,10 @@ final class TemplateContent
             'triggers.*.template' => ['required_if:triggers.*.type,run_completed', 'string', 'max:60'],
             'triggers.*.label' => ['nullable', 'string', 'max:200'],
             'triggers.*.offset_days' => ['required', ...$offset],
-        ], [], ['reference_date_label' => 'Bezeichnung des Stichtags', 'fields.*.key' => 'Platzhalter', 'fields.*.label' => 'Bezeichnung', 'steps.*.title' => 'Bezeichnung des Schritts', 'steps.*.role' => 'verantwortliche Funktion', 'steps.*.offset_days' => 'Frist', 'steps.*.code' => 'Kürzel'])->validate();
+        ], [], ['reference_date_label' => 'Bezeichnung des Stichtags', 'fields.*.key' => 'Platzhalter', 'fields.*.label' => 'Bezeichnung', 'steps.*.title' => 'Bezeichnung des Schritts', 'steps.*.role' => 'verantwortliche Funktion', 'steps.*.offset_days' => 'Frist', 'steps.*.code' => 'Kürzel', 'steps.*.form_fields.*.key' => 'Platzhalter', 'steps.*.form_fields.*.label' => 'Bezeichnung'])->validate();
         foreach ($data['steps'] as &$step) {
             $step['source'] = trim((string) ($step['source'] ?? ''));
+            $step['form_fields'] = array_values($step['form_fields'] ?? []);
             $step['offset_days'] = (int) $step['offset_days'];
             $step['sub_offset_days'] = (int) $step['sub_offset_days'];
             $step['parameters'] = array_map(fn (?string $v): string => $v ?? '', $step['parameters']);
@@ -76,5 +75,22 @@ final class TemplateContent
         $data['triggers'] = array_values($data['triggers']);
 
         return $data;
+    }
+
+    /**
+     * Regeln für eine Liste von Feldern: Startangaben oder Formular.
+     *
+     * @param  list<string>  $key  weitere Regeln für den Platzhalter
+     * @return array<string, list<string>>
+     */
+    private static function fields(string $list, array $key): array
+    {
+        return [
+            "{$list}.*.key" => ['required', 'string', 'max:40', 'regex:/^[a-z][A-Za-z0-9_]*$/', ...$key],
+            "{$list}.*.label" => ['required', 'string', 'max:80'],
+            "{$list}.*.type" => ['required', 'in:text,number,date,choice'],
+            "{$list}.*.options" => ['present', 'array', 'max:50'], "{$list}.*.options.*" => ['string', 'max:120'],
+            "{$list}.*.required" => ['required', 'boolean'],
+        ];
     }
 }

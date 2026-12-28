@@ -220,7 +220,8 @@ export function FormControl({
                     onChange={(e) => onChange(e.target.value)}
                 >
                     <option value="">
-                        {field.required ? 'Bitte wählen' : '–'}
+                        {field.placeholder ??
+                            (field.required ? 'Bitte wählen' : '–')}
                     </option>
                     {field.options?.map((o) => (
                         <option key={o.value} value={o.value}>
