@@ -16,22 +16,23 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 
 ### Im Programm bzw. auf dem Server enthalten
 
-| Komponente                                                                | Verwendung                                                              | Lizenz                  | Vermarkten         |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------- | ------------------ |
-| [eduksx/core](https://github.com/MarkusKeller8200/EduKSX-Core)            | Bibliothek der Plattform: Rechte, Protokolle, API-Regeln, Einstellungen | MIT                     | ✅ frei            |
-| [inertiajs/inertia-laravel](https://github.com/inertiajs/inertia-laravel) | Verbindung von Server und Oberfläche                                    | MIT                     | ✅ frei            |
-| [laravel/framework](https://laravel.com)                                  | Framework des Servers                                                   | MIT                     | ✅ frei            |
-| [laravel/tinker](https://github.com/laravel/tinker)                       | Konsole für den Betrieb                                                 | MIT                     | ✅ frei            |
-| [@eduksx/ui](https://www.npmjs.com/package/@eduksx/ui)                    | Bausteine und Farben der Oberfläche                                     | MIT                     | ✅ frei            |
-| [@inertiajs/react](https://www.npmjs.com/package/@inertiajs/react)        | Verbindung von Server und Oberfläche                                    | MIT                     | ✅ frei            |
-| [clsx](https://www.npmjs.com/package/clsx)                                | CSS-Klassen zusammensetzen                                              | MIT                     | ✅ frei            |
-| [react](https://www.npmjs.com/package/react)                              | Oberfläche                                                              | MIT                     | ✅ frei            |
-| [react-dom](https://www.npmjs.com/package/react-dom)                      | Oberfläche                                                              | MIT                     | ✅ frei            |
-| [tailwind-merge](https://www.npmjs.com/package/tailwind-merge)            | CSS-Klassen zusammensetzen                                              | MIT                     | ✅ frei            |
-| [tailwindcss](https://www.npmjs.com/package/tailwindcss)                  | Gestaltung                                                              | MIT                     | ✅ frei            |
-| [tw-animate-css](https://www.npmjs.com/package/tw-animate-css)            | Animationen                                                             | MIT                     | ✅ frei            |
-| [PHP 8.5 mit Apache (Docker-Image)](https://hub.docker.com/_/php)         | Laufzeit im Image                                                       | PHP-3.01 und Apache-2.0 | 🔶 mit Bedingungen |
-| [PostgreSQL 18](https://www.postgresql.org/)                              | Datenbank im Betrieb                                                    | PostgreSQL              | ✅ frei            |
+| Komponente                                                                | Verwendung                                                                 | Lizenz                  | Vermarkten         |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------- | ------------------ |
+| [eduksx/core](https://github.com/MarkusKeller8200/EduKSX-Core)            | Bibliothek der Plattform: Rechte, Protokolle, API-Regeln, Einstellungen    | MIT                     | ✅ frei            |
+| [inertiajs/inertia-laravel](https://github.com/inertiajs/inertia-laravel) | Verbindung von Server und Oberfläche                                       | MIT                     | ✅ frei            |
+| [web-auth/webauthn-lib](https://github.com/web-auth/webauthn-lib)         | Prüfung der Passkeys (WebAuthn) auf dem Server, mit ihren Teilbibliotheken | MIT                     | ✅ frei            |
+| [laravel/framework](https://laravel.com)                                  | Framework des Servers                                                      | MIT                     | ✅ frei            |
+| [laravel/tinker](https://github.com/laravel/tinker)                       | Konsole für den Betrieb                                                    | MIT                     | ✅ frei            |
+| [@eduksx/ui](https://www.npmjs.com/package/@eduksx/ui)                    | Bausteine und Farben der Oberfläche                                        | MIT                     | ✅ frei            |
+| [@inertiajs/react](https://www.npmjs.com/package/@inertiajs/react)        | Verbindung von Server und Oberfläche                                       | MIT                     | ✅ frei            |
+| [clsx](https://www.npmjs.com/package/clsx)                                | CSS-Klassen zusammensetzen                                                 | MIT                     | ✅ frei            |
+| [react](https://www.npmjs.com/package/react)                              | Oberfläche                                                                 | MIT                     | ✅ frei            |
+| [react-dom](https://www.npmjs.com/package/react-dom)                      | Oberfläche                                                                 | MIT                     | ✅ frei            |
+| [tailwind-merge](https://www.npmjs.com/package/tailwind-merge)            | CSS-Klassen zusammensetzen                                                 | MIT                     | ✅ frei            |
+| [tailwindcss](https://www.npmjs.com/package/tailwindcss)                  | Gestaltung                                                                 | MIT                     | ✅ frei            |
+| [tw-animate-css](https://www.npmjs.com/package/tw-animate-css)            | Animationen                                                                | MIT                     | ✅ frei            |
+| [PHP 8.5 mit Apache (Docker-Image)](https://hub.docker.com/_/php)         | Laufzeit im Image                                                          | PHP-3.01 und Apache-2.0 | 🔶 mit Bedingungen |
+| [PostgreSQL 18](https://www.postgresql.org/)                              | Datenbank im Betrieb                                                       | PostgreSQL              | ✅ frei            |
 
 ### Bau, Tests und Entwicklung (nicht ausgeliefert)
 
