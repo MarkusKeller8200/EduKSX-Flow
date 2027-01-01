@@ -52,6 +52,7 @@ final class PasskeyTest extends TestCase
         $this->postJson('/anmelden/passkey', ['credential' => $device->assert($options)])->assertUnprocessable();
         $this->assertGuest();
         $this->signIn();
+        $this->post('/admin/sicherheitsprotokoll', ['purpose' => 'incident', 'case' => 'ISV-2027-0042', 'area' => 'platform'])->assertRedirect('/admin/sicherheitsprotokoll?bereich=plattform');
         $this->get('/admin/sicherheitsprotokoll?bereich=plattform')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
             ->where('entries.0.action', 'login.failed')->where('entries.0.actor', $user->name));
     }

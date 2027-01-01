@@ -35,6 +35,8 @@ und wo das Modell bewusst von der Skizze in [KONZEPT-FLOW](KONZEPT-FLOW.md) Absc
 | `sessions` | laufende Anmeldungen | vertraulich (Personendaten) | mit dem Abmelden, sonst nach Ablauf der Sitzung |
 | `received_events` | Kennungen empfangener Ereignisse gegen doppelte Verarbeitung | intern | nach Vorgabe des Core |
 | `service_accounts` und Tokens | Zugänge anderer Module, Token nur als Hash | intern | von Hand |
+| `command_requests` | offene Anträge für heikle Befehle auf dem Server, mit Auftragsnummer und Kürzel | vertraulich (Personendaten) | höchstens 7 Tage |
+| `security_closed_organizations` | Weisung zum Protokoll einer gelöschten Organisation, nur Organisation und Geschäftsnummer | intern | nach Vorgabe des Core |
 | `security_events`, `data_changes`, `settings` und weitere aus `eduksx/core` | Sicherheitsprotokoll, Änderungen, Einstellungen | vertraulich | nach Vorgabe des Core |
 
 Die Fristen für Abläufe und Protokolle sind unter Administration › Einstellungen änderbar. `flow:aufraeumen` löscht täglich.

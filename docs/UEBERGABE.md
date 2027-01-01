@@ -18,6 +18,7 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 - Prüfen: `composer ci:check` (unter einer Minute). PostgreSQL, Image und Barrierefreiheit prüft `ci.yml`.
 - Neue Versionen von `eduksx/core` schlägt Dependabot als eigenen Pull Request ohne Wartezeit vor (#64). Vor dem Merge Brüche und
   Migrationen in den Versionshinweisen prüfen. Status: Im Test.
+- `eduksx/core` 0.19.0: Das Sicherheitsprotokoll verlangt Zweck und Geschäftsnummer (`OverviewController::securityLog()`). Status: Im Test.
 
 **Offene Issues und ihr Status**
 
