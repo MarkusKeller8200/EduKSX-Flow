@@ -136,6 +136,7 @@ Route::middleware(['auth', 'two-factor'])->group(function (): void {
         Route::get('/', [AdminOverviewController::class, 'index'])->name('overview');
         Route::get('/system', [AdminOverviewController::class, 'system'])->name('system');
         Route::get('/sicherheitsprotokoll', [AdminOverviewController::class, 'securityLog'])->name('security-log');
+        Route::post('/sicherheitsprotokoll', [AdminOverviewController::class, 'securityLogPurpose'])->name('security-log.purpose');
         Route::middleware('can:users.manage')->group(function (): void {
             Route::get('/konten', [UserController::class, 'index'])->name('users');
             Route::get('/modulzugaenge', [ServiceAccountController::class, 'index'])->name('service-accounts');

@@ -44,6 +44,7 @@ Verweise öffnen fremde Seiten erst auf Klick.
   Einem Schulhaus zugeteilte Konten sehen nur dessen Abläufe und jene der ganzen Schule.
 - Trennung der Organisationen in jeder Abfrage, mit Test über zwei Organisationen.
 - Protokolle ohne Feldwerte: Das Zugriffsprotokoll enthält weder Abfragen noch Referrer, Datenbankfehler keine Werte.
+- Das Sicherheitsprotokoll öffnet nur mit Recht, Zweck und Geschäftsnummer; jede Ansicht steht mit beidem im Protokoll.
 - Auskunft an eine Person nur mit Recht, Bestätigung und Geschäftsnummer; protokolliert wird die Zahl der Treffer, nicht der Name.
 
 ## 5. Rechte der Betroffenen
