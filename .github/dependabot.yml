@@ -20,9 +20,11 @@ updates:
       - "abhaengigkeiten"
     cooldown:
       default-days: 5
+      exclude: ["eduksx/core"]
     groups:
       composer:
         patterns: ["*"]
+        exclude-patterns: ["eduksx/core"]
   - package-ecosystem: "npm"
     directory: "/"
     schedule:

@@ -18,6 +18,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Sicherheit
 
+- `egulias/email-validator` 4.0.7 behebt zwei Sicherheitsmeldungen: eingeschleuste SMTP-Befehle und hohe Rechenlast durch präparierte Adressen.
 - Abhängigkeiten erneuert: `eduksx/core` 0.13.0, `web-auth/webauthn-lib` 5.4.2, `nesbot/carbon` 3.17.0 (zwei Sicherheitsmeldungen),
   `vite-plus` 1.12.0 (mit Sicherheitskorrekturen) und PHPUnit 13.5.6 (#24)
 

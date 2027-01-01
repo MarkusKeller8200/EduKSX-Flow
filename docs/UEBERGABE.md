@@ -16,6 +16,8 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 - Passkeys gelten nur für die Adresse in `APP_URL`; lokal darum `localhost`, nicht `127.0.0.1`.
 - Release 0.1.0: Tag und Release legt `release.yml` an. Das nächste nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check` (unter einer Minute). PostgreSQL, Image und Barrierefreiheit prüft `ci.yml`.
+- Neue Versionen von `eduksx/core` schlägt Dependabot als eigenen Pull Request ohne Wartezeit vor (#64). Vor dem Merge Brüche und
+  Migrationen in den Versionshinweisen prüfen. Status: Im Test.
 
 **Offene Issues und ihr Status**
 
