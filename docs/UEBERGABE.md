@@ -36,6 +36,7 @@ Kopien im Claude-Projekt: `claude/uebergabe.md` und `claude/projektstand.md` –
 | #59 | 0.2.0 | `triage` | Bausteine `Sitemap` und `RightsOverview`, Stile «Campus» und «Bühne» |
 | #60 | 0.2.0 | `triage` | Andere EduKSX-Module anbinden |
 | #61 | 0.2.0 | `triage` | Voraussetzungen für den Echtbetrieb |
+| #69 | 0.2.0 | `triage` | Sicherheitsprotokoll ohne Begründung im Wortlaut |
 
 Alle umgesetzten Issues (#5 bis #22, #29, #30, #32, #33, #35, #37, #39, #41, #42, #47) sind geschlossen und liegen im
 Meilenstein 0.1.0; #45 ist geschlossen und liegt in 0.2.0. Die Meilensteine 0.3.0 bis 0.5.0 sind leer.
